@@ -1,0 +1,12 @@
+<launch>
+    <arg name="kinematics_topic" default="canbus/kinematics"/>
+    <arg name="joint_states_topic" default="joint_states"/>
+
+    <arg name="wheel_radius" default="0.317"/>
+
+    <node pkg="easymile_ez10_wheel_state_publisher" type="easymile_ez10_wheel_state_publisher_node" name="easymile_ez10_wheel_state_publisher">
+        <remap from="canbus/kinematics" to="$(arg kinematics_topic)"/>
+        <remap from="joint_states" to="$(arg joint_states_topic)"/>
+        <param name="wheel_radius" value="$(arg wheel_radius)"/>
+    </node>
+</launch>

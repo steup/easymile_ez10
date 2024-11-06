@@ -10,38 +10,32 @@ struct WheelStatePublisher {
     ros::NodeHandle pnh{"~"};
 
     // Read Ros Parameters
-    pnh.param("base_frame", base_frame, base_frame);
-    pnh.param("wheel_radius", wheel_radius, 0.317);
+    pnh.param("wheel_radius", wheel_radius_, wheel_radius_);
 
-    joint_state_pub = nh.advertise<sensor_msgs::JointState>("joint_states", 1);
-    can_sub = nh.subscribe("canbus/kinematics", 1, &WheelStatePublisher::msgCallback, this);
+    joint_state_pub_ = nh.advertise<sensor_msgs::JointState>("joint_states", 1);
+    can_sub_ = nh.subscribe("canbus/kinematics", 1, &WheelStatePublisher::msgCallback, this);
     ROS_INFO_STREAM("Wheel State Startup");
   }
 
   ~WheelStatePublisher() = default;
 
   void msgCallback(const easymile_ez10_canbus_msgs::Kinematics::ConstPtr& kinemantics_msg) {
-    // Fill and increment Header
-    hdr.seq += 1;
-    hdr.stamp = ros::Time::now();
-    hdr.frame_id = base_frame;
+    if (last_msg_stamp_.isZero()) {
+      // initializes dt=0 s.t. first iteration doesnt accumulate any rotation
+      // (since we dont know the actual duration to accumulate over)
+      last_msg_stamp_ = kinemantics_msg->header.stamp;
+    }
 
     // Create and fill JointState
     sensor_msgs::JointState wheel_state;
+    wheel_state.header = kinemantics_msg->header;
 
     double front_steering = kinemantics_msg->front_steering_angle;
     double rear_steering = kinemantics_msg->rear_steering_angle;
 
-    if (last_msg_stamp.isZero()) {
-      // initializes dt=0 s.t. first iteration doesnt accumulate any rotation
-      // (since we dont know the actual duration to accumulate over)
-      last_msg_stamp = hdr.stamp;
-    }
-
-    double dt = (hdr.stamp - last_msg_stamp).toSec(); 
-    accumulated_rotation += angular_velocity(kinemantics_msg->velocity) * dt;
+    double dt = (kinemantics_msg->header.stamp - last_msg_stamp_).toSec(); 
+    accumulated_rotation_ += angular_velocity(kinemantics_msg->velocity) * dt;
     
-    wheel_state.header = hdr;
     wheel_state.name = {"left_front_shock", 
                         "left_front_steering_joint", 
                         "left_front_axle", 
@@ -54,39 +48,36 @@ struct WheelStatePublisher {
                         "right_rear_shock", 
                         "right_rear_steering_joint", 
                         "right_rear_axle"};
-                                         /* shock,       steering,                axle */
-    wheel_state.position = {/*front left  =*/ 0.0, front_steering, accumulated_rotation, 
-                            /*front right =*/ 0.0, front_steering, accumulated_rotation, 
-                            /*rear  left  =*/ 0.0,  rear_steering, accumulated_rotation, 
-                            /*rear  right =*/ 0.0,  rear_steering, accumulated_rotation};
-    joint_state_pub.publish(wheel_state);
+                            /*     shock absorber,       steering, rotation around axle */
+    wheel_state.position = {/*front left  =*/ 0.0, front_steering, accumulated_rotation_, 
+                            /*front right =*/ 0.0, front_steering, accumulated_rotation_, 
+                            /*rear  left  =*/ 0.0,  rear_steering, accumulated_rotation_, 
+                            /*rear  right =*/ 0.0,  rear_steering, accumulated_rotation_};
+    joint_state_pub_.publish(wheel_state);
 
-    last_msg_stamp = hdr.stamp;
+    last_msg_stamp_ = kinemantics_msg->header.stamp;
   }
 
 protected:
   double angular_velocity(double linear_velocity) {
     // linear_velocity = angular_velocity * r
-    return linear_velocity / wheel_radius;
+    return linear_velocity / wheel_radius_;
   }
 
 private:
-  std_msgs::Header hdr;
-  ros::Subscriber can_sub;
-  ros::Publisher joint_state_pub;
+  ros::Subscriber can_sub_;
+  ros::Publisher joint_state_pub_;
 
-  double accumulated_rotation = 0.0;
-  ros::Time last_msg_stamp;
+  double accumulated_rotation_ = 0.0;
+  ros::Time last_msg_stamp_;
 
   // Ros Parameters
-  std::string base_frame{"base_footprint"};
-  double wheel_radius;
+  double wheel_radius_{0.317};
 };
 
 
 int main(int argc, char** argv) {
   ros::init(argc, argv, "easymile_ez10_wheel_state_publisher");
-
 
   WheelStatePublisher node;
   ros::spin();
