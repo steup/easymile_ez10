@@ -1,0 +1,14 @@
+<launch>
+    <arg name="kinematics_topic" default="canbus/kinematics"/>
+    <arg name="twist_topic" default="canbus/twist"/>
+
+    <arg name="wheel_base" default="2.8"/>
+    <arg name="wheel_radius" default="0.317"/>
+
+    <node pkg="easymile_ez10_kinematics_to_twist" type="easymile_ez10_kinematics_to_twist" name="easymile_ez10_kinematics_to_twist">
+        <remap from="canbus/kinematics" to="$(arg kinematics_topic)"/>
+        <remap from="canbus/twist" to="$(arg twist_topic)"/>
+        <param name="wheel_base" value="$(arg wheel_base)"/>
+        <param name="wheel_radius" value="$(arg wheel_radius)"/>
+    </node>
+</launch>
