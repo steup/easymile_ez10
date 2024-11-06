@@ -6,7 +6,7 @@
     easymile_ez10_description contains the description (3D model, kinematics, mass, etc.) of an EasyMile EZ10 vehicle with double Ackermann steering.
   </description>
 
-  <author email="adrian.koering@ovgu.de">Adrian Köring</author>
+  <maintainer email="adrian.koering@ovgu.de">Adrian Köring</maintainer>
   <license>MIT</license>
 
   <buildtool_depend>catkin</buildtool_depend>
