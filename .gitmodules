@@ -1,0 +1,3 @@
+[submodule "odometry-from-twist"]
+	path = odometry-from-twist
+	url = git@github.com:adriankoering/odometry-from-twist.git
