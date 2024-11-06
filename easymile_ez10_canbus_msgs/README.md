@@ -1,11 +1,3 @@
-# Easymile EZ 10 Canbus Communication
+# Easymile EZ 10 Canbus Messages
 
-This package provides communication nodes (read and write) to and from the canbus of an Easymile's EZ10.
-
-## Reader
-
-This node reads from the canbus and relays the data in ros-messages on corresponding topics
-
-## Writer 
-
-This node facilitates writing to the canbus
+This package provides a generic (non-nda-restricted) set of messages for information obtained from the easymile ez10 canbus. These messages are published by the nda-restricted easymile-ez10-canbus-comm package which is developed and maintained by ifak.
