@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+     <!-- Assumes global property calib (containing all calibration parameters) and
+     a (local) property name with the sensor name to look-up from calib -->
+     <xacro:macro name="calibration_origin">
+          <origin
+               xyz="${calib[name]['position']['x']}
+               ${calib[name]['position']['y']}
+               ${calib[name]['position']['z']}"
+               rpy="${calib[name]['orientation']['r']} 
+               ${calib[name]['orientation']['p']}
+               ${calib[name]['orientation']['y']}" />
+     </xacro:macro>
+</robot>

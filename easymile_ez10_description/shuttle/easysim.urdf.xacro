@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+
+<!-- easymile_ez10.urdf.xacro
+
+This file defines a model of a EasyMile EZ10 Gen. 2 Shuttle Bus 
+
+Lengths are measured in meters, angles are measured in radians, and masses are
+measured in kilograms. All of these values are approximations.
+
+To work with Gazebo, each link must have an inertial element, even if
+the link only serves to connect two joints. To be visible in Gazebo, a link
+must have a collision element. Furthermore, the link must have a Gazebo
+material.
+-->
+
+<!-- TODO: collision meshes -->
+
+<robot name="easymile_ez10" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/exterior/chassis.urdf.xacro" />
+  <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/sensors/lidar.urdf.xacro" />
+
+  <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/gazebo.xacro" />
+
+
+  <!-- Shuttle Exterior -->
+  <xacro:chassis />
+
+  <!-- Add Sensors -->
+  <!-- TODO: feel free to use all the simulation sensor macros here ... -->
+  <xacro:lidarsims parent="base_footrint" />
+  <xacro:camerasims parent="base_footprint" />
+
+
+</robot>

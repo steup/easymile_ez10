@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+
+<!-- easymile_ez10.urdf.xacro
+
+This file defines a model of a EasyMile EZ10 Gen. 2 Shuttle Bus 
+
+Lengths are measured in meters, angles are measured in radians, and masses are
+measured in kilograms. All of these values are approximations.
+
+Gazebo Requirements:
+ - each link must have an inertial element
+ - to be visible, a link must have a collision element (TODO ?)
+ - furthermore, a Gazebo material
+-->
+
+<robot name="easymile_ez10" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="vehicle_id" default="" />
+  <xacro:property name="vehicle_id" value="$(arg vehicle_id)" />
+
+  <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/exterior/chassis.urdf.xacro" />
+  <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/exterior/wheels.urdf.xacro" />
+  <xacro:include
+    filename="$(find easymile_ez10_description)/shuttle/components/exterior/vehicle_assembly.urdf.xacro" />
+
+  <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/sensors/lidar.urdf.xacro" />
+  <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/sensors/camera.urdf.xacro" />
+  <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/sensors/motion.urdf.xacro" />
+
+  <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/gazebo.xacro" />
+
+  <!-- Global config derived from calibration -->
+  <xacro:arg name="vehicle_type" default="easymile" />
+  <xacro:property name="calib_file"
+    value="$(find easymile_ez10_description)/calibration/$(arg vehicle_type).yaml" />
+  <xacro:property name="calib" value="${xacro.load_yaml(calib_file)}" />
+
+  <!-- Shuttle Exterior -->
+  <xacro:chassis />
+  <xacro:wheels parent="base_plate" />
+  <xacro:vehicle_assembly />
+
+  <!-- Sensors -->
+  <xacro:velodyne suffix="front" />
+  <xacro:velodyne suffix="rear" />
+
+  <!-- <xacro:sick_safety suffix="front_left" />
+  <xacro:sick_safety suffix="front_right" />
+  <xacro:sick_safety suffix="rear_left" />
+  <xacro:sick_safety suffix="rear_right" />
+
+  <xacro:sick_longrange suffix="front" />
+  <xacro:sick_longrange suffix="rear" /> -->
+
+  <xacro:camera suffix="front" />
+  <xacro:camera suffix="rear" />
+
+  <!-- <xacro:gps suffix="front" />
+  <xacro:gps suffix="rear" /> -->
+  <!-- <xacro:imu /> -->
+</robot>

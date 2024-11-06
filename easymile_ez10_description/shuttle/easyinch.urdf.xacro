@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+
+<!-- easymile_ez10.urdf.xacro
+
+This file defines a model of a EasyMile EZ10 Gen. 2 Shuttle Bus 
+
+Lengths are measured in meters, angles are measured in radians, and masses are
+measured in kilograms. All of these values are approximations.
+
+To work with Gazebo, each link must have an inertial element, even if
+the link only serves to connect two joints. To be visible in Gazebo, a link
+must have a collision element. Furthermore, the link must have a Gazebo
+material.
+-->
+
+<robot name="easymile_ez10" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="vehicle_id" default="" />
+
+  <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/exterior/itemframe.urdf.xacro" />
+  <!-- <xacro:include filename="$(find
+  easymile_ez10_description)/shuttle/components/exterior/itemwheels.urdf.xacro"/> -->
+
+  <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/sensors/lidar.urdf.xacro" />
+  <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/sensors/motion.urdf.xacro" />
+
+  <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/gazebo.xacro" />
+
+  <!-- Global config derived from calibration -->
+  <xacro:arg name="shuttle" default="easyinch" />
+  <xacro:property name="calib_file"
+    value="$(find easymile_ez10_description)/calibration/$(arg shuttle).yaml" />
+  <xacro:property name="calib" value="${xacro.load_yaml(calib_file)}" />
+
+  <!-- Structure -->
+  <xacro:itemframe />
+  <!-- <xacro:itemwheels/> -->
+
+  <!-- Sensors -->
+  <xacro:velodyne suffix="front" />
+  <xacro:gps />
+
+</robot>

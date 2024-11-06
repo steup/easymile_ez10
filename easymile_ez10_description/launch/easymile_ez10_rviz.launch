@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+
+<launch>
+  <!-- Type of robot (shuttle) to launch. One of easy{mile, inch, sim} -->
+  <arg name="vehicle_type" default="easymile" />
+  <!-- Name and Namespace to load shuttle description under -->
+  <arg name="vehicle_id" default="shuttle" />
+
+  <group ns="$(arg vehicle_id)">
+
+    <include file="$(find easymile_ez10_description)/launch/easymile_ez10_description.launch">
+      <arg name="vehicle_type" value="$(arg vehicle_type)" />
+      <arg name="vehicle_id" value="$(arg vehicle_id)" />
+    </include>
+
+    <include file="$(find easymile_ez10_description)/launch/rviz.launch.xml">
+      <arg name="vehicle_id" value="$(arg vehicle_id)" />
+    </include>
+
+    <!-- TODO: no joint state publisher for robot/simulation? (or at least without gui) -->
+    <node pkg="joint_state_publisher_gui" type="joint_state_publisher_gui"
+      name="joint_state_publisher_gui" output="screen" />
+
+    <!-- Read joint positions from joint_states and publish as transform. -->
+    <node pkg="robot_state_publisher" type="robot_state_publisher" name="vehicle_state_publisher">
+      <param name="publish_frequency" value="30.0" />
+      <param name="tf_prefix" value="/$(arg vehicle_id)" /> <!-- if="$(eval
+      bool(arg('vehicle_id')))"/ -->
+      <!-- <param name="use_tf_static" value="false"/> -->
+    </node>
+
+  </group>
+
+</launch>

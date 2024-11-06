@@ -1,0 +1,792 @@
+<?xml version="1.0"?>
+
+<!-- easymile_ez10.urdf.xacro
+
+This file defines a model of a EasyMile EZ10 Gen. 2 Shuttle Bus 
+
+Lengths are measured in meters, angles are measured in radians, and masses are
+measured in kilograms. All of these values are approximations.
+
+To work with Gazebo, each link must have an inertial element, even if
+the link only serves to connect two joints. To be visible in Gazebo, a link
+must have a collision element. Furthermore, the link must have a Gazebo
+material.
+-->
+
+<robot name="easymile_ez10" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="vehicle_id" default=""/>
+
+  <!--  chassis in this context is the passenger compartment
+        chassis_length is measured along the x axis, chassis_width
+        along the y axis, and chassis_height along the z axis. -->
+  <xacro:property name="chassis_length" value="3.942"/>
+  <xacro:property name="chassis_width" value="1.998"/>
+  <xacro:property name="chassis_height" value="1.888"/>
+  <xacro:property name="chassis_mass" value="1"/>
+
+  <!--  base_plate in this context is the ladder frame of the vehicle
+        chassis_length is measured along the x axis, chassis_width
+        along the y axis, and chassis_height along the z axis. -->
+  <xacro:property name="base_plate_length" value="3.942"/>
+  <xacro:property name="base_plate_width" value="1.408"/>
+  <xacro:property name="base_plate_height" value="0.5"/>
+  <xacro:property name="base_plate_mass" value="5"/>
+
+    <!--  sill is mounted right and left of the base plate/ladder frame
+        chassis_length is measured along the x axis, chassis_width
+        along the y axis, and chassis_height along the z axis. -->
+  <xacro:property name="sill_length" value="2.070"/>
+  <xacro:property name="sill_width" value="0.295"/>
+  <xacro:property name="sill_height" value="0.5"/>
+  <xacro:property name="sill_mass" value="0.5"/>
+    
+    <!--  fenders are mounted right and left of the base plate/ladder frame
+        chassis_length is measured along the x axis, chassis_width
+        along the y axis, and chassis_height along the z axis. -->
+  <xacro:property name="fender_length" value="0.2"/>
+  <xacro:property name="fender_width" value="0.295"/>
+  <xacro:property name="fender_height" value="0.5"/>
+  <xacro:property name="fender_mass" value="0.1"/>
+
+      <!--  Air Condition is mounted on top of the chassis
+        chassis_length is measured along the x axis, chassis_width
+        along the y axis, and chassis_height along the z axis. -->
+  <xacro:property name="ac_length" value="2.0"/>
+  <xacro:property name="ac_width" value="1.0"/>
+  <xacro:property name="ac_height" value="0.27"/>
+  <xacro:property name="ac_mass" value="0.01"/>
+
+        <!--  Main window is mounted on the left of the chassis
+        chassis_length is measured along the x axis, chassis_width
+        along the y axis, and chassis_height along the z axis. -->
+  <xacro:property name="main_window_length" value="1.531"/>
+  <xacro:property name="main_window_width" value="0.01"/>
+  <xacro:property name="main_window_height" value="1.206"/>
+  <xacro:property name="main_window_mass" value="0.01"/>
+
+      <!--  Door is mounted on the right of the chassis
+        chassis_length is measured along the x axis, chassis_width
+        along the y axis, and chassis_height along the z axis. -->
+  <xacro:property name="door_length" value="1.242"/>
+  <xacro:property name="door_width" value="0.01"/>
+  <xacro:property name="door_height" value="1.918"/>
+  <xacro:property name="door_mass" value="0.01"/>
+
+      <!--  Side Windows are mounted on the left and on the right of the chassis
+        chassis_length is measured along the x axis, chassis_width
+        along the y axis, and chassis_height along the z axis. -->
+  <xacro:property name="side_window_length" value="0.741"/>
+  <xacro:property name="side_window_width" value="0.01"/>
+  <xacro:property name="side_window_height" value="1.206"/>
+  <xacro:property name="side_window_mass" value="0.01"/>
+
+      <!--  Driving windows are mounted on the front and on rear of the chassis
+        chassis_length is measured along the x axis, chassis_width
+        along the y axis, and chassis_height along the z axis. -->
+  <xacro:property name="driving_window_length" value="1.381"/>
+  <xacro:property name="driving_window_width" value="0.01"/>
+  <xacro:property name="driving_window_height" value="0.863"/>
+  <xacro:property name="driving_window_mass" value="0.01"/>
+
+  <!-- hub_dia and tire_dia are the diameters of the hub and tire,
+       respectively. hex_hub_depth is the distance that the hex hub is
+       inset from the outer edge of the tire. It is set so that each wheel
+       is a "zero offset" wheel. hex_hub_depth = tire_width / 2 -
+       axle_length. -->
+  <xacro:property name="hub_dia" value="0.4064"/>
+  <xacro:property name="tire_dia" value="0.66"/>
+  <xacro:property name="tire_width" value="0.195"/>
+  <xacro:property name="hex_hub_depth" value="0.0"/>
+  <xacro:property name="wheel_mass" value="0.29"/>
+
+  <!-- hex_hub_dist is the distance between left and right hex hubs when
+       the shock absorbers are fully extended. axle_length is the distance
+       from a U joint to the corresponding hex hub. wheel_travel is the
+       vertical wheel travel. -->
+  <xacro:property name="wheelbase" value="2.8"/>
+  <xacro:property name="hex_hub_dist" value="1.998"/>
+  <xacro:property name="axle_length" value="0.1"/>
+  <xacro:property name="wheel_travel" value="0.16"/>
+  <xacro:property name="shock_z_offset" value="0.229"/>
+
+  <!-- shock_eff_limit is 2 * ((shock_stroke / 2) * shock_spring_constant) N.
+       shock_stroke is 0.028575 meters. shock_spring_constant, an approximation
+       of a Traxxas Ultra Shock shock absorber spring's constant, is
+       437.817 N/m. -->
+  <xacro:property name="shock_eff_limit" value="70"/>
+  <xacro:property name="shock_vel_limit" value="15"/>
+  <!-- The specifications for a Titan(R) 550 motor could not be found, so the
+       stall torque of a Mabuchi Motor(R) RS-550VC-7525 motor was used instead.
+
+       num_spur_gear_teeth = 68
+       num_pinion_gear_teeth = 19
+       final_gear_ratio = (num_spur_gear_teeth / num_pinion_gear_teeth) *
+         5.22 = 18.68
+       stall_torque = 0.549 N m
+       axle_eff_limit = ((2 * stall_torque) * final_gear_ratio) / 4 =
+         5.12766 N m
+
+       max_speed = 40 mph (30+ mph) = 17.8816 m/s
+       axle_vel_limit = (2 * pi) * (max_speed / (pi * tire_dia)) =
+         244.8696 rad/s -->
+  <xacro:property name="axle_eff_limit" value="5.12766"/>
+  <xacro:property name="axle_vel_limit" value="17.00"/>
+
+  <!-- These constants are used to simulate a Traxxas 2056 servo operated at
+       6 V. servo_stall_torque is measured in N m. servo_no_load_speed is
+       measured in rad/s. -->
+  <xacro:property name="servo_stall_torque" value="50"/>
+  <xacro:property name="servo_no_load_speed" value="4.553"/>
+  
+  <material name="chassis_mat">
+    <color rgba="0.5 0.5 0.5 0.3"/>
+  </material>
+    <material name="base_plate_mat">
+    <color rgba="0.5 0.5 0.5 0.3"/>
+  </material>
+  <material name="sill_mat">
+    <color rgba="0.5 0.5 0.5 0.3"/>
+  </material>
+  <material name="fender_mat">
+    <color rgba="0.5 0.5 0.5 0.3"/>
+  </material>
+    <material name="ac_mat">
+    <color rgba="0.5 0.5 0.5 0.3"/>
+  </material>
+  <material name="tire_mat">
+    <color rgba="0 0 0 0.3"/>
+  </material>
+    <material name="main_window_mat">
+    <color rgba="1 1 1 0.3"/>
+  </material>
+    <material name="door_mat">
+    <color rgba="1 1 1 0.3"/>
+  </material>
+    <material name="side_window_mat">
+    <color rgba="1 1 1 0.3"/>
+  </material>
+    <material name="driving_window_mat">
+    <color rgba="1 1 1 0.3"/>
+  </material>
+
+  <!-- Null inertial element. This is needed to make the model work with
+       Gazebo. -->
+  <xacro:macro name="null_inertial">
+    <inertial>
+      <mass value="0.001"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- Inertia of a solid cuboid. Width is measured along the x axis, depth
+       along the y axis, and height along the z axis. -->
+  <xacro:macro name="solid_cuboid_inertial"
+               params="width depth height mass *origin">
+    <inertial>
+      <xacro:insert_block name="origin"/>
+      <mass value="${mass}"/>
+      <inertia ixx="${mass * (depth * depth + height * height) / 12}"
+               ixy="0" ixz="0"
+               iyy="${mass * (width * width + height * height) / 12}"
+               iyz="0"
+               izz="${mass * (width * width + depth * depth) / 12}"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- Inertia of a thick-walled cylindrical tube with open ends. Height is
+       measured along the z axis, which is the tube's axis. inner_rad and
+       outer_rad are the tube's inner and outer radii, respectively. -->
+  <xacro:macro name="thick_walled_tube_inertial"
+               params="inner_rad outer_rad height mass">
+    <inertial>
+      <mass value="${mass}"/>
+      <inertia ixx="${(1 / 12) * mass * (3 * (inner_rad * inner_rad +
+                    outer_rad * outer_rad) + height * height)}"
+               ixy="0" ixz="0"
+               iyy="${(1 / 12) * mass * (3 * (inner_rad * inner_rad +
+                    outer_rad * outer_rad) + height * height)}"
+               iyz="0"
+               izz="${mass * (inner_rad * inner_rad +
+                    outer_rad * outer_rad) / 2}"/>
+    </inertial>
+  </xacro:macro>
+
+  
+  <!-- Shock absorber -->
+  <xacro:macro name="shock"
+               params="lr_prefix fr_prefix lr_reflect fr_reflect child">
+    <joint name="${lr_prefix}_${fr_prefix}_shock" type="prismatic">
+      <parent link="base_plate"/>
+      <child link="${child}"/>
+
+      <origin xyz="${fr_reflect * wheelbase / 2}
+                   ${lr_reflect * ((hex_hub_dist / 2) - axle_length)}
+                   ${(wheel_travel / 2) - shock_z_offset}"/>
+      <axis xyz="0 0 -1"/>
+      <limit lower="${-wheel_travel / 2}" upper="${wheel_travel / 2}"
+             effort="${shock_eff_limit}" velocity="${shock_vel_limit}"/>
+    </joint>
+    <transmission name="${lr_prefix}_${fr_prefix}_shock_trans">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="${lr_prefix}_${fr_prefix}_shock">
+        <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+      </joint>
+      <actuator name="${lr_prefix}_${fr_prefix}_shock_act">
+        <!-- This hardwareInterface element exists for compatibility
+             with ROS Hydro. -->
+        <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+        <mechanicalReduction>1</mechanicalReduction>
+      </actuator>
+    </transmission>
+  </xacro:macro>
+
+  <!-- The "wheel" macro defines an axle carrier, axle, and wheel. -->
+  <xacro:macro name="wheel" params="lr_prefix fr_prefix lr_reflect">
+    <link name="${lr_prefix}_${fr_prefix}_axle_carrier">
+      <xacro:null_inertial/>
+    </link>
+
+    <!-- The left and right axles have the same axis so that identical
+         rotation values cause the wheels to rotate in the same direction. -->
+    <joint name="${lr_prefix}_${fr_prefix}_axle" type="continuous">
+      <parent link="${lr_prefix}_${fr_prefix}_axle_carrier"/>
+      <child link="${lr_prefix}_${fr_prefix}_wheel"/>
+      <origin rpy="${radians(90)} 0 0"/>
+      <axis xyz="0 0 -1"/>
+      <!--<limit effort="${axle_eff_limit}" velocity="${axle_vel_limit}"/> -->
+    </joint>
+    <transmission name="${lr_prefix}_${fr_prefix}_axle_trans">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="${lr_prefix}_${fr_prefix}_axle">
+        <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+      </joint>
+      <actuator name="${lr_prefix}_${fr_prefix}_axle_act">
+        <!-- This hardwareInterface element exists for compatibility
+             with ROS Hydro. -->
+        <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+        <mechanicalReduction>1</mechanicalReduction>
+      </actuator>
+    </transmission>
+
+    <link name="${lr_prefix}_${fr_prefix}_wheel">
+      <visual>
+        <origin xyz="0
+                     ${lr_reflect * (axle_length - (tire_width / 
+                     2 - hex_hub_depth))}
+                     0"/>
+        <geometry>
+          <cylinder radius="${tire_dia / 2}" length="${tire_width}"/>
+        </geometry>
+        <material name="tire_mat"/>
+      </visual>
+
+      <collision>
+        <origin xyz="0
+                     ${lr_reflect * (axle_length - (tire_width / 
+                     2 - hex_hub_depth))}
+                     0"/>
+        <geometry>
+          <cylinder radius="${tire_dia / 2}" length="${tire_width}"/>
+        </geometry>
+      </collision>
+
+      <xacro:thick_walled_tube_inertial
+          inner_rad="${hub_dia / 2}" outer_rad="${tire_dia / 2}"
+          height="${tire_width}" mass="${wheel_mass}"/>
+    </link>
+
+    <gazebo reference="${lr_prefix}_${fr_prefix}_wheel">
+      <material>Gazebo/Black</material>
+    </gazebo>
+  </xacro:macro>
+
+  <!-- Steering -->
+  <xacro:macro name="steering"
+               params="lr_prefix fr_prefix lr_reflect fr_reflect">
+    <xacro:shock lr_prefix="${lr_prefix}" fr_prefix="${fr_prefix}"
+                 lr_reflect="${lr_reflect}" fr_reflect="${fr_reflect}"
+                 child="${lr_prefix}_${fr_prefix}_steering_link"/>
+
+    <link name="${lr_prefix}_${fr_prefix}_steering_link">
+      <xacro:null_inertial/>
+    </link>
+
+    <joint name="${lr_prefix}_${fr_prefix}_steering_joint" type="revolute">
+      <parent link="${lr_prefix}_${fr_prefix}_steering_link"/>
+      <child link="${lr_prefix}_${fr_prefix}_axle_carrier"/>
+      <axis xyz="0 0 1"/>
+      <limit lower="${radians(-18)}" upper="${radians(18)}"
+             effort="${servo_stall_torque}" velocity="${servo_no_load_speed}"/>
+    </joint>
+    <transmission name="${lr_prefix}_${fr_prefix}_steering_trans">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="${lr_prefix}_${fr_prefix}_steering_joint">
+        <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+      </joint>
+      <actuator name="${lr_prefix}_${fr_prefix}_steering_act">
+        <!-- This hardwareInterface element exists for compatibility
+             with ROS Hydro. -->
+        <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+        <mechanicalReduction>1</mechanicalReduction>
+      </actuator>
+    </transmission>
+
+    <xacro:wheel lr_prefix="${lr_prefix}" fr_prefix="${fr_prefix}"
+                 lr_reflect="${lr_reflect}"/>
+  </xacro:macro>
+
+  <!-- base_footprint must have geometry so that its axes can be displayed in
+       rviz. -->     
+  <!-- Robot Footprint -->
+  <link name="base_true_footprint">
+    <visual>
+      <geometry>
+        <box size="0.0001 0.0001 0.0001"/>
+      </geometry>
+      <material name="chassis_mat"/>
+    </visual>
+  </link>
+  <gazebo reference="base_footprint">
+    <material>Gazebo/Grey</material>
+  </gazebo>
+  
+  <!-- base_link -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <box size="0.0001 0.0001 0.0001"/>
+      </geometry>
+      <material name="chassis_mat"/>
+    </visual>
+  </link>
+  <gazebo reference="base_link">
+    <material>Gazebo/Grey</material>
+  </gazebo>
+  
+  <joint name="base_link_to_base_true_footprint" type="fixed">
+  	<child link="base_true_footprint"/>
+  	<parent link="base_link"/>
+  	<origin xyz="0.0 0.0 -1.673" rpy="0 0 0"/>
+  </joint>
+
+
+  <!-- Chassis -->
+  <link name="chassis">
+    <visual>
+      <origin xyz="0 0 0"/>
+      <geometry>
+        <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+      </geometry>
+      <material name="chassis_mat"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0"/>
+      <geometry>
+        <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+      </geometry>
+    </collision>
+    <xacro:solid_cuboid_inertial
+        width="${chassis_length}" depth="${chassis_width}"
+        height="${chassis_height}" mass="${chassis_mass}">
+      <origin xyz="0 0 0"/>
+    </xacro:solid_cuboid_inertial>
+  </link>
+  <gazebo reference="chassis">
+    <material>Gazebo/Grey</material>
+  </gazebo>
+  <joint name="base_link_to_chassis" type="fixed">
+    <parent link="base_link"/>
+    <child link="chassis"/>
+  </joint>
+
+    <!-- Base Plate -->
+    <link name="base_plate">
+        <visual>
+            <geometry>
+                <box size="${base_plate_length} ${base_plate_width} ${base_plate_height}"/>
+            </geometry>
+            <material name="base_plate_mat"/>
+        </visual>
+        <collision>
+            <geometry>
+                <box size="${base_plate_length} ${base_plate_width} ${base_plate_height}"/>
+            </geometry>
+        </collision>
+        <xacro:solid_cuboid_inertial
+                width="${base_plate_length}" depth="${base_plate_width}"
+                height="${base_plate_height}" mass="${base_plate_mass}">
+                <origin xyz="0 0 ${-(chassis_height+base_plate_height)/2}"/> 
+        </xacro:solid_cuboid_inertial>
+  </link>
+  <gazebo reference="base_plate">
+    <material>Gazebo/Grey</material>
+  </gazebo>
+  <joint name="base_link_to_base_plate" type="fixed">
+    <parent link="base_link"/>
+    <child link="base_plate"/>
+    <origin xyz="0 0 ${-(chassis_height+base_plate_height)/2}"/>
+  </joint>
+
+<!-- sill -->
+    <!--xacro:macro name="sill" params="lr_prefix lr_reflect">
+        <link name="${lr_prefix}_sill">
+            <visual>
+                <geometry>
+                    <box size="${sill_length} ${sill_width} ${sill_height}"/>
+                </geometry>
+                <material name="sill_mat"/>
+            </visual>
+            <collision>
+                <geometry>
+                    <box size="${sill_length} ${sill_width} ${sill_height}"/>
+                </geometry>
+            </collision>
+            <xacro:solid_cuboid_inertial
+                width="${sill_length}" depth="${sill_width}"
+                height="${sill_height}" mass="${sill_mass}">
+                <origin xyz="0 ${(base_plate_width/2+sill_width/2)*lr_reflect} 0"/> 
+            </xacro:solid_cuboid_inertial>
+        </link>
+        <gazebo reference="${lr_prefix}_sill">
+            <material>Gazebo/Grey</material>
+        </gazebo>
+    
+        <joint name="${lr_prefix}_sill_joint" type="fixed">
+            <parent link="base_plate"/>
+            <child link="${lr_prefix}_sill"/>
+            <origin xyz="0 ${(base_plate_width/2+sill_width/2)*lr_reflect} 0"/>
+        </joint>
+  
+    </xacro:macro>
+
+<xacro:sill lr_prefix="right" lr_reflect="-1"/>
+<xacro:sill lr_prefix="left"  lr_reflect="1"/-->
+
+<!-- Fender -->
+ <!--xacro:macro name="fender" params="lr_prefix fr_prefix lr_reflect fr_reflect">
+    <link name="${lr_prefix}_${fr_prefix}_fender">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <box size="${fender_length} ${fender_width} ${fender_height}"/>
+        </geometry>
+        <material name="fender_mat"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <box size="${fender_length} ${fender_width} ${fender_height}"/>
+        </geometry>
+      </collision>
+      <xacro:solid_cuboid_inertial
+                width="${fender_length}" depth="${fender_width}"
+                height="${fender_height}" mass="${fender_mass}">
+                <origin xyz="${(chassis_length/2-fender_length/2)*fr_reflect} ${(chassis_width/2-fender_width/2)*lr_reflect} 0" rpy="0 0 0"/> 
+        </xacro:solid_cuboid_inertial>
+    </link>
+    <gazebo reference="${lr_prefix}_${fr_prefix}_fender">
+            <material>Gazebo/Grey</material>
+    </gazebo>
+    
+    <joint name="${lr_prefix}_${fr_prefix}_fender_joint" type="fixed">
+      <parent link="base_plate"/>
+      <child link="${lr_prefix}_${fr_prefix}_fender"/>
+ros static_transform_publisher      <origin xyz="${(chassis_length/2-fender_length/2)*fr_reflect} ${(chassis_width/2-fender_width/2)*lr_reflect} 0" rpy="0 0 0"/>
+    </joint>
+    
+  </xacro:macro>
+
+<xacro:fender lr_prefix="right" fr_prefix="front" lr_reflect="-1" fr_reflect="1"/>
+<xacro:fender lr_prefix="left" fr_prefix="rear" lr_reflect="1" fr_reflect="-1"/>
+<xacro:fender lr_prefix="right" fr_prefix="rear" lr_reflect="-1" fr_reflect="-1"/>
+<xacro:fender lr_prefix="left" fr_prefix="front" lr_reflect="1" fr_reflect="1"/-->  
+
+  <!-- Air Condition -->
+  <link name="air_condition">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <box size="${ac_length} ${ac_width} ${ac_height}"/>
+        </geometry>
+        <material name="ac_mat"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <box size="${ac_length} ${ac_width} ${ac_height}"/>
+        </geometry>
+      </collision>
+      <xacro:solid_cuboid_inertial
+                width="${ac_length}" depth="${ac_width}"
+                height="${ac_height}" mass="${ac_mass}">
+                <origin xyz="0 0 ${chassis_height/2+ac_height/2}" rpy="0 0 0"/> 
+        </xacro:solid_cuboid_inertial>
+    </link>
+    <gazebo reference="air_condition">
+            <material>Gazebo/Grey</material>
+    </gazebo>
+
+    
+    <joint name="air_condition_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="air_condition"/>
+      <origin xyz="0 0 ${chassis_height/2+ac_height/2}" rpy="0 0 0"/>
+    </joint>
+
+<!-- Main Window -->
+    <!--link name="main_window">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <box size="${main_window_length} ${main_window_width} ${main_window_height}"/>
+        </geometry>
+        <material name="main_window_mat"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <box size="${main_window_length} ${main_window_width} ${main_window_height}"/>
+        </geometry>
+      </collision>
+      <xacro:solid_cuboid_inertial
+                width="${main_window_length}" depth="${main_window_width}"
+                height="${main_window_height}" mass="${main_window_mass}">
+                <origin xyz="0 ${chassis_width/2} ${-0.2+door_height/2-side_window_height/2}" rpy="0 0 0"/>
+        </xacro:solid_cuboid_inertial>
+    </link>
+    <gazebo reference="main_window">
+            <material>Gazebo/white</material>
+    </gazebo>
+
+    <joint name="main_window_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="main_window"/>
+      <origin xyz="0 ${chassis_width/2} ${-0.2+door_height/2-side_window_height/2}" rpy="0 0 0"/>
+    </joint-->
+
+<!-- Door -->
+        <!--link name="door">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <box size="${door_length} ${door_width} ${door_height}"/>
+        </geometry>
+        <material name="door_mat"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <box size="${door_length} ${door_width} ${door_height}"/>
+        </geometry>
+      </collision>
+      <xacro:solid_cuboid_inertial
+                width="${door_length}" depth="${door_width}"
+                height="${door_height}" mass="${door_mass}">
+                <origin xyz="0 -${chassis_width/2} -0.2" rpy="0 0 0"/>
+        </xacro:solid_cuboid_inertial>
+    </link>
+    <gazebo reference="door">
+            <material>Gazebo/white</material>
+    </gazebo>
+
+    <joint name="door_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="door"/>
+      <origin xyz="0 -${chassis_width/2} -0.2" rpy="0 0 0"/>
+    </joint-->
+
+<!-- Side Windows -->
+ <!--xacro:macro name="side_window" params="lr_prefix fr_prefix lr_reflect fr_reflect">
+    <link name="${lr_prefix}_${fr_prefix}_side_window">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <box size="${side_window_length} ${side_window_width} ${side_window_height}"/>
+        </geometry>
+        <material name="side_window_mat"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <box size="${side_window_length} ${side_window_width} ${side_window_height}"/>
+        </geometry>
+      </collision>
+            <xacro:solid_cuboid_inertial
+                width="${side_window_length}" depth="${side_window_width}"
+                height="${side_window_height}" mass="${side_window_mass}">
+                <origin xyz="${(main_window_length/2+side_window_length/2+0.02)*fr_reflect} ${(chassis_width/2)*lr_reflect} ${-0.2+door_height/2-side_window_height/2}" rpy="0 0 0"/>
+        </xacro:solid_cuboid_inertial>
+    </link>
+    <gazebo reference="side_window">
+            <material>Gazebo/white</material>
+    </gazebo>
+
+    
+    <joint name="${lr_prefix}_${fr_prefix}_side_window_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="${lr_prefix}_${fr_prefix}_side_window"/>
+      <origin xyz="${(main_window_length/2+side_window_length/2+0.02)*fr_reflect} ${(chassis_width/2)*lr_reflect} ${-0.2+door_height/2-side_window_height/2}" rpy="0 0 0"/>
+    </joint>
+    
+  </xacro:macro>
+
+<xacro:side_window lr_prefix="right" fr_prefix="front" lr_reflect="-1" fr_reflect="1"/>
+<xacro:side_window lr_prefix="left" fr_prefix="rear" lr_reflect="1" fr_reflect="-1"/>
+<xacro:side_window lr_prefix="right" fr_prefix="rear" lr_reflect="-1" fr_reflect="-1"/>
+<xacro:side_window lr_prefix="left" fr_prefix="front" lr_reflect="1" fr_reflect="1"/-->   
+
+<!-- Driving Window -->
+ <!--xacro:macro name="driving_window" params="fr_prefix fr_reflect">
+    <link name="${fr_prefix}_driving_window">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 ${pi/2}" />
+        <geometry>
+          <box size="${driving_window_length} ${driving_window_width} ${driving_window_height}"/>
+        </geometry>
+        <material name="driving_window_mat"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+          <box size="${driving_window_length} ${driving_window_width} ${driving_window_height}"/>
+        </geometry>
+      </collision>
+      <xacro:solid_cuboid_inertial
+                width="${side_window_length}" depth="${side_window_width}"
+                height="${side_window_height}" mass="${side_window_mass}">
+                <origin xyz="${chassis_length/2*fr_reflect} 0 ${-0.2+door_height/2-side_window_height/2}" rpy="0 0 0"/>
+        </xacro:solid_cuboid_inertial>
+    </link>
+    <gazebo reference="driving_window">
+            <material>Gazebo/white</material>
+    </gazebo>
+    
+    <joint name="${fr_prefix}_driving_window_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="${fr_prefix}_driving_window"/>
+      <origin xyz="${chassis_length/2*fr_reflect} 0 ${-0.2+door_height/2-side_window_height/2}" rpy="0 0 0"/>
+    </joint>
+    
+  </xacro:macro-->
+
+<!--xacro:driving_window fr_prefix="front" fr_reflect="1"/>
+<xacro:driving_window fr_prefix="rear" fr_reflect="-1"/-->
+
+
+  <!-- Wheels -->
+  <xacro:steering lr_prefix="left" fr_prefix="front"
+                     lr_reflect="1" fr_reflect="1"/>
+  <xacro:steering lr_prefix="right" fr_prefix="front"
+                     lr_reflect="-1" fr_reflect="1"/>
+  <xacro:steering  lr_prefix="left" fr_prefix="rear"
+                    lr_reflect="1" fr_reflect="-1"/>
+  <xacro:steering  lr_prefix="right" fr_prefix="rear"
+                    lr_reflect="-1" fr_reflect="-1"/>
+
+ <!-- Lidar -->
+
+  <xacro:arg name="gpu" default="false"/>
+  <xacro:property name="gpu" value="$(arg gpu)"/>
+  <xacro:arg name="viz" default="false"/>
+  <xacro:property name="viz" value="$(arg viz)"/>
+
+  <!-- Velodyne VLP16 -->
+  <xacro:arg name="velodyne_front" default="true"/>
+  <xacro:property name="velodyne_front" value="$(arg velodyne_front)"/>
+  <xacro:if value="${velodyne_front}">
+    <xacro:include filename="$(find velodyne_description)/urdf/VLP-16.urdf.xacro"/>
+    <xacro:VLP-16 parent="base_true_footprint" name="velodyne_front" topic="velodyne_points_front" hz="10" samples="890" gpu="${gpu}" min_angle="-1.0" max_angle="1.0" organize_cloud="true" lasers="16" collision_range="0.3">
+      <origin xyz="1.96 0.0 0.83" rpy="${radians(-0.3)} ${radians(9.5)} ${radians(1)}" />
+    </xacro:VLP-16>
+  </xacro:if>
+  <xacro:arg name="velodyne_rear" default="true"/>
+  <xacro:property name="velodyne_rear" value="$(arg velodyne_rear)"/>
+  <xacro:if value="${velodyne_rear}">
+    <xacro:include filename="$(find velodyne_description)/urdf/VLP-16.urdf.xacro"/>
+    <xacro:VLP-16 parent="base_true_footprint" name="velodyne_rear" topic="velodyne_points_rear" hz="10" samples="890" gpu="${gpu}" min_angle="-1.0" max_angle="1.0" organize_cloud="true" lasers="16" collision_range="0.3">
+      <origin xyz="-1.96 0.0 0.845" rpy="${radians(0)} ${radians(8.35)} ${radians(180-2)}" />
+    </xacro:VLP-16>
+  </xacro:if>
+ 
+<!-- Sick LMS --> 
+ <xacro:include filename="$(find sick_scan)/urdf/sick_lms1xx.urdf.xacro"/>
+  <!-- considering LF fixed and eye-balling all other lasers wrt to it. TODO: global alignment -->
+  <xacro:sick_lms_1 name="sick_lms_lf" ns="$(arg vehicle_id)" parent="base_link" ros_topic="sick_lms_lf" length="0.105636" width="0.102301" height="0.161782" mass="1.1" x_offset="0.052811" z_offset="-0.008195" min_range="0.1" max_range="5">
+    <origin xyz="${chassis_length/2} ${chassis_width/2} -1.2" rpy="${radians(180)} 0 ${radians(45)}" />
+  </xacro:sick_lms_1>
+  <xacro:sick_lms_1 name="sick_lms_lr" ns="$(arg vehicle_id)" parent="base_link" ros_topic="sick_lms_lr" length="0.105636" width="0.102301" height="0.161782" mass="1.1" x_offset="0.052811" z_offset="-0.008195" min_range="0.1" max_range="5">
+    <origin xyz="-${chassis_length/2 - 0.26} ${chassis_width/2 + 0.02} -1.2" rpy="${radians(180)} 0 ${radians(45 + 90 - 0.25)}" />
+  </xacro:sick_lms_1>
+  <xacro:sick_lms_1 name="sick_lms_rf" ns="$(arg vehicle_id)" parent="base_link" ros_topic="sick_lms_rf" length="0.105636" width="0.102301" height="0.161782" mass="1.1" x_offset="0.052811" z_offset="-0.008195" min_range="0.1" max_range="5">
+    <origin xyz="${chassis_length/2 - 0.02} -${chassis_width/2 - 0.25} -1.2" rpy="${radians(180)} 0 -${radians(45 + 0.25)}" />
+  </xacro:sick_lms_1>
+  <xacro:sick_lms_1 name="sick_lms_rr" ns="$(arg vehicle_id)" parent="base_link" ros_topic="sick_lms_rr" length="0.105636" width="0.102301" height="0.161782" mass="1.1" x_offset="0.052811" z_offset="-0.008195" min_range="0.1" max_range="5">
+    <origin xyz="-${chassis_length/2 - 0.22} -${chassis_width/2 - 0.26} -1.2" rpy="${radians(180)} 0 -${radians(45 + 90 + 2.0)}" />
+  </xacro:sick_lms_1>
+
+<!-- Sick LD-MRS -->
+  <xacro:include filename="$(find sick_ldmrs_description)/urdf/sick_ldmrs_macros.urdf.xacro" />
+   <xacro:sick_ldmrs_internal name="sick_ldmrs_front" parent="air_condition" ros_topic="sick_ldmrs_points_front" length="0.0932" width="0.1645" height="0.088" mass="1.0" min_range="0.5" max_range="300" gpu="${gpu}"
+      mesh="package://sick_ldmrs_description/meshes/sick_ldmrs.dae">
+    <origin xyz="${ac_length/2 - 0.17} 0 0" rpy="0 0 0" />
+  </xacro:sick_ldmrs_internal>
+  <xacro:include filename="$(find sick_ldmrs_description)/urdf/sick_ldmrs_macros.urdf.xacro" />
+   <xacro:sick_ldmrs_internal name="sick_ldmrs_rear" parent="air_condition" ros_topic="sick_ldmrs_points_rear" length="0.0932" width="0.1645" height="0.088" mass="1.0" min_range="0.5" max_range="300" gpu="${gpu}"
+      mesh="package://sick_ldmrs_description/meshes/sick_ldmrs.dae">
+    <origin xyz="-${ac_length/2 - 0.17} 0.17 0" rpy="0 0 ${radians(180)}" />
+  </xacro:sick_ldmrs_internal>
+
+<!-- Cameras front shield and rear shield -->
+  <xacro:include filename="$(find gs3-pge-23s6c-c_description)/urdf/gsr-007-r0.urdf.xacro" />
+   <xacro:Camera-EZ10 name="camera_front" parent="base_true_footprint" topic="camera_front_stream" update_rate="48" horizontal_fov="1.5707" width="1920" height="1080" format="R8G8B8" noise="0.008">
+    <origin xyz=" 1.86 0 2.1" rpy="0 ${radians(4.5)} ${radians(1.1)}" />
+  </xacro:Camera-EZ10>
+  <xacro:include filename="$(find gs3-pge-23s6c-c_description)/urdf/gsr-007-r0.urdf.xacro" />
+   <xacro:Camera-EZ10 name="camera_rear" parent="base_true_footprint" topic="camera_rear_stream" update_rate="48" horizontal_fov="1.5707" width="1920" height="1080" format="R8G8B8" noise="0.008">
+    <origin xyz="-1.8 0 2.1" rpy="0 ${radians(5.0)} ${radians(180-0.5)}" />
+  </xacro:Camera-EZ10>
+  
+ <!-- XSENS MTI10 IMU -->
+<xacro:include filename="$(find xsens_mti_driver)/urdf/MTi_10.urdf.xacro" />
+   <xacro:mti_10 name="mti_10" parent="base_plate" topic="mti_10" update_rate="100" noise="0.000" vehicle_id="$(arg vehicle_id)">
+    <origin xyz="0 0 -0.25" rpy="0 0 0" />
+  </xacro:mti_10>
+  
+ <!-- Novatel FlexPak6 GNNS -->
+<xacro:include filename="$(find novatel_description)/urdf/novatel_flexpak6_gnns.urdf.xacro" />
+  <xacro:novatel_flexpak6_gnns name="novatel_flexpak6_gnns" parent="base_link" topic="novatel_flexpak6_gnns" update_rate="10">
+  <origin xyz="0.95 0.0 ${chassis_height/2+ac_height/2+0.1}" rpy="0 0 0" />
+</xacro:novatel_flexpak6_gnns>
+
+
+
+<gazebo>
+  <plugin name="p3d_base_controller" filename="libgazebo_ros_p3d.so">
+    <alwaysOn>true</alwaysOn>
+    <frameName>map</frameName>
+    <bodyName>base_true_footprint</bodyName>
+    <topicName>odom_temp</topicName>
+    <updateRate>30.0</updateRate>
+    <gaussianNoise>0.00</gaussianNoise>
+    <xyzOffsets>0 0 0</xyzOffsets>
+    <rpyOffsets>0 0 0</rpyOffsets>
+  </plugin>
+</gazebo>
+ 
+ <gazebo>
+    <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
+      <robotNamespace>/$(arg vehicle_id)</robotNamespace>
+    </plugin>
+  </gazebo>
+
+<gazebo>
+ <physics type='ode'>
+   <max_step_size>0.01</max_step_size>
+   <real_time_factor>1</real_time_factor>
+   <real_time_update_rate>100</real_time_update_rate>
+   <gravity>0 0 -9.8</gravity>
+ </physics>
+</gazebo>
+
+  
+</robot>

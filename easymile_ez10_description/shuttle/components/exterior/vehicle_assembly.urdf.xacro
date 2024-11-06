@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="vehicle_assembly">
+    <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/utils.xacro" />
+    <xacro:property name="name" value="vehicle_assembly" />
+
+    <link name="${name}">
+      <visual>
+        <geometry>
+          <mesh filename="package://easymile_ez10_description/meshes/visual/${name}.dae" />
+        </geometry>
+      </visual>
+
+      <collision>
+        <geometry>
+          <mesh filename="package://easymile_ez10_description/meshes/collision/${name}.dae" />
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="${calib[name]['parent']}_to_${name}" type="fixed">
+      <parent link="${calib[name]['parent']}" />
+      <child link="${name}" />
+      <xacro:calibration_origin />
+    </joint>
+
+  </xacro:macro>
+</robot>

@@ -1,0 +1,190 @@
+# Easymile ez10 calibrated parameters
+
+chassis:
+  length: 3.942
+  width: 1.998
+  height: 2.872
+  mass: 1000
+
+wheels:
+  base: 2.8        # Radstand (wheelbase)
+  gauge: 1.388     # Spurweite
+  travel: 0.16     # Shock absorber
+  tire:            # Reifen
+    radius: 0.33
+    width: 0.195
+  hub:             # Felge
+    radius: 0.2032
+  steering:
+    angle: ${radians(18)}  # TODO: reading this value doesnt work for some reason
+  mass: 30.0
+  
+vehicle_assembly:
+  parent: base_link
+  position:
+    x: 0
+    y: 0
+    z: 0.12
+  orientation:
+    r: 0
+    p: 0
+    y: 0
+
+# Sensors
+## Velodynes
+velodyne_front:
+  parent: base_link
+  position:
+    x: 1.96
+    y: 0.0
+    z: 0.83
+  orientation:
+    r: ${radians(-0.3)}
+    p: ${radians(9.5)}
+    y: ${radians(1)}
+
+
+velodyne_rear:
+  parent: base_link
+  position:
+    x: -1.96
+    y:  0.0
+    z:  0.845
+  orientation:
+    r: ${radians(0)}
+    p: ${radians(8.35)}
+    y: ${radians(180+1)}
+
+## Sick Safety Lasers
+sick_safety_front_left:
+  parent: base_link
+  # provide position of sensor 'mount point'. Actual origin of
+  # laser is offset in x=0.0549 and z=0.0367 in manufacturer urdf 
+  position:
+    x: 1.86
+    y: 0.95
+    z: 0.3
+  orientation:
+    r: ${radians(180)}
+    p: 0
+    y: ${radians(45)}
+
+sick_safety_front_right:
+  parent: base_link
+  # provide position of sensor 'mount point'. Actual origin of
+  # laser is offset in x=0.0549 and z=0.0367 in manufacturer urdf 
+  position:
+    x:  1.86
+    y: -0.95
+    z:  0.3
+  orientation:
+    r: ${radians(180)}
+    p: 0
+    y: ${radians(-45)}
+
+sick_safety_rear_left:
+  parent: base_link
+  # provide position of sensor 'mount point'. Actual origin of
+  # laser is offset in x=0.0549 and z=0.0367 in manufacturer urdf 
+  position:
+    x: -1.86
+    y:  0.95
+    z:  0.3
+  orientation:
+    r: ${radians(180)}
+    p: 0
+    y: ${radians(180 - 45)}
+    
+sick_safety_rear_right:
+  parent: base_link
+  # provide position of sensor 'mount point'. Actual origin of
+  # laser is offset in x=0.0549 and z=0.0367 in manufacturer urdf 
+  position:
+    x: -1.86
+    y: -0.85
+    z:  0.3
+  orientation:
+    r: ${radians(180)}
+    p: 0
+    y: ${radians(180 + 45)}
+
+## Sick LongRange
+sick_longrange_front:
+  parent: base_link
+  position:
+    x:  0.8
+    y:  0.0
+    z:  2.67
+  orientation:
+    r: 0
+    p: 0
+    y: 0
+
+sick_longrange_rear:
+  parent: base_link
+  position:
+    x: -0.8
+    y:  0.0
+    z:  2.67
+  orientation:
+    r: 0
+    p: 0
+    y: ${radians(180)}
+
+## Basler Camera
+camera_front:
+  parent: base_link
+  position:
+    x:  1.75
+    y:  0.0
+    z:  2.1
+  orientation:
+    r: 0
+    p: ${radians(4.5)}
+    y: ${radians(1.1)}
+
+camera_rear:
+  parent: base_link
+  position:
+    x: -1.8
+    y:  0.0
+    z:  2.1
+  orientation:
+    r: 0
+    p: ${radians(5.0)}
+    y: ${radians(180-0.5)}
+
+## Novatel FlexPak6 GNNS
+gps_front:
+  parent: base_link
+  position:
+    x: 0.55
+    y: 0.0
+    z: 2.87
+  orientation:
+    r: 0
+    p: 0
+    y: 0
+
+gps_rear:
+  parent: base_link
+  position:
+    x: -0.55
+    y: 0.0
+    z: 2.87
+  orientation:
+    r: 0
+    p: 0
+    y: 0
+
+## XSENS MTI10 IMU
+imu:
+  parent: base_plate
+  position:
+    x:  0.0
+    y:  0.0
+    z:  0.0
+  orientation:
+    r: 0
+    p: 0
+    y: 0

@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+
+<launch>
+
+  <include file="$(find easymile_ez10_description)/launch/easymile_ez10.launch">
+    <arg name="shuttle" value="easymile" />
+    <arg name="vehicle_id" value="mile" />
+  </include>
+
+  <include file="$(find easymile_ez10_description)/launch/easymile_ez10.launch">
+    <arg name="shuttle" value="easyinch" />
+    <arg name="vehicle_id" value="inch" />
+  </include>
+
+  <!-- Put both vehicles somewhere in the scene -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="shuttle_locator"
+    args="0 -3.0 1.673 0 0 0 1 map mile/base_link" />
+  <node pkg="tf2_ros" type="static_transform_publisher" name="easyinch_locator"
+    args="1 1.0 0.5 0 0 0 1 map inch/base_link" />
+
+  <include file="$(find easymile_ez10_description)/launch/rviz.launch">
+    <arg name="rviz_config" value="multi.rviz" />
+  </include>
+</launch>

@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Parameterized basler ace2 urdf -->
+  <xacro:macro name="basler_ace2" params="*origin name:=pylon_camera parent:=base_link">
+    <!-- Projection Center of Camera following ROS-Coordinate Conventions -->
+    <!-- Dont add a visual representation s.t. rviz Camera-Plugins arent blocked -->
+    <link name="${name}_scan_link" />
+    <joint name="${name}_joint" type="fixed">
+      <xacro:insert_block name="origin" />
+      <parent link="${parent}" />
+      <child link="${name}_scan_link" />
+    </joint>
+
+    <!-- and following Open-CV-Coordinate Conventions -->
+    <link name="${name}_optical_link" />
+    <joint name="${name}_optical_joint" type="fixed">
+      <parent link="${name}_scan_link" />
+      <child link="${name}_optical_link" />
+      <origin xyz="0 0 0" rpy="${radians(-90)} 0 ${radians(-90)}" />
+    </joint>
+
+    <gazebo reference="${name}_scan_link">
+      <sensor type="camera" name="${name}">
+        <camera name="${name}">
+          <update_rate>15</update_rate>
+          <horizontal_fov>1.57</horizontal_fov>
+          <image>
+            <width>2840</width>
+            <height>2840</height>
+            <format>2840</format>
+          </image>
+          <clip>
+            <near>0.1</near>
+            <far>100</far>
+          </clip>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.01</stddev>
+          </noise>
+        </camera>
+        <plugin name="camera_controller" filename="libgazebo_ros_camera.so">
+          <alwaysOn>true</alwaysOn>
+          <updateRate>15</updateRate>
+          <cameraName>${name}</cameraName>
+          <imageTopicName>image_raw</imageTopicName>
+          <cameraInfoTopicName>camera_info</cameraInfoTopicName>
+          <frameName>${name}_base_link</frameName>
+          <hackBaseline>0.07</hackBaseline>
+          <distortionK1>0.0</distortionK1>
+          <distortionK2>0.0</distortionK2>
+          <distortionK3>0.0</distortionK3>
+          <distortionT1>0.0</distortionT1>
+          <distortionT2>0.0</distortionT2>
+        </plugin>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+
+  <!-- Camera Wrapper reading calibration from yaml -->
+  <xacro:macro name="camera" params="suffix">
+    <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/utils.xacro" />
+    <xacro:property name="name" value="camera_${suffix}" />
+
+    <xacro:basler_ace2 name="${name}" parent="${calib[name]['parent']}">
+      <xacro:calibration_origin />
+    </xacro:basler_ace2>
+  </xacro:macro>
+</robot>

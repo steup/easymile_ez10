@@ -1,0 +1,23 @@
+<launch>
+  <!-- Type of robot (shuttle) to launch. One of easy{mile, inch, sim} -->
+  <arg name="vehicle_type" default="easymile" />
+  <!-- Name and Namespace to load shuttle description under -->
+  <arg name="vehicle_id" default="shuttle" />
+
+  <!-- Parameters -->
+  <arg name="velodyne_front" default="true" />
+  <arg name="velodyne_rear" default="true" />
+  <arg name="sensor_viz" default="false" />
+  <arg name="gpu" default="false" />
+
+  <param name="robot_description"
+    command="xacro $(find easymile_ez10_description)/shuttle/$(arg vehicle_type).urdf.xacro
+                  vehicle_type:=$(arg vehicle_type)
+                  vehicle_id:=$(arg vehicle_id)
+                  velodyne_front:=$(arg velodyne_front)
+                  velodyne_rear:=$(arg velodyne_rear)
+                  viz:=$(arg sensor_viz)
+                  gpu:=$(arg gpu)" />
+
+
+</launch>

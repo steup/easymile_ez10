@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="chassis">
+
+    <link name="base_link">
+      <!-- Multiple visuals allow to update parts of the model without having to
+         create various links -->
+      <visual>
+        <geometry>
+          <mesh filename="package://easymile_ez10_description/meshes/visual/aircon.dae" />
+        </geometry>
+      </visual>
+      <visual>
+        <geometry>
+          <mesh filename="package://easymile_ez10_description/meshes/visual/chassis.dae" />
+        </geometry>
+      </visual>
+      <visual>
+        <geometry>
+          <mesh filename="package://easymile_ez10_description/meshes/visual/lights.dae" />
+        </geometry>
+      </visual>
+      <visual>
+        <geometry>
+          <mesh filename="package://easymile_ez10_description/meshes/visual/fender.dae" />
+        </geometry>
+      </visual>
+
+      <collision>
+        <geometry>
+          <mesh filename="package://easymile_ez10_description/meshes/collision/aircon.dae" />
+        </geometry>
+      </collision>
+      <collision>
+        <geometry>
+          <mesh filename="package://easymile_ez10_description/meshes/collision/chassis.dae" />
+        </geometry>
+      </collision>
+      <collision>
+        <geometry>
+          <mesh filename="package://easymile_ez10_description/meshes/collision/fender.dae" />
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- Base Plate -->
+    <link name="base_plate" />
+
+    <!-- Central link for wheel assembly -->
+    <joint name="base_link_to_base_plate" type="fixed">
+      <parent link="base_link" />
+      <child link="base_plate" />
+      <origin xyz="0 0 0.33" />
+    </joint>
+
+  </xacro:macro>
+
+</robot>

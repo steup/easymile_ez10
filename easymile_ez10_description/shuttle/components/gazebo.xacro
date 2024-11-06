@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+
+<robot name="easymile_ez10" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <gazebo>
+    <plugin name="p3d_base_controller" filename="libgazebo_ros_p3d.so">
+      <alwaysOn>true</alwaysOn>
+      <frameName>map</frameName>
+      <bodyName>base_true_footprint</bodyName>
+      <topicName>odom_temp</topicName>
+      <updateRate>30.0</updateRate>
+      <gaussianNoise>0.00</gaussianNoise>
+      <xyzOffsets>0 0 0</xyzOffsets>
+      <rpyOffsets>0 0 0</rpyOffsets>
+    </plugin>
+  </gazebo>
+
+  <gazebo>
+    <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
+      <robotNamespace>/$(arg vehicle_id)</robotNamespace>
+    </plugin>
+  </gazebo>
+
+  <gazebo>
+    <physics type='ode'>
+      <max_step_size>0.01</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>100</real_time_update_rate>
+      <gravity>0 0 -9.8</gravity>
+    </physics>
+  </gazebo>
+
+</robot>

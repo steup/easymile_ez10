@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+
+<launch>
+  <arg name="vehicle_id" default="" />
+  <arg name="rviz_config" default="single.rviz" />
+
+  <!-- Precompute whether to nest rviz in a namespace -->
+  <arg name="_use_ns" default="$(eval bool(arg('vehicle_id')))" />
+
+  <node if="$(arg _use_ns)" name="rviz" pkg="rviz" type="rviz" ns="$(arg vehicle_id)"
+    required="true" output="screen"
+    args="-d $(find easymile_ez10_description)/config/$(arg rviz_config)" />
+  <node unless="$(arg _use_ns)" name="rviz" pkg="rviz" type="rviz" required="true" output="screen"
+    args="-d $(find easymile_ez10_description)/config/$(arg rviz_config)" />
+</launch>

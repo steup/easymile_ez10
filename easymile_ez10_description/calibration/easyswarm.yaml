@@ -1,0 +1,174 @@
+# Easymile ez10 calibrated parameters
+
+chassis:
+  length: 3.942
+  width: 1.998
+  height: 2.872
+  mass: 1000
+
+wheels:
+  base: 2.8        # Radstand (wheelbase)
+  gauge: 1.388     # Spurweite
+  travel: 0.16     # Shock absorber
+  tire:            # Reifen
+    radius: 0.33
+    width: 0.195
+  hub:             # Felge
+    radius: 0.2032
+  steering:
+    angle: ${radians(18)}  # TODO: reading this value doesnt work for some reason
+  mass: 30.0
+  
+
+# Sensors
+## Velodynes
+velodyne_front:
+  parent: base_footprint
+  position:
+    x: 1.956
+    y: 0.047
+    z: 0.8
+  orientation:
+    r: 0
+    p: ${radians(9)}
+    y: ${radians(-1)}
+
+velodyne_rear:
+  parent: base_footprint
+  position:
+    x: -1.986
+    y: -0.033
+    z:  0.8
+  orientation:
+    r: 0
+    p: ${radians(9)}
+    y: ${radians(180-2)}
+
+
+## Sick Safety Lasers
+sick_safety_lf:
+  parent: base_footprint
+  position:
+    x: 1.856
+    y: 0.86575
+    z: 0.4
+  orientation:
+    r: ${radians(180)}
+    p: 0
+    y: ${radians(45)}
+
+sick_safety_lr:
+  parent: base_footprint
+  position:
+    x: 1.826
+    y: 0.88575
+    z: 0.4
+  orientation:
+    r: ${radians(180)}
+    p: 0
+    y: ${radians(45 + 90 - 0.25)}
+
+sick_safety_rf:
+  parent: base_footprint
+  position:
+    x: 1.836
+    y: 0.88225
+    z: 0.4
+  orientation:
+    r: ${radians(180)}
+    p: 0
+    y: -${radians(45 + 0.25)}
+    
+sick_safety_rr:
+  parent: base_footprint
+  position:
+    x: 1.866
+    y: 0.86925
+    z: 0.4
+  orientation:
+    r: ${radians(180)}
+    p: 0
+    y: -${radians(45 + 90 + 2.0)}
+
+## Sick LongRange
+sick_longrange_front:
+  parent: base_footprint
+  position:
+    x:  0.8
+    y:  0.0
+    z:  2.67
+  orientation:
+    r: 0
+    p: 0
+    y: 0
+
+sick_longrange_rear:
+  parent: base_footprint
+  position:
+    x: -0.8
+    y:  0.0
+    z:  2.67
+  orientation:
+    r: 0
+    p: 0
+    y: ${radians(180)}
+
+## Basler Camera
+camera_front:
+  parent: base_footprint
+  position:
+    x:  1.7
+    y:  0.0
+    z:  2.4
+
+  orientation:
+    r: 0
+    p: ${radians(10)}
+    y: 0
+
+camera_rear:
+  parent: base_footprint
+  position:
+    x: -1.7
+    y:  0.0
+    z:  2.4
+
+  orientation:
+    r: 0
+    p: ${radians(10)}
+    y: ${radians(180)}
+
+## Novatel FlexPak6 GNNS
+gps_front:
+  parent: base_footprint
+  position:
+    x: 0.55
+    y: 0.0
+    z: 2.87
+  orientation:
+    r: 0
+    p: 0
+    y: 0
+
+gps_rear:
+  parent: base_footprint
+  position:
+    x: -0.55
+    y: 0.0
+    z: 2.87
+  orientation:
+    r: 0
+    p: 0
+    y: 0
+
+## XSENS MTI10 IMU
+imu:
+  parent: base_plate
+  position:
+    x:  0.0
+    y:  0.0
+    z:  0.0
+  orientation:
+    r: 0
+    p: 0
+    y: 0
