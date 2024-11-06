@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>easymile_ez10_wheel_state_publisher</name>
+  <version>0.0.0</version>
+  <description>The wheel_state_publisher package. Reads kinematics message obtained from the easymile ez10 canbus and publishes wheel rotation (steering and driving) as JointState Message.</description>
+
+  <maintainer email="adrian.koering@ovgu.de">Adrian Köring</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <build_depend>roscpp</build_depend>
+  <build_depend>sensor_msgs</build_depend>
+  <build_depend>easymile_ez10_canbus_msgs</build_depend>
+  <build_export_depend>roscpp</build_export_depend>
+  <build_export_depend>sensor_msgs</build_export_depend>
+  <build_export_depend>easymile_ez10_canbus_msgs</build_export_depend>
+  <exec_depend>roscpp</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>easymile_ez10_canbus_msgs</exec_depend>
+  
+</package>
