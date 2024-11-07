@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>easymile_ez10_apptainer</name>
+  <version>0.0.0</version>
+  <description>The easymile_ez10_apptainer package contains an apptainer defition file to recreate the AULA-KI workspace environment</description>
+  <maintainer email="adrian.koering@ovgu.de">Adrian Köring</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <export>
+    <architecture_independent/>
+  </export>
+</package>

@@ -1,0 +1,179 @@
+# sudo apptainer build aula20.sif aula20.def
+Bootstrap: docker
+From: ros:noetic-robot-focal
+
+%labels
+    Author: Adrian Köring
+    Version: 1.0
+
+%environment
+    export ROS_HOSTNAME=localhost
+    export ROS_MASTER_URI=http://localhost:11311
+
+%post
+    # Add ppa for newer mesa to support modern graphics cards
+    apt update && apt upgrade -y
+    apt install -y git
+    DEBIAN_FRONTEND=noninteractive apt install -y keyboard-configuration
+    apt install -y ros-noetic-desktop-full \
+                    ros-noetic-joint-state-publisher \
+                    ros-noetic-controller-manager-msgs \
+                    ros-noetic-joy \
+                    ros-noetic-rosserial \
+                    ros-noetic-srdfdom \
+                    ros-noetic-warehouse-ros \
+                    ros-noetic-move-base-msgs \
+                    ros-noetic-nav-core \
+                    ros-noetic-moveit \
+                    ros-noetic-moveit-msgs \
+                    ros-noetic-moveit-ros-planning \
+                    ros-noetic-moveit-ros-planning-interface \
+                    ros-noetic-moveit-resources \
+                    ros-noetic-pr2-msgs \
+                    ros-noetic-image-geometry \
+                    ros-noetic-realsense2-camera \
+                    ros-noetic-pcl-ros \
+                    ros-noetic-ddynamic-reconfigure \
+                    ros-noetic-actionlib-tools \
+                    ros-noetic-tf2-sensor-msgs \
+                    ros-noetic-realsense2-description \
+                    ros-noetic-pilz-industrial-motion \
+                    ros-noetic-pilz-industrial-motion-planner \
+                    ros-noetic-industrial-trajectory-filters \
+                    ros-noetic-flexbe-onboard \
+                    ros-noetic-flexbe-widget \
+                    ros-noetic-flexbe-states \
+                    ros-noetic-navigation \
+                    ros-noetic-map-server \
+                    ros-noetic-image-proc \
+                    python3-catkin-tools \
+                    sqlite3-pcre \
+                    wget \
+                    tar \
+                    sqlite3 \
+                    tmux \
+                    git \
+                    git-lfs \
+                    vim \
+                    htop \
+                    libgtk2.0-dev \
+                    pkg-config \
+                    libavcodec-dev \
+                    libavformat-dev \
+                    libswscale-dev \
+                    libasio-dev
+
+
+    # # Install Python modules
+    # pip3 install setuptools==58.2.0 canopen numpy pyproj shapely geopandas "numpy<2" opencv-python
+
+    # # Manually installing proj
+    # cd /tmp 
+    # rm -rf proj-9.4.1
+    # wget https://download.osgeo.org/proj/proj-9.4.1.tar.gz
+    # tar -xvf proj-9.4.1.tar.gz
+    # rm -r proj-9.4.1.tar.gz
+    # cd proj-9.4.1
+    # mkdir build
+    # cd build
+    # cmake .. -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+    # make -j$(nproc)
+    # make install
+
+    # # Manually install Pangolin (for ORB SLAM 3)
+    # cd /opt
+    # git clone --recursive https://github.com/stevenlovegrove/Pangolin.git
+    # cd Pangolin
+    # rm scripts/install_prerequisites.sh
+    # cp /fixed_files/pangolin/install_prerequisites.sh scripts/install_prerequisites.sh
+    # ./scripts/install_prerequisites.sh recommended
+    # cmake -B build
+    # cmake --build build
+    # cmake --build build -t pypangolin_pip_install
+    # cd build
+    # make install
+
+    # # Manually install ORB SLAM 3
+    # cd /opt
+    # git clone https://github.com/zang09/ORB-SLAM3-STEREO-FIXED.git ORB_SLAM3
+    # cd ORB_SLAM3
+    # ./build.sh
+    # # install sophus
+    # cd Thirdparty/Sophus/build
+    # make install
+
+    # Manually install Opencv version 4.2.0
+    #wget https://github.com/opencv/opencv/archive/refs/tags/4.2.0.tar.gz
+    #tar -xvf  4.2.0.tar.gz
+    #rm -r 4.2.0.tar.gz
+    #cd opencv-4.2.0
+    #mkdir build
+    #cd build
+    #cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..
+    #make -j$(nproc)
+    #make install
+
+    # # Manually install cnpy
+    # cd /tmp
+    # rm -rf cnpy
+    # git clone https://github.com/rogersce/cnpy.git
+    # cd cnpy
+    # mkdir build
+    # cd build
+    # cmake .. -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=RELEASE -DBUILD_TESTING=OFF
+    # make -j$(nproc)
+    # make install
+
+    # # install basler drivers
+    # cd /workspace/drivers
+    # apt-get install -y ./codemeter*.deb ./pylon*.deb
+
+    # # Install rosdep dependencies with temp workspace
+    # cd /workspace
+    # rosdep init
+    # rosdep update
+    # rosdep install --from-paths src --ignore-src -r -y
+
+    # # create submodule workspace
+    # mkdir /opt/workspace
+    # mkdir /opt/workspace/src
+
+    # # install orbslam3 wrapper
+    # cd /opt/workspace/src
+    # git clone https://github.com/zang09/ORB_SLAM3_ROS2.git
+
+    # # install pylon-ros-camera
+    # cd /opt/workspace/src
+    # git clone https://github.com/basler/pylon-ros-camera
+
+    # # install rviz_satellite
+    # cd /opt/workspace/src
+    # git clone https://github.com/nobleo/rviz_satellite
+
+    # #install ublox
+    # cd /opt/workspace/src
+    # git clone http://github.com/KumarRobotics/ublox
+
+    # # install ntrip_client
+    # cd /opt/workspace/src
+    # git clone https://github.com/LORD-MicroStrain/ntrip_client.git
+
+    # # install dependencies for submodule workspace
+    # cd /opt/workspace
+    # rosdep update
+    # rosdep install --from-paths src --ignore-src -r -y
+
+    # colcon build
+    
+    # apt install -y libunwind-dev
+    # apt install -y ros-humble-nav2-bringup
+
+    # # clean apt install files and tmp stuff
+    # apt-get clean
+    # rm -rf /var/lib/apt/lists/*
+    # #rm -rf /tmp
+    # rm -rf /fixed_files
+    # rm -rf /workspace
+
+%runscript
+    /bin/bash
