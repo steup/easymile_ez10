@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<launch>
+    <!-- TODO: include gps launch file -->
+    <!-- TODO: might need http://wiki.ros.org/timed_roslaunch -->
+</launch>

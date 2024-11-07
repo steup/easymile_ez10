@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- Launch both of the shuttle's cameras -->
+  <arg name="enable_front_camera" default="true" />
+  <arg name="enable_rear_camera" default="true" />
+
+  <!-- Front Camera -->
+  <include file="$(dirname)/individual/camera.launch.xml" if="$(arg enable_front_camera)">
+    <arg name="suffix" value="front" />
+  </include>
+
+  <!-- Rear Camera -->
+  <include file="$(dirname)/individual/camera.launch.xml" if="$(arg enable_front_camera)">
+    <arg name="suffix" value="rear" />
+  </include>
+</launch>

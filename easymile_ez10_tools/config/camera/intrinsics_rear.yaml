@@ -1,0 +1,20 @@
+image_width: 2840
+image_height: 2840
+camera_name: camera_rear
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [1821.27386538239, 0, 1426.369058935923, 0, 1822.540874606669, 1431.270802403099, 0, 0, 1]
+distortion_model: plumb_bob
+distortion_coefficients:
+  rows: 1
+  cols: 5
+  data: [0.006790234256139591, -0.008826388571955867, -0.001420142483834516, 4.079732133816394e-05, 0]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1, 0, 0, 0, 1, 0, 0, 0, 1]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [1822.941162109375, 0, 1426.041553321309, 0, 0, 1823.545654296875, 1426.094664835415, 0, 0, 0, 1, 0]

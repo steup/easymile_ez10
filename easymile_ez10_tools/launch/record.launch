@@ -1,0 +1,32 @@
+<!--This launch file records (all / relevant) sensor messages into a rosbag file-->
+<launch>
+  <arg name="vehicle_id" default="vehicle_1" />
+  <group ns="$(arg vehicle_id)">
+    <node pkg="rosbag" type="record" name="record_rosbag"
+      args="record --lz4 -o ~/bags/$(arg vehicle_id)
+      /tf
+      /tf_static
+
+      odom
+      imu/data
+      joint_states
+      
+      pylon_camera_node_front/camera_info
+      pylon_camera_node_front/image_raw/compressed
+      pylon_camera_node_rear/camera_info
+      pylon_camera_node_rear/image_raw/compressed
+
+      velodyne_front/cloud
+      velodyne_rear/cloud
+      
+      longrange_front/cloud
+      longrange_rear/cloud
+      
+      safety_front_left/cloud
+      safety_front_right/cloud
+      safety_rear_left/cloud
+      safety_rear_right/cloud
+      ">
+    </node>
+  </group>
+</launch>

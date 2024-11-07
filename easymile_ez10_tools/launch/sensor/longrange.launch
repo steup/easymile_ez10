@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- Start both SICK LDMRS Longrange Lasers -->
+  <arg name="vehicle_id" />
+
+  <include file="$(dirname)/individual/longrange.launch.xml">
+    <arg name="suffix" value="front" />
+    <arg name="hostname" value="192.168.5.25" />
+    <arg name="vehicle_id" value="$(arg vehicle_id)" />
+  </include>
+
+  <include file="$(dirname)/individual/longrange.launch.xml">
+    <arg name="suffix" value="rear" />
+    <arg name="hostname" value="192.168.5.26" />
+    <arg name="vehicle_id" value="$(arg vehicle_id)" />
+  </include>
+</launch>

@@ -1,0 +1,861 @@
+Panels:
+  - Class: rviz/Displays
+    Help Height: 0
+    Name: Displays
+    Property Tree Widget:
+      Expanded:
+        - /Global Options1
+        - /TF1/Frames1
+        - /Front_Camera1
+        - /Rear_Camera1
+        - /Imu1/Axes properties1
+        - /Imu1/Acceleration properties1
+      Splitter Ratio: 0.5
+    Tree Height: 301
+  - Class: rviz/Selection
+    Name: Selection
+  - Class: rviz/Tool Properties
+    Expanded:
+      - /2D Pose Estimate1
+      - /2D Nav Goal1
+      - /Publish Point1
+    Name: Tool Properties
+    Splitter Ratio: 0.5886790156364441
+  - Class: rviz/Views
+    Expanded:
+      - /Current View1
+    Name: Views
+    Splitter Ratio: 0.5
+  - Class: rviz/Time
+    Name: Time
+    SyncMode: 0
+    SyncSource: LMS_151_LF
+Preferences:
+  PromptSaveOnExit: true
+Toolbars:
+  toolButtonStyle: 2
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Alpha: 0.5
+      Cell Size: 1
+      Class: rviz/Grid
+      Color: 160; 160; 164
+      Enabled: true
+      Line Style:
+        Line Width: 0.029999999329447746
+        Value: Lines
+      Name: Grid
+      Normal Cell Count: 0
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Plane: XY
+      Plane Cell Count: 10
+      Reference Frame: <Fixed Frame>
+      Value: true
+    - Alpha: 1
+      Class: rviz/RobotModel
+      Collision Enabled: false
+      Enabled: false
+      Links:
+        All Links Enabled: true
+        Expand Joint Details: false
+        Expand Link Details: false
+        Expand Tree: false
+        Link Tree Style: Links in Alphabetic Order
+      Name: RobotModel
+      Robot Description: /vehicle_1/robot_description
+      TF Prefix: vehicle_1
+      Update Interval: 0
+      Value: false
+      Visual Enabled: true
+    - Class: rviz/TF
+      Enabled: true
+      Filter (blacklist): ""
+      Filter (whitelist): ""
+      Frame Timeout: 15
+      Frames:
+        All Enabled: false
+        gps_back:
+          Value: false
+        gps_front:
+          Value: false
+        idcubic:
+          Value: true
+        sim/mti_10_link:
+          Value: false
+        vehicle_1/air_condition:
+          Value: false
+        vehicle_1/base_footprint:
+          Value: true
+        vehicle_1/base_link:
+          Value: false
+        vehicle_1/base_plate:
+          Value: false
+        vehicle_1/base_true_footprint:
+          Value: false
+        vehicle_1/camera_front_optical_link:
+          Value: false
+        vehicle_1/camera_front_scan_link:
+          Value: false
+        vehicle_1/camera_rear_optical_link:
+          Value: false
+        vehicle_1/camera_rear_scan_link:
+          Value: false
+        vehicle_1/chassis:
+          Value: false
+        vehicle_1/heading_link:
+          Value: false
+        vehicle_1/map:
+          Value: false
+        vehicle_1/mti_10_link:
+          Value: false
+        vehicle_1/novatel_flexpak6_gnns_link:
+          Value: false
+        vehicle_1/odom:
+          Value: false
+        vehicle_1/sick_ldmrs_front_laser:
+          Value: false
+        vehicle_1/sick_ldmrs_front_mount_link:
+          Value: false
+        vehicle_1/sick_ldmrs_rear_laser:
+          Value: false
+        vehicle_1/sick_ldmrs_rear_mount_link:
+          Value: false
+        vehicle_1/sick_lms_lf_laser:
+          Value: false
+        vehicle_1/sick_lms_lf_mount_link:
+          Value: false
+        vehicle_1/sick_lms_lr_laser:
+          Value: false
+        vehicle_1/sick_lms_lr_mount_link:
+          Value: false
+        vehicle_1/sick_lms_rf_laser:
+          Value: false
+        vehicle_1/sick_lms_rf_mount_link:
+          Value: false
+        vehicle_1/sick_lms_rr_laser:
+          Value: false
+        vehicle_1/sick_lms_rr_mount_link:
+          Value: false
+        vehicle_1/vehicle_assembly:
+          Value: false
+        vehicle_1/velodyne_front:
+          Value: false
+        vehicle_1/velodyne_front_base_link:
+          Value: false
+        vehicle_1/velodyne_rear:
+          Value: false
+        vehicle_1/velodyne_rear_base_link:
+          Value: false
+        world:
+          Value: false
+      Marker Alpha: 0.800000011920929
+      Marker Scale: 5
+      Name: TF
+      Show Arrows: true
+      Show Axes: true
+      Show Names: true
+      Tree:
+        vehicle_1/map:
+          vehicle_1/odom:
+            vehicle_1/base_footprint:
+              vehicle_1/base_link:
+                gps_back:
+                  {}
+                gps_front:
+                  {}
+                sim/mti_10_link:
+                  {}
+                vehicle_1/air_condition:
+                  vehicle_1/sick_ldmrs_front_mount_link:
+                    vehicle_1/sick_ldmrs_front_laser:
+                      {}
+                  vehicle_1/sick_ldmrs_rear_mount_link:
+                    vehicle_1/sick_ldmrs_rear_laser:
+                      {}
+                vehicle_1/base_plate:
+                  vehicle_1/mti_10_link:
+                    {}
+                vehicle_1/base_true_footprint:
+                  vehicle_1/camera_front_scan_link:
+                    vehicle_1/camera_front_optical_link:
+                      idcubic:
+                        {}
+                  vehicle_1/camera_rear_scan_link:
+                    vehicle_1/camera_rear_optical_link:
+                      {}
+                  vehicle_1/vehicle_assembly:
+                    {}
+                  vehicle_1/velodyne_front_base_link:
+                    vehicle_1/velodyne_front:
+                      {}
+                  vehicle_1/velodyne_rear_base_link:
+                    vehicle_1/velodyne_rear:
+                      {}
+                vehicle_1/chassis:
+                  {}
+                vehicle_1/heading_link:
+                  {}
+                vehicle_1/novatel_flexpak6_gnns_link:
+                  {}
+                vehicle_1/sick_lms_lf_mount_link:
+                  vehicle_1/sick_lms_lf_laser:
+                    {}
+                vehicle_1/sick_lms_lr_mount_link:
+                  vehicle_1/sick_lms_lr_laser:
+                    {}
+                vehicle_1/sick_lms_rf_mount_link:
+                  vehicle_1/sick_lms_rf_laser:
+                    {}
+                vehicle_1/sick_lms_rr_mount_link:
+                  vehicle_1/sick_lms_rr_laser:
+                    {}
+          world:
+            {}
+      Update Interval: 0
+      Value: true
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+        Value: true
+      Axis: Z
+      Channel Name: ring
+      Class: rviz/PointCloud2
+      Color: 255; 255; 255
+      Color Transformer: Intensity
+      Decay Time: 0
+      Enabled: true
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Min Color: 0; 0; 0
+      Name: Velodyne_Front
+      Position Transformer: XYZ
+      Queue Size: 10
+      Selectable: true
+      Size (Pixels): 3
+      Size (m): 0.05000000074505806
+      Style: Flat Squares
+      Topic: /vehicle_1/velodyne_points_front
+      Unreliable: false
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: true
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+        Value: true
+      Axis: Z
+      Channel Name: ring
+      Class: rviz/PointCloud2
+      Color: 255; 255; 255
+      Color Transformer: Intensity
+      Decay Time: 0
+      Enabled: true
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Min Color: 0; 0; 0
+      Name: Velodyne_Rear
+      Position Transformer: XYZ
+      Queue Size: 10
+      Selectable: true
+      Size (Pixels): 3
+      Size (m): 0.05000000074505806
+      Style: Flat Squares
+      Topic: /vehicle_1/velodyne_points_rear
+      Unreliable: false
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: true
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+        Value: true
+      Axis: Z
+      Channel Name: intensity
+      Class: rviz/LaserScan
+      Color: 237; 212; 0
+      Color Transformer: FlatColor
+      Decay Time: 0
+      Enabled: true
+      Invert Rainbow: false
+      Max Color: 252; 233; 79
+      Min Color: 0; 0; 0
+      Name: LMS_151_LF
+      Position Transformer: XYZ
+      Queue Size: 10
+      Selectable: true
+      Size (Pixels): 3
+      Size (m): 0.05000000074505806
+      Style: Flat Squares
+      Topic: /vehicle_1/lf_scan
+      Unreliable: false
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: true
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+        Value: true
+      Axis: Z
+      Channel Name: intensity
+      Class: rviz/LaserScan
+      Color: 237; 212; 0
+      Color Transformer: FlatColor
+      Decay Time: 0
+      Enabled: true
+      Invert Rainbow: false
+      Max Color: 237; 212; 0
+      Min Color: 0; 0; 0
+      Name: LMS_151_LR
+      Position Transformer: XYZ
+      Queue Size: 10
+      Selectable: true
+      Size (Pixels): 3
+      Size (m): 0.05000000074505806
+      Style: Flat Squares
+      Topic: /vehicle_1/lr_scan
+      Unreliable: false
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: true
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+        Value: true
+      Axis: Z
+      Channel Name: intensity
+      Class: rviz/LaserScan
+      Color: 237; 212; 0
+      Color Transformer: FlatColor
+      Decay Time: 0
+      Enabled: true
+      Invert Rainbow: false
+      Max Color: 237; 212; 0
+      Min Color: 0; 0; 0
+      Name: LMS_151_RF
+      Position Transformer: XYZ
+      Queue Size: 10
+      Selectable: true
+      Size (Pixels): 3
+      Size (m): 0.05000000074505806
+      Style: Flat Squares
+      Topic: /vehicle_1/rf_scan
+      Unreliable: false
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: true
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+        Value: true
+      Axis: Z
+      Channel Name: intensity
+      Class: rviz/LaserScan
+      Color: 237; 212; 0
+      Color Transformer: FlatColor
+      Decay Time: 0
+      Enabled: true
+      Invert Rainbow: false
+      Max Color: 237; 212; 0
+      Min Color: 0; 0; 0
+      Name: LMS_151_RR
+      Position Transformer: XYZ
+      Queue Size: 10
+      Selectable: true
+      Size (Pixels): 3
+      Size (m): 0.05000000074505806
+      Style: Flat Squares
+      Topic: /vehicle_1/rr_scan
+      Unreliable: false
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: true
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+        Value: true
+      Axis: Z
+      Channel Name: ring
+      Class: rviz/PointCloud2
+      Color: 255; 255; 255
+      Color Transformer: ""
+      Decay Time: 0
+      Enabled: true
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Min Color: 0; 0; 0
+      Name: Sick_LD_MRS_Front
+      Position Transformer: XYZ
+      Queue Size: 10
+      Selectable: true
+      Size (Pixels): 3
+      Size (m): 0.05000000074505806
+      Style: Flat Squares
+      Topic: /vehicle_1/sim/ldrms_front
+      Unreliable: false
+      Use Fixed Frame: true
+      Use rainbow: false
+      Value: true
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+        Value: true
+      Axis: Z
+      Channel Name: intensity
+      Class: rviz/PointCloud2
+      Color: 255; 255; 255
+      Color Transformer: Intensity
+      Decay Time: 0
+      Enabled: true
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Min Color: 0; 0; 0
+      Name: Sick_LD_MRS_Rear
+      Position Transformer: XYZ
+      Queue Size: 10
+      Selectable: true
+      Size (Pixels): 3
+      Size (m): 0.05000000074505806
+      Style: Flat Squares
+      Topic: /vehicle_1/sim/ldrms_rear
+      Unreliable: false
+      Use Fixed Frame: true
+      Use rainbow: false
+      Value: true
+    - Class: rviz/Image
+      Enabled: true
+      Image Topic: /vehicle_1/pylon_camera_node_front/image_raw
+      Max Value: 1
+      Median window: 5
+      Min Value: 0
+      Name: Front_Camera
+      Normalize Range: true
+      Queue Size: 2
+      Transport Hint: compressed
+      Unreliable: false
+      Value: true
+    - Class: rviz/Image
+      Enabled: false
+      Image Topic: /vehicle_1/pylon_camera_node_rear/image_raw
+      Max Value: 1
+      Median window: 5
+      Min Value: 0
+      Name: Rear_Camera
+      Normalize Range: true
+      Queue Size: 2
+      Transport Hint: compressed
+      Unreliable: false
+      Value: false
+    - Acceleration properties:
+        Acc. vector alpha: 0.5
+        Acc. vector color: 255; 0; 0
+        Acc. vector scale: 0.5
+        Derotate acceleration: true
+        Enable acceleration: true
+      Axes properties:
+        Axes scale: 2
+        Enable axes: true
+      Box properties:
+        Box alpha: 1
+        Box color: 255; 0; 0
+        Enable box: false
+        x_scale: 1
+        y_scale: 1
+        z_scale: 1
+      Class: rviz_imu_plugin/Imu
+      Enabled: true
+      Name: Imu
+      Queue Size: 10
+      Topic: /vehicle_1/mti_10
+      Unreliable: false
+      Value: true
+      fixed_frame_orientation: true
+    - Angle Tolerance: 0.10000000149011612
+      Class: rviz/Odometry
+      Covariance:
+        Orientation:
+          Alpha: 0.5
+          Color: 255; 255; 127
+          Color Style: Unique
+          Frame: Local
+          Offset: 1
+          Scale: 1
+          Value: true
+        Position:
+          Alpha: 0.30000001192092896
+          Color: 204; 51; 204
+          Scale: 1
+          Value: true
+        Value: false
+      Enabled: false
+      Keep: 100
+      Name: Odometry
+      Position Tolerance: 0.10000000149011612
+      Queue Size: 10
+      Shape:
+        Alpha: 1
+        Axes Length: 1
+        Axes Radius: 0.10000000149011612
+        Color: 255; 25; 0
+        Head Length: 0.30000001192092896
+        Head Radius: 0.10000000149011612
+        Shaft Length: 1
+        Shaft Radius: 0.05000000074505806
+        Value: Arrow
+      Topic: /vehicle_1/odom
+      Unreliable: false
+      Value: false
+    - Alpha: 0.699999988079071
+      Class: rviz/Map
+      Color Scheme: costmap
+      Draw Behind: false
+      Enabled: false
+      Name: Map (Global Costmap)
+      Topic: /vehicle_1/move_base/global_costmap/costmap
+      Unreliable: false
+      Use Timestamp: false
+      Value: false
+    - Alpha: 0.699999988079071
+      Class: rviz/Map
+      Color Scheme: costmap
+      Draw Behind: false
+      Enabled: false
+      Name: Map (Local Costmap)
+      Topic: /vehicle_1/move_base/local_costmap/costmap
+      Unreliable: false
+      Use Timestamp: false
+      Value: false
+    - Alpha: 0.699999988079071
+      Class: rviz/Map
+      Color Scheme: map
+      Draw Behind: false
+      Enabled: true
+      Name: Map
+      Topic: /vehicle_1/map
+      Unreliable: false
+      Use Timestamp: false
+      Value: true
+    - Alpha: 1
+      Buffer Length: 1
+      Class: rviz/Path
+      Color: 239; 41; 41
+      Enabled: true
+      Head Diameter: 0.30000001192092896
+      Head Length: 0.20000000298023224
+      Length: 0.30000001192092896
+      Line Style: Lines
+      Line Width: 0.029999999329447746
+      Name: Global Path
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Pose Color: 255; 85; 255
+      Pose Style: None
+      Queue Size: 10
+      Radius: 0.029999999329447746
+      Shaft Diameter: 0.10000000149011612
+      Shaft Length: 0.10000000149011612
+      Topic: /vehicle_1/move_base/GlobalPlanner/plan
+      Unreliable: false
+      Value: true
+    - Alpha: 1
+      Buffer Length: 1
+      Class: rviz/Path
+      Color: 252; 233; 79
+      Enabled: true
+      Head Diameter: 0.30000001192092896
+      Head Length: 0.20000000298023224
+      Length: 0.30000001192092896
+      Line Style: Lines
+      Line Width: 0.029999999329447746
+      Name: Global Path (TEB)
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Pose Color: 255; 85; 255
+      Pose Style: None
+      Queue Size: 10
+      Radius: 0.029999999329447746
+      Shaft Diameter: 0.10000000149011612
+      Shaft Length: 0.10000000149011612
+      Topic: /vehicle_1/move_base/TebLocalPlannerROS/global_plan
+      Unreliable: false
+      Value: true
+    - Alpha: 1
+      Buffer Length: 1
+      Class: rviz/Path
+      Color: 138; 226; 52
+      Enabled: true
+      Head Diameter: 0.30000001192092896
+      Head Length: 0.20000000298023224
+      Length: 0.30000001192092896
+      Line Style: Lines
+      Line Width: 0.029999999329447746
+      Name: Local Path (TEB)
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Pose Color: 255; 85; 255
+      Pose Style: None
+      Queue Size: 10
+      Radius: 0.029999999329447746
+      Shaft Diameter: 0.10000000149011612
+      Shaft Length: 0.10000000149011612
+      Topic: /vehicle_1/move_base/TebLocalPlannerROS/local_plan
+      Unreliable: false
+      Value: true
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+        Value: true
+      Axis: Z
+      Channel Name: intensity
+      Class: rviz/LaserScan
+      Color: 255; 0; 0
+      Color Transformer: FlatColor
+      Decay Time: 0
+      Enabled: false
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Min Color: 0; 0; 0
+      Name: LaserScan
+      Position Transformer: XYZ
+      Queue Size: 10
+      Selectable: true
+      Size (Pixels): 3
+      Size (m): 0.10000000149011612
+      Style: Flat Squares
+      Topic: /vehicle_1/scan
+      Unreliable: false
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: false
+    - Alpha: 1
+      Arrow Length: 0.30000001192092896
+      Axes Length: 0.30000001192092896
+      Axes Radius: 0.009999999776482582
+      Class: rviz/PoseArray
+      Color: 255; 25; 0
+      Enabled: true
+      Head Length: 0.07000000029802322
+      Head Radius: 0.029999999329447746
+      Name: PoseArray
+      Queue Size: 10
+      Shaft Length: 0.23000000417232513
+      Shaft Radius: 0.009999999776482582
+      Shape: Arrow (Flat)
+      Topic: /vehicle_1/particlecloud
+      Unreliable: false
+      Value: true
+    - Alpha: 1
+      Axes Length: 1
+      Axes Radius: 0.10000000149011612
+      Class: rviz/PoseWithCovariance
+      Color: 115; 210; 22
+      Covariance:
+        Orientation:
+          Alpha: 0.5
+          Color: 255; 255; 127
+          Color Style: Unique
+          Frame: Local
+          Offset: 1
+          Scale: 1
+          Value: true
+        Position:
+          Alpha: 0.30000001192092896
+          Color: 204; 51; 204
+          Scale: 1
+          Value: true
+        Value: true
+      Enabled: true
+      Head Length: 0.30000001192092896
+      Head Radius: 0.25
+      Name: Debug_utm1
+      Queue Size: 10
+      Shaft Length: 3
+      Shaft Radius: 0.20000000298023224
+      Shape: Arrow
+      Topic: /vehicle_1/latlong_to_utm_debug_1
+      Unreliable: false
+      Value: true
+    - Alpha: 1
+      Axes Length: 1
+      Axes Radius: 0.10000000149011612
+      Class: rviz/PoseWithCovariance
+      Color: 117; 80; 123
+      Covariance:
+        Orientation:
+          Alpha: 0.5
+          Color: 255; 255; 127
+          Color Style: Unique
+          Frame: Local
+          Offset: 1
+          Scale: 1
+          Value: true
+        Position:
+          Alpha: 0.30000001192092896
+          Color: 204; 51; 204
+          Scale: 1
+          Value: true
+        Value: true
+      Enabled: true
+      Head Length: 0.30000001192092896
+      Head Radius: 0.25
+      Name: Debug_utm2
+      Queue Size: 10
+      Shaft Length: 2
+      Shaft Radius: 0.20000000298023224
+      Shape: Arrow
+      Topic: /vehicle_1/latlong_to_utm_debug_2
+      Unreliable: false
+      Value: true
+    - Alpha: 1
+      Axes Length: 1
+      Axes Radius: 0.10000000149011612
+      Class: rviz/PoseWithCovariance
+      Color: 114; 159; 207
+      Covariance:
+        Orientation:
+          Alpha: 0.5
+          Color: 255; 255; 127
+          Color Style: Unique
+          Frame: Local
+          Offset: 1
+          Scale: 1
+          Value: true
+        Position:
+          Alpha: 0.30000001192092896
+          Color: 204; 51; 204
+          Scale: 1
+          Value: true
+        Value: true
+      Enabled: true
+      Head Length: 0.4000000059604645
+      Head Radius: 0.30000001192092896
+      Name: Pose_UTM
+      Queue Size: 10
+      Shaft Length: 1
+      Shaft Radius: 0.20000000298023224
+      Shape: Arrow
+      Topic: /vehicle_1/latlong_to_utm
+      Unreliable: false
+      Value: true
+    - Alpha: 1
+      Axes Length: 1
+      Axes Radius: 0.10000000149011612
+      Class: rviz/PoseWithCovariance
+      Color: 239; 41; 41
+      Covariance:
+        Orientation:
+          Alpha: 0.5
+          Color: 255; 255; 127
+          Color Style: Unique
+          Frame: Local
+          Offset: 1
+          Scale: 1
+          Value: true
+        Position:
+          Alpha: 0.30000001192092896
+          Color: 204; 51; 204
+          Scale: 1
+          Value: true
+        Value: true
+      Enabled: true
+      Head Length: 0.3499999940395355
+      Head Radius: 0.4000000059604645
+      Name: Pose Camera Cubic
+      Queue Size: 10
+      Shaft Length: 1
+      Shaft Radius: 0.30000001192092896
+      Shape: Arrow
+      Topic: /pose_from_camera
+      Unreliable: false
+      Value: true
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Default Light: true
+    Fixed Frame: vehicle_1/map
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz/Interact
+      Hide Inactive Objects: true
+    - Class: rviz/MoveCamera
+    - Class: rviz/Select
+    - Class: rviz/FocusCamera
+    - Class: rviz/Measure
+    - Class: rviz/SetInitialPose
+      Theta std deviation: 0.2617993950843811
+      Topic: vehicle_1/initialpose
+      X std deviation: 0.5
+      Y std deviation: 0.5
+    - Class: rviz/SetGoal
+      Topic: /vehicle_1/move_base_simple/goal
+    - Class: rviz/PublishPoint
+      Single click: true
+      Topic: /clicked_point
+  Value: true
+  Views:
+    Current:
+      Angle: 0
+      Class: rviz/TopDownOrtho
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.05999999865889549
+        Stereo Focal Distance: 1
+        Swap Stereo Eyes: false
+        Value: false
+      Invert Z Axis: false
+      Name: Current View
+      Near Clip Distance: 0.009999999776482582
+      Scale: 18.514007568359375
+      Target Frame: vehicle_1/base_link
+      X: 1.8112331628799438
+      Y: 0.3968888521194458
+    Saved: ~
+Window Geometry:
+  Displays:
+    collapsed: false
+  Front_Camera:
+    collapsed: false
+  Height: 1016
+  Hide Left Dock: false
+  Hide Right Dock: true
+  QMainWindow State: 000000ff00000000fd00000004000000000000022a00000338fc020000000bfb0000001200530065006c0065006300740069006f006e00000001e10000009b0000005c00fffffffb000000120056006900650077007300200054006f006f02000001df000002110000018500000122fb000000200054006f006f006c002000500072006f0070006500720074006900650073003203000002880000011d000002210000017afb000000100044006900730070006c006100790073010000003d0000016a000000c900fffffffb0000002000730065006c0065006300740069006f006e00200062007500660066006500720200000138000000aa0000023a00000294fb00000014005700690064006500530074006500720065006f02000000e6000000d2000003ee0000030bfb0000000c004b0069006e0065006300740200000186000001060000030c00000261fb0000001800460072006f006e0074005f00430061006d00650072006101000001ad000001c80000001600fffffffb000000160052006500610072005f00430061006d006500720061000000026b0000010a0000001600fffffffb000000160052006500610072005f00430061006d0065007200610100000668000000ee0000000000000000fb0000001e0041007000720069006c0044006500740065006300740069006f006e0073000000035f000000160000000000000000000000010000020c00000338fc0200000008fb0000001e0054006f006f006c002000500072006f0070006500720074006900650073000000003d000001760000005c00fffffffb0000000a0056006900650077007300000001b9000001bc000000a400fffffffb0000001e0054006f006f006c002000500072006f007000650072007400690065007301000004a1000000be0000000000000000fb000000160052006500610072005f00430061006d00650072006101000005660000011a0000000000000000fb0000001800460072006f006e0074005f00430061006d00650072006101000006870000011c0000000000000000fb0000001200530065006c0065006300740069006f006e010000025a000000b20000000000000000fb0000001600430061006d00650072006100460072006f006e00740000000000ffffffff0000000000000000fb0000001400430061006d00650072006100520065006100720000000000ffffffff00000000000000000000000200000490000000a9fc0100000001fb0000000a00560069006500770073030000004e00000080000002e100000197000000030000074c00000060fc0100000002fb0000000800540069006d006501000000000000074c000003bc00fffffffb0000000800540069006d006501000000000000045000000000000000000000051c0000033800000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  Rear_Camera:
+    collapsed: false
+  Selection:
+    collapsed: false
+  Time:
+    collapsed: false
+  Tool Properties:
+    collapsed: true
+  Views:
+    collapsed: true
+  Width: 1868
+  X: 52
+  Y: 27

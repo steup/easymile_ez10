@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+
+<launch>
+  <arg name="perspective" default="AULA-KI"/>
+  <node name="rqt" pkg="rqt_gui" type="rqt_gui" respawn="true" args="-p $(arg perspective)"/>
+</launch>

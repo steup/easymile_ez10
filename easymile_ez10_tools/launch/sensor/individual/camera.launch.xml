@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="suffix" />
+
+  <param name="pylon_camera_node_$(arg suffix)/image_raw/compressed/jpeg_quality" value="95" />
+  <include file="$(find pylon_camera)/launch/pylon_camera_node.launch">
+    <arg name="node_name" default="pylon_camera_node_$(arg suffix)" />
+    <arg name="respawn" default="false" />
+    <arg name="debug" default="false" />
+    <arg name="mtu_size" default="9000" />
+    <arg name="startup_user_set" default="CurrentSetting" />
+    <arg name="enable_status_publisher" default="false" />
+    <arg name="enable_current_params_publisher" default="false" />
+    <arg name="config_file" default="$(find easymile_tools)/config/camera/camera_$(arg suffix).yaml" />
+  </include>
+</launch>

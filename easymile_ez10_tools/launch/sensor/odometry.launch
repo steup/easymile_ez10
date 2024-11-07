@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="vehicle_id" />
+
+  <!-- Odometry is received via canbus - hence launch it here -->
+  <include file="$(find easymile_tools)/launch/xml/canbus.launch.xml" />
+
+  <!-- Old Odometry -->
+  <!-- <node machine="ez10"
+    pkg="can2odo" type="CANreadKinem_ex" name="odom_CAN_vehicle_kinematics_reader_node"
+    output="screen" />
+  <node machine="ez10" pkg="can2odo" type="odomTalker_ex"
+    name="odom_talker_node" output="screen">
+    <param name="tf_prefix" value="$(arg vehicle_id)" />
+  </node> -->
+
+  <!-- New and (slightly) improved Odometry (uses higher refresh-rate can reader) -->
+  <node machine="ez10" pkg="easymile_ez10_odometry" type="odometry_node"
+    name="easymile_ez10_odometry">
+    <param name="odom_frame" value="$(arg vehicle_id)/odom" />
+    <param name="base_frame" value="$(arg vehicle_id)/base_footprint" />
+  </node>
+
+  <!-- Kiss ICP Odometry -->
+  <!-- <node pkg="kiss_icp" type="odometry_node" name="kiss_icp_odometry">
+    <param name="publish_odom_tf" value="true" />
+    <param name="odom_frame" value="$(arg vehicle_id)/odom" />
+    <param name="base_frame" value="$(arg vehicle_id)/base_footprint" />
+    <remap from="pointcloud_topic" to="velodyne_front/cloud" />
+  </node> -->
+</launch>

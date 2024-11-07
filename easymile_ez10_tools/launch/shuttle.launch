@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- Main launchfile including all required components -->
+  <arg name="vehicle_id" default="vehicle_1" />
+  <arg name="map" default="/Karten_Testfeld/galileo1" />
+
+  <arg name="enable_odometry" default="true" />
+  <arg name="enable_imu" default="false" />
+  <arg name="enable_gps" default="false" />
+  <arg name="enable_camera" default="false" />
+  <arg name="enable_velodyne" default="true" />
+  <arg name="enable_safety" default="false" />
+  <arg name="enable_longrange" default="false" />
+
+  <group ns="$(arg vehicle_id)">
+
+    <!-- Shuttle Description -->
+    <include file="$(find easymile_ez10_description)/launch/easymile_ez10_description.launch">
+      <arg name="vehicle_type" value="easymile" />
+      <arg name="vehicle_id" value="$(arg vehicle_id)" />
+    </include>
+
+    <!-- Stand-In when we dont have an actual publisher reading from hardware / canbus. -->
+    <!-- Joint State Publisher: Publishes joint angles for movable joints. -->
+    <!-- Mostly wheels in our case {steering, dampening} joints). -->
+    <node pkg="joint_state_publisher" type="joint_state_publisher" name="joint_state_publisher"
+      unless="$(arg enable_odometry)" />
+
+    <!-- Robot State Publisher (reads description + joint states) -> publishes tf tfree -->
+    <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher">
+      <param name="publish_frequency" value="50.0" />
+      <param name="tf_prefix" value="/$(arg vehicle_id)" />
+      <!-- if="$(eval bool(arg('vehicle_id')))"/ -->
+      <!-- <param name="use_tf_static" value="false"/> -->
+    </node>
+
+    <!-- Motion -->
+    <include file="$(dirname)/sensor/odometry.launch" if="$(arg enable_odometry)">
+      <arg name="vehicle_id" value="$(arg vehicle_id)" />
+    </include>
+    <include file="$(dirname)/sensor/imu.launch" if="$(arg enable_imu)" />
+    <include file="$(dirname)/sensor/gps.launch" if="$(arg enable_gps)" />
+
+    <!-- Cameras -->
+    <include file="$(dirname)/sensor/camera.launch" if="$(arg enable_camera)" />
+
+    <!-- Lidars -->
+    <include file="$(dirname)/sensor/velodyne.launch" if="$(arg enable_velodyne)">
+      <arg name="vehicle_id" value="$(arg vehicle_id)" />
+    </include>
+
+    <include file="$(dirname)/sensor/safety.launch" if="$(arg enable_safety)">
+      <arg name="vehicle_id" value="$(arg vehicle_id)" />
+    </include>
+
+    <include file="$(dirname)/sensor/longrange.launch" if="$(arg enable_longrange)">
+      <arg name="vehicle_id" value="$(arg vehicle_id)" />
+    </include>
+
+    <!-- Localization -->
+
+    <!-- TODO: add localization, .... -->
+  </group>
+</launch>

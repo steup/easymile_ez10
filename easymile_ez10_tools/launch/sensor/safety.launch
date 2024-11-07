@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="vehicle_id" />
+  <!-- Launching 4x Sick Safety Lidars -->
+
+  <!-- Front Left -->
+  <include file="$(dirname)/individual/safety.launch.xml">
+    <arg name="suffix" value="front_left" />
+    <arg name="hostname" value="192.168.5.21" />
+    <arg name="vehicle_id" value="$(arg vehicle_id)" />
+  </include>
+
+  <!-- Front Right -->
+  <include file="$(dirname)/individual/safety.launch.xml">
+    <arg name="suffix" value="front_right" />
+    <arg name="hostname" value="192.168.5.22" />
+    <arg name="vehicle_id" value="$(arg vehicle_id)" />
+  </include>
+
+  <!-- Rear Left -->
+  <include file="$(dirname)/individual/safety.launch.xml">
+    <arg name="suffix" value="rear_left" />
+    <arg name="hostname" value="192.168.5.24" />
+    <arg name="vehicle_id" value="$(arg vehicle_id)" />
+  </include>
+
+  <!-- Rear Right -->
+  <include file="$(dirname)/individual/safety.launch.xml">
+    <arg name="suffix" value="rear_right" />
+    <arg name="hostname" value="192.168.5.23" />
+    <arg name="vehicle_id" value="$(arg vehicle_id)" />
+  </include>
+
+</launch>

@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- Starting nodes on "canbus"-computer (ez10) -->
+
+  <!-- Following comments here:
+  https://answers.ros.org/question/86931/roslaunch-machine-tag-on-include/ -->
+  <!-- and this issue https://github.com/ros/ros_comm/issues/1884, machine tags dont apply to
+  <include> tags -->
+  <!-- Unfortunately, we can either: -->
+  <!-- 1. Set ez10 as default machine. This allows to include launchfiles that are targeted for it. -->
+  <!-- But also applies to all nodes (accidentally) included after this file -->
+  <!-- 2. Or flatten the hierarchy to only directly launch nodes. Which is verbose, but less prone
+  to break -->
+  <machine name="ez10" user="ifak" address="ez10" env-loader="/home/ifak/workspace/env.sh" />
+</launch>
