@@ -22,8 +22,10 @@ find_package(catkin REQUIRED COMPONENTS
 add_message_files(
   FILES
   # Messages reading from canbus
+  BatteryCellState.msg
   BatteryEnergy.msg
   BatteryHealth.msg
+  ChargeAlignmentState.msg
   ClimateControl.msg
   ControlSignals.msg
   Kinematics.msg
