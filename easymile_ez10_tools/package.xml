@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<package>
-  <name>easymile_tools</name>
+<package format="2">
+  <name>easymile_ez10_tools</name>
   <version>0.0.1</version>
   <description>
     easymile_tools contains helpful tools and configurations to work with the easymile shuttle under ROS
@@ -12,10 +12,10 @@
 
   <buildtool_depend>catkin</buildtool_depend>
   
-  <run_depend>easymile_ez10_nav</run_depend>
-  <run_depend>easymile_ez10_gazebo</run_depend>
-  <run_depend>easymile_ez10_description</run_depend>
-  <run_depend>easymile_ez10_canbus_msgs</run_depend>
-  <run_depend>move_base_sequence</run_depend>
+  <depend>easymile_ez10_nav</depend>
+  <depend>easymile_ez10_gazebo</depend>
+  <depend>easymile_ez10_description</depend>
+  <depend>easymile_ez10_canbus_msgs</depend>
+  <depend>move_base_sequence</depend>
 
 </package>
