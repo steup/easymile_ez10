@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+
+<launch>
+  <arg name="vehicle_id"/>
+  <arg name="sensor_viz" default="false"/>
+  <arg name="gpu" default="false"/>
+  <arg name="velodyne_front" default="true"/>
+  <arg name="velodyne_rear" default="true"/>
+  <arg name="x" default="0.0"/>
+  <arg name="y" default="0.0"/>
+  <arg name="yaw" default="0.0"/>
+  <arg name="cmd_timeout" default="0.5"/>
+  <arg name="fake_loc" default="false"/>
+  <arg name="fake_imu" default="false"/>
+  <arg name="loc_type" default="hector"/>
+  <arg name="map" default=""/>
+
+  <include file="$(find easymile_ez10_description)/launch/easymile_ez10.launch">
+    <arg name="vehicle_id" value="$(arg vehicle_id)"/>
+    <arg name="gpu" value="$(arg gpu)"/>
+    <arg name="velodyne_front" value="$(arg velodyne_front)"/>
+    <arg name="velodyne_rear" value="$(arg velodyne_rear)"/>
+    <arg name="sensor_viz" value="$(arg sensor_viz)"/>
+  </include>
+
+
+  <group ns="$(arg vehicle_id)">
+    <node name="spawn_vehicle" pkg="gazebo_ros" type="spawn_model"
+      args="-urdf -param /$(arg vehicle_id)/robot_description -model $(arg vehicle_id)/easymile_ez10
+                -gazebo_namespace /gazebo -x $(arg x) -y $(arg y) -z 2 -R 0 -P 0 -Y $(arg yaw)"/>
+
+    <node name="odom_fixer" type="fix_odom.py" pkg="easymile_ez10_gazebo">
+      <param name="vehicle_id" value="$(arg vehicle_id)"/>
+    </node>
+
+    <group ns="joint_state_ctrlr">
+      <rosparam command="load" file="$(find easymile_ez10_gazebo)/config/controllers/joint_states.yaml"/>
+    </group>
+    
+    <node name="joint_states" pkg="controller_manager" type="spawner"
+          args="joint_state_ctrlr">
+    </node>
+    
+    <include file="$(find easymile_ez10_gazebo)/launch/wheel_controller.launch">
+      <arg name="x" value="front"/>
+      <arg name="y" value="left"/>
+    </include>
+    
+    <include file="$(find easymile_ez10_gazebo)/launch/wheel_controller.launch">
+      <arg name="x" value="front"/>
+      <arg name="y" value="right"/>
+    </include>
+    
+    <include file="$(find easymile_ez10_gazebo)/launch/wheel_controller.launch">
+      <arg name="x" value="rear"/>
+      <arg name="y" value="left"/>
+    </include>
+    
+    <include file="$(find easymile_ez10_gazebo)/launch/wheel_controller.launch">
+      <arg name="x" value="rear"/>
+      <arg name="y" value="right"/>
+    </include>
+  
+    <!-- Control the steering, axle, and shock absorber joints. -->
+    <node name="ackermann_controller" pkg="easymile_ez10_gazebo"
+          type="ackermann_controller.py">
+      <param name="cmd_timeout" value="$(arg cmd_timeout)"/>
+      <rosparam file="$(find easymile_ez10_gazebo)/config/easymile_ez10_ackermann_ctrlr_params.yaml" command="load"/>
+    </node>
+    
+    <node name="odom_to_tf" pkg="easymile_ez10_gazebo" type="odom_to_tf.py">
+      <param name="frame_id" value="$(arg vehicle_id)/odom"/>
+      <param name="footprint_id" value="$(arg vehicle_id)/base_footprint"/>
+      <param name="t_offset" value="false"/>
+      <param name="tf_prefix" value="$(arg vehicle_id)"/>
+    </node>
+  </group>
+
+  <include file="$(find easymile_nav)/launch/navigation.launch">
+    <arg name="vehicle_id" value="$(arg vehicle_id)"/>
+    <arg name="fake_loc" default="$(arg fake_loc)"/>
+    <arg name="fake_imu" value="$(arg fake_imu)"/>
+    <arg name="loc_type" default="$(arg loc_type)"/>
+    <arg name="map" default="$(arg map)"/>
+  </include>
+
+
+</launch>

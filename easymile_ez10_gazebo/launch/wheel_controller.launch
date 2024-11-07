@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+
+<launch>
+  <arg name="x"/>
+  <arg name="y"/>
+  <group ns="$(arg y)_$(arg x)_steering_ctrlr">
+    <rosparam command="load" file="$(find easymile_ez10_gazebo)/config/controllers/steering.yaml"/>
+    <param name="joint" value="$(arg y)_$(arg x)_steering_joint"/>
+  </group>
+  <group ns="$(arg y)_$(arg x)_axle_ctrlr">
+    <rosparam command="load" file="$(find easymile_ez10_gazebo)/config/controllers/axle.yaml"/>
+    <param name="joint" value="$(arg y)_$(arg x)_axle"/>
+  </group>
+  <group ns="$(arg y)_$(arg x)_shock_ctrlr">
+    <rosparam command="load" file="$(find easymile_ez10_gazebo)/config/controllers/suspension.yaml"/>
+    <param name="joint" value="$(arg y)_$(arg x)_shock"/>
+  </group>
+
+  <node name="$(arg y)_$(arg x)_steering" pkg="controller_manager" type="spawner"
+        args="$(arg y)_$(arg x)_steering_ctrlr $(arg y)_$(arg x)_axle_ctrlr $(arg y)_$(arg x)_shock_ctrlr">
+  </node>
+</launch>

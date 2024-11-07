@@ -1,0 +1,2 @@
+type: effort_controllers/JointVelocityController
+pid: {p: 1.5, i: 0.1, d: 0.0, i_clamp: 1.0}

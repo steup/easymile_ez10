@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<launch>
+  <group ns="sim">
+  <node name="ackermann_controller" pkg="easymile_ez10_gazebo"
+        type="ackermann_controller.py" output="screen">
+    <param name="cmd_timeout" value="1"/>
+    <rosparam file="$(find easymile_ez10_gazebo)/config/easymile_ez10_ackermann_ctrlr_params.yaml" command="load"/>
+    <remap from="ackermann_cmd" to="navigation/ackermann_cmd"/>
+  </node>
+  </group>
+</launch>

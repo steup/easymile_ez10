@@ -1,0 +1,2 @@
+type: effort_controllers/JointPositionController
+pid: {p: 875.634, i: 0.0, d: 72.4832}
