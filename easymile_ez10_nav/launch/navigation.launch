@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="fake_loc" default="false"/>
+  <arg name="fake_imu" default="false"/>
+  <arg name="vehicle_id" default=""/>
+  <arg name="loc_type" default="hector"/>
+  <arg name="map" default=""/>
+  <arg name="tf_broadcast" default="true"/>
+  <arg name="ekf" default="false"/>
+ 
+  <include file="$(find easymile_nav)/launch/move_base.launch">
+    <arg name="vehicle_id" value="$(arg vehicle_id)"/>
+  </include>
+
+  <include file="$(find easymile_nav)/launch/$(arg loc_type).launch">
+    <arg name="fake_loc" value="$(arg fake_loc)"/>
+    <arg name="fake_imu" value="$(arg fake_imu)"/>
+    <arg name="vehicle_id" value="$(arg vehicle_id)"/>
+    <arg name="map" value="$(arg map)"/>
+    <arg name="tf_broadcast" value="$(arg tf_broadcast)"/>
+    <arg name="ekf" value="$(arg ekf)"/>
+  </include>
+  <group ns="$(arg vehicle_id)">
+    <node name="move_base_sequence" pkg="move_base_sequence" type="server.py">
+      <param name="is_repeating" value="False"/>
+      <param name="abortion_behaviour" value="stop"/>
+    </node>
+  </group>
+
+</launch>

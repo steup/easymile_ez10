@@ -1,0 +1,91 @@
+footprint: [[2, 1], [2, -1], [-2, -1], [-2, 1]]
+footprint_padding: 0.2
+transform_tolerance: 2
+inf_is_valid: true
+obstacle_layer:
+ enabled: true
+# origin_z: 0.0
+# z_resolution: 0.2
+# z_voxels: 16
+# unknown_threshold: 10
+# mark_threshold: 0
+ track_unknown_space: true
+ always_send_full_costmap: true
+ # publish_voxel_map: true
+ observation_sources: velodyne_points_front velodyne_points_rear ldmrs_front ldmrs_rear
+
+ velodyne_points_front: {
+  data_type: PointCloud2, 
+  clearing: true, 
+  topic: velodyne_points_front,
+  max_obstacle_height: 3.5,
+  min_obstacle_height: 0.6,
+  obstacle_range: 100.0,
+  raytrace_range: 100.0,
+  observation_persistence: 1,
+  marking: true 
+ }
+ 
+ velodyne_points_rear: {
+  data_type: PointCloud2, 
+  clearing: true, 
+  topic: velodyne_points_rear,
+  max_obstacle_height: 3.5,
+  min_obstacle_height: 0.6,
+  obstacle_range: 100.0,
+  raytrace_range: 100.0,
+  observation_persistence: 1,
+  marking: true 
+ }
+ 
+ ldmrs_front: {
+  data_type: PointCloud2, 
+  clearing: true, 
+  obstacle_range: 300.0,
+  raytrace_range: 300.0,
+  max_obstacle_height: 4.5,
+  min_obstacle_height: 0.0,
+  topic: ldrms_front,
+  observation_persistence: 1,
+  marking: true 
+ }
+ 
+ ldmrs_rear: {
+  data_type: PointCloud2, 
+  clearing: true, 
+  obstacle_range: 300.0,
+  raytrace_range: 300.0,
+  max_obstacle_height: 4.5,
+  min_obstacle_height: 0.0,
+  topic: ldrms_rear,
+  observation_persistence: 1,
+  marking: true 
+ }
+ 
+ velodyne_rear: {
+  data_type: PointCloud2, 
+  clearing: true, 
+  marking: true, 
+  topic: velodyne_points_rear,
+  max_obstacle_height: 3.5,
+  min_obstacle_height: 0.2,
+  obstacle_range: 20.0,
+  raytrace_range: 21.0,
+  observation_persistence: 1
+ }
+ 
+inflation_layer:
+ enabled: true
+ cost_scaling_factor: 10.0
+ inflation_radius: 2.5
+ robot_radius: 0.0
+
+static_layer:
+ enabled: true
+ width: 120.0
+ height: 120.0
+ origin_x: -60.0
+ origin_y: -60.0
+ track_unknown_space: true
+ lethal_cost_threshold: 99
+
