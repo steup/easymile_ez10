@@ -1,0 +1,24 @@
+<!--This launch file records (all / relevant) sensor messages into a rosbag file-->
+<launch>
+  <arg name="bag" />
+  <arg name="vehicle_id" default="vehicle_1" />
+
+  <param name="/use_sim_time" value="true"/>
+
+  <group ns="$(arg vehicle_id)">
+    <node pkg="rosbag" type="play" name="play_rosbag"
+      args="$(arg bag)"/>
+    
+    <node
+      pkg="image_transport"
+      type="republish"
+      name="uncompress_pylon_camera_front"
+      args="compressed in:=pylon_camera_node_front/image_raw raw out:=pylon_camera_node_front/image_raw"/>
+    <node
+      pkg="image_transport"
+      type="republish"
+      name="uncompress_pylon_camera_rear"
+      args="compressed in:=pylon_camera_node_front/image_raw raw out:=pylon_camera_node_front/image_raw"/>
+
+  </group>
+</launch>
