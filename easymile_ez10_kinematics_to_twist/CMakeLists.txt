@@ -22,8 +22,8 @@ include_directories(
   ${catkin_INCLUDE_DIRS}
 )
 
-add_executable(kinematics_to_twist_node src/kinematics_to_twist.cpp)
-target_link_libraries(kinematics_to_twist_node
+add_executable(${PROJECT_NAME}_node src/kinematics_to_twist.cpp)
+target_link_libraries(${PROJECT_NAME}_node
   ${catkin_LIBRARIES}
   Eigen3::Eigen
 )
