@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<launch>
+  <include file="$(dirname)/ez10.launch.xml" />
+
+  <!-- New set of nodes -->
+  <node machine="ez10" pkg="easymile_ez10_canbus_comm" type="canbus_reader.py"
+    name="easymile_ez10_canbus_reader" />
+
+  <!-- <node machine="ez10" pkg="easymile_ez10_canbus_comm" type="canbus_writer.py"
+    name="easymile_ez10_canbus_writer" /> -->
+
+  <node machine="ez10"
+        pkg="easymile_ez10_kinematics_to_twist" 
+        type="easymile_ez10_kinematics_to_twist_node" 
+        name="easymile_ez10_kinematics_to_twist"/>
+
+</launch>
