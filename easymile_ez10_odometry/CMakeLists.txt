@@ -1,11 +1,21 @@
 cmake_minimum_required(VERSION 3.0.2)
-project(easymile_ez10_kinematics_to_twist)
+project(easymile_ez10_odometry)
+
+add_compile_options(-Wall -Wextra -O2)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 ## Find catkin macros and libraries
 ## if COMPONENTS list like find_package(catkin REQUIRED COMPONENTS xyz)
 ## is used, also find other catkin packages
 find_package(catkin REQUIRED COMPONENTS
   roscpp
+
+  tf2_ros
+  tf2_eigen
+  tf2_geometry_msgs
+
+  nav_msgs
   easymile_ez10_canbus_msgs
 )
 
@@ -22,24 +32,20 @@ find_package(Eigen3 REQUIRED)
 # DEPENDS: system dependencies of this project that dependent projects also need
 catkin_package(
 #  INCLUDE_DIRS include
-#  LIBRARIES ground_segmentation
-#  CATKIN_DEPENDS pcl_ros roscpp tf2_eigen tf2_ros
+#  LIBRARIES easymile_ez10_odometry
+#  CATKIN_DEPENDS easymile_ez10_canbus_msgs nav_msgs roscpp
 #  DEPENDS system_lib
 )
 
-###########
-## Build ##
-###########
-
-## Specify additional locations of header files
-## Your package locations should be listed before other locations
 include_directories(
-# include
   ${catkin_INCLUDE_DIRS}
 )
 
-add_executable(${PROJECT_NAME}_node src/kinematics_to_twist.cpp)
-target_link_libraries(${PROJECT_NAME}_node
+
+# Declare a C++ executable
+# With catkin_make all packages are built within a single CMake context
+# The recommended prefix ensures that target names across packages don't collide
+add_executable(odometry_node src/odometry_node.cpp)
+target_link_libraries(odometry_node
   ${catkin_LIBRARIES}
-  Eigen3::Eigen
 )
