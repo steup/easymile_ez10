@@ -9,7 +9,7 @@
   <arg name="enable_gps" default="false" />
   <arg name="enable_camera" default="false" />
   <arg name="enable_velodyne" default="false" />
-  <arg name="enable_safety" default="false" />
+  <arg name="enable_safety" default="true" />
   <arg name="enable_longrange" default="false" />
 
   <group ns="$(arg vehicle_id)">

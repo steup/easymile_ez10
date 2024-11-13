@@ -9,9 +9,4 @@
   <!-- <node machine="ez10" pkg="easymile_ez10_canbus_comm" type="canbus_writer.py"
     name="easymile_ez10_canbus_writer" /> -->
 
-  <node machine="ez10"
-        pkg="easymile_ez10_kinematics_to_twist" 
-        type="easymile_ez10_kinematics_to_twist_node" 
-        name="easymile_ez10_kinematics_to_twist"/>
-
 </launch>

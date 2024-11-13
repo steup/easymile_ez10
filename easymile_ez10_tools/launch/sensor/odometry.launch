@@ -5,4 +5,27 @@
   <!-- Odometry is received via canbus from nda-pc - remotely start it here -->
   <include file="$(find easymile_ez10_tools)/launch/nda/canbus.launch.xml" />
 
+
+  <!-- New and (slightly) improved Odometry (uses higher refresh-rate can reader) -->
+  <node pkg="easymile_ez10_odometry" type="odometry_node" name="easymile_ez10_odometry">
+    <param name="odom_frame" value="$(arg vehicle_id)/odom" />
+    <param name="base_frame" value="$(arg vehicle_id)/base_footprint" />
+  </node>
+
+  <node pkg="tf2_ros" type="static_transform_publisher" name="base_stabilized_standin"
+    args="0 0 0 0 0 0 1 $(arg vehicle_id)/base_footprint $(arg vehicle_id)/base_link" />
+
+  <!-- Kiss ICP Odometry -->
+  <!-- <node pkg="kiss_icp" type="odometry_node" name="kiss_icp_odometry">
+    <param name="publish_odom_tf" value="true" />
+    <param name="odom_frame" value="$(arg vehicle_id)/odom" />
+    <param name="base_frame" value="$(arg vehicle_id)/base_footprint" />
+    <remap from="pointcloud_topic" to="velodyne_front/cloud" />
+  </node> -->
+
+  <!-- Read and publish wheel steering and rotation from canbus -->
+  <node pkg="easymile_ez10_wheel_state_publisher"
+    type="easymile_ez10_wheel_state_publisher_node"
+    name="easymile_ez10_wheel_state_publisher"
+    output="screen" />
 </launch>
