@@ -2,7 +2,6 @@
 <launch>
   <!-- Main launchfile including all required components -->
   <arg name="vehicle_id" default="vehicle_1" />
-  <arg name="map" default="/Karten_Testfeld/galileo1" />
 
   <arg name="enable_odometry" default="true" />
   <arg name="enable_imu" default="false" />
