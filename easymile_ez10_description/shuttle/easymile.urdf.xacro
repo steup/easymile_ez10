@@ -17,14 +17,19 @@ Gazebo Requirements:
   <xacro:arg name="vehicle_id" default="" />
   <xacro:property name="vehicle_id" value="$(arg vehicle_id)" />
 
-  <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/exterior/chassis.urdf.xacro" />
-  <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/exterior/wheels.urdf.xacro" />
+  <xacro:include
+    filename="$(find easymile_ez10_description)/shuttle/components/exterior/chassis.urdf.xacro" />
+  <xacro:include
+    filename="$(find easymile_ez10_description)/shuttle/components/exterior/wheels.urdf.xacro" />
   <xacro:include
     filename="$(find easymile_ez10_description)/shuttle/components/exterior/vehicle_assembly.urdf.xacro" />
 
-  <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/sensors/lidar.urdf.xacro" />
-  <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/sensors/camera.urdf.xacro" />
-  <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/sensors/motion.urdf.xacro" />
+  <xacro:include
+    filename="$(find easymile_ez10_description)/shuttle/components/sensors/lidar.urdf.xacro" />
+  <xacro:include
+    filename="$(find easymile_ez10_description)/shuttle/components/sensors/camera.urdf.xacro" />
+  <xacro:include
+    filename="$(find easymile_ez10_description)/shuttle/components/sensors/motion.urdf.xacro" />
 
   <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/gazebo.xacro" />
 
@@ -43,11 +48,12 @@ Gazebo Requirements:
   <xacro:velodyne suffix="front" />
   <xacro:velodyne suffix="rear" />
 
-  <!-- <xacro:sick_safety suffix="front_left" />
+  <xacro:sick_safety suffix="front_left" />
   <xacro:sick_safety suffix="front_right" />
   <xacro:sick_safety suffix="rear_left" />
   <xacro:sick_safety suffix="rear_right" />
 
+  <!-- 
   <xacro:sick_longrange suffix="front" />
   <xacro:sick_longrange suffix="rear" /> -->
 

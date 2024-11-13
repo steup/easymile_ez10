@@ -70,43 +70,43 @@ sick_safety_front_left:
     y: ${radians(45)}
 
 sick_safety_front_right:
-  parent: base_link
+  parent: sick_safety_front_left_laser
   # provide position of sensor 'mount point'. Actual origin of
   # laser is offset in x=0.0549 and z=0.0367 in manufacturer urdf 
   position:
-    x:  1.86
-    y: -0.95
-    z:  0.3
+    x: -1.25777825
+    y:  1.22011132
+    z:  0.0
   orientation:
-    r: ${radians(180)}
+    r: 0
     p: 0
-    y: ${radians(-45)}
+    y: 1.57925958
 
 sick_safety_rear_left:
-  parent: base_link
+  parent: sick_safety_front_left_laser
   # provide position of sensor 'mount point'. Actual origin of
   # laser is offset in x=0.0549 and z=0.0367 in manufacturer urdf 
   position:
-    x: -1.86
-    y:  0.95
-    z:  0.3
+    x: -2.62547433
+    y: -2.70755421
+    z:  0.0
   orientation:
-    r: ${radians(180)}
+    r: 0
     p: 0
-    y: ${radians(180 - 45)}
+    y: -1.56420707
     
 sick_safety_rear_right:
-  parent: base_link
+  parent: sick_safety_front_left_laser
   # provide position of sensor 'mount point'. Actual origin of
   # laser is offset in x=0.0549 and z=0.0367 in manufacturer urdf 
   position:
-    x: -1.86
-    y: -0.85
-    z:  0.3
+    x: -3.84220802
+    y: -1.45821626
+    z:  0.0
   orientation:
-    r: ${radians(180)}
-    p: 0
-    y: ${radians(180 + 45)}
+    r:  0
+    p:  0
+    y: -3.10499741
 
 ## Sick LongRange
 sick_longrange_front:
