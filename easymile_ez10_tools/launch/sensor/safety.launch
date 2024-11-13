@@ -32,17 +32,23 @@
   </include>
 
   <include file="$(find pointcloud_concatenate)/launch/concatenate_four_clouds.launch">
-    <arg name="cloud_in1" value="safety_front_left/cloud"/>
-    <arg name="cloud_in2" value="safety_front_right/cloud"/>
-    <arg name="cloud_in3" value="safety_rear_left/cloud"/>
-    <arg name="cloud_in4" value="safety_rear_right/cloud"/>
-
-    <arg name="cloud_out" value="safety_concat/cloud"/>
-    <arg name="target_frame" value="$(arg vehicle_id)/base_link"/>
+    <arg name="cloud_in1" value="safety_front_left/cloud" />
+    <arg name="cloud_in2" value="safety_front_left/cloud" />
+    <arg name="cloud_in3" value="safety_front_left/cloud" />
+    <arg name="cloud_in4" value="safety_front_left/cloud" />
+    <!-- <arg name="cloud_in2" value="safety_front_right/cloud"/> -->
+    <!-- <arg name="cloud_in3" value="safety_rear_left/cloud"/> -->
+    <!-- <arg name="cloud_in4" value="safety_rear_right/cloud"/> -->
+    <arg name="cloud_out" value="safety_concat/cloud" />
+    <arg name="target_frame" value="$(arg vehicle_id)/base_link" />
   </include>
 
-  <node pkg="pointcloud_to_laserscan" type="pointcloud_to_laserscan_node" name="safety_concat_laserscan">
-    <remap from="cloud_in" to="safety_concat/cloud"/>
-    <remap from="scan" to="safety_concat/scan"/>
+  <node pkg="pointcloud_to_laserscan" type="pointcloud_to_laserscan_node"
+    name="safety_concat_laserscan">
+    <remap from="cloud_in" to="safety_concat/cloud" />
+    <remap from="scan" to="safety_concat/scan" />
+    <!-- <param name="angle_increment" value="0.001" /> -->
+    <param name="range_max" value="100.0" />
+    <param name="use_inf" value="false" />
   </node>
 </launch>
