@@ -5,8 +5,8 @@
   <arg name="vehicle_id" />
 
   <group ns="safety_$(arg suffix)">
-    <node pkg="sick_scan" type="sick_generic_caller" name="sick_lms_$(arg suffix)" respawn="false"
-      output="screen">
+    <node pkg="sick_scan" type="sick_generic_caller" name="sick_lms_$(arg suffix)" respawn="true"
+      output="log">
       <param name="intensity" type="bool" value="false" />
       <param name="intensity_resolution_16bit" type="bool" value="false" />
       <param name="min_ang" type="double" value="-2.35619" />
