@@ -3,7 +3,7 @@
   <arg name="vehicle_id" default="vehicle_1" />
   <group ns="$(arg vehicle_id)">
     <node pkg="rosbag" type="record" name="record_rosbag"
-      args="--lz4 -o ~/bags/$(arg vehicle_id)
+      args="--lz4 -o $(env HOME)/bags/$(arg vehicle_id)
       /tf
       /tf_static
 
@@ -19,8 +19,8 @@
       velodyne_front/cloud
       velodyne_rear/cloud
       
-      longrange_front/cloud
-      longrange_rear/cloud
+      sick_longrange_front/cloud
+      sick_longrange_rear/cloud
       
       safety_front_left/cloud
       safety_front_right/cloud
