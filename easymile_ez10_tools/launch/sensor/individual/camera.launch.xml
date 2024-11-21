@@ -8,9 +8,11 @@
     <arg name="respawn" default="false" />
     <arg name="debug" default="false" />
     <arg name="mtu_size" default="9000" />
-    <arg name="startup_user_set" default="CurrentSetting" />
+    <!-- startup_user_set not supported by official driver -->
+    <arg name="startup_user_set" default="UserSet1" />
     <arg name="enable_status_publisher" default="false" />
     <arg name="enable_current_params_publisher" default="false" />
-    <arg name="config_file" default="$(find easymile_tools)/config/camera/camera_$(arg suffix).yaml" />
+    <arg name="config_file"
+      default="$(find easymile_ez10_tools)/config/camera/camera_$(arg suffix).yaml" />
   </include>
 </launch>
