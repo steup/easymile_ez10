@@ -15,7 +15,8 @@ Gazebo Requirements:
 
 <robot name="easymile_ez10" xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:arg name="vehicle_id" default="" />
-  <xacro:property name="vehicle_id" value="$(arg vehicle_id)" />
+  <xacro:property name="vehicle_id"
+    value="$(arg vehicle_id)" />
 
   <xacro:include
     filename="$(find easymile_ez10_description)/shuttle/components/exterior/chassis.urdf.xacro" />
@@ -31,13 +32,16 @@ Gazebo Requirements:
   <xacro:include
     filename="$(find easymile_ez10_description)/shuttle/components/sensors/motion.urdf.xacro" />
 
-  <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/gazebo.xacro" />
+  <xacro:include
+    filename="$(find easymile_ez10_description)/shuttle/components/gazebo.xacro" />
 
   <!-- Global config derived from calibration -->
-  <xacro:arg name="vehicle_type" default="easymile" />
+  <xacro:arg
+    name="vehicle_type" default="easymile" />
   <xacro:property name="calib_file"
     value="$(find easymile_ez10_description)/calibration/$(arg vehicle_type).yaml" />
-  <xacro:property name="calib" value="${xacro.load_yaml(calib_file)}" />
+  <xacro:property
+    name="calib" value="${xacro.load_yaml(calib_file)}" />
 
   <!-- Shuttle Exterior -->
   <xacro:chassis />
@@ -53,9 +57,8 @@ Gazebo Requirements:
   <xacro:sick_safety suffix="rear_left" />
   <xacro:sick_safety suffix="rear_right" />
 
-  <!-- 
   <xacro:sick_longrange suffix="front" />
-  <xacro:sick_longrange suffix="rear" /> -->
+  <xacro:sick_longrange suffix="rear" />
 
   <xacro:camera suffix="front" />
   <xacro:camera suffix="rear" />
