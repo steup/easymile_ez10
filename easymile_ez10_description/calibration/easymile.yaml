@@ -110,26 +110,28 @@ sick_safety_rear_right:
 
 ## Sick LongRange
 sick_longrange_front:
+  # Visually adjusted to match front velodyne and camera
   parent: base_link
   position:
     x:  0.8
     y:  0.0
-    z:  2.67
+    z:  2.8
   orientation:
     r: 0
     p: 0
-    y: 0
+    y: ${radians(2)}
 
 sick_longrange_rear:
+  # Visually adjusted to match rear velodyne and camera
   parent: base_link
   position:
     x: -0.8
     y:  0.0
-    z:  2.67
+    z:  2.8
   orientation:
     r: 0
     p: 0
-    y: ${radians(180)}
+    y: ${radians(180+2)}
 
 ## Basler Camera
 camera_front:
@@ -146,13 +148,13 @@ camera_front:
 camera_rear:
   parent: base_link
   position:
-    x: -1.8
+    x: -1.7
     y:  0.0
-    z:  2.1
+    z:  2.2
   orientation:
     r: 0
     p: ${radians(5.0)}
-    y: ${radians(180-0.5)}
+    y: ${radians(180+2.5)}
 
 ## Novatel FlexPak6 GNNS
 gps_front:
