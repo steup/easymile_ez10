@@ -1,0 +1,2478 @@
+VERSION ""
+
+
+NS_ :
+
+BS_:
+
+BU_: Vector__XXX
+
+BO_ 148 Safety_PLC_Emergency: 8 Vector__XXX
+SG_ e_PLC_Emcy_ErrorCode : 0|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ e_PLC_Emcy_ErrorRegister : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ e_PLC_Emcy_M1_Module_In_Error : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ e_PLC_Emcy_M2_Specific_Error : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ e_PLC_Emcy_M3_Specific_Error : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ e_PLC_Emcy_M4_Specific_Error : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ e_PLC_Emcy_M5_Specific_Error : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 1812 Safety_PLC_Heartbeat: 8 Vector__XXX
+SG_ s_PLC_Heartbeat_State : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 404 Safety_PLC_Main_Status: 8 Vector__XXX
+SG_ s_PLC_Doors_Closed : 9|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Ramp_Unfolded : 10|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Ramp_Folded_Copy : 11|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Vehicle_Standstill : 14|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Vehicle_Parked : 15|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_EStop_Not_Triggered : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Auto_Mode : 17|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Vehicle_Reverse : 18|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Trambell_LockDmd : 19|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Rearming_Authorized : 20|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Failsoft_Mode_Active : 21|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Auto_Button : 22|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Rearming_state : 23|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_LMS_FL_No_Obstacle_Copy : 24|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_LMS_FR_No_Obstacle_Copy : 25|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_LMS_RL_No_Obstacle_Copy : 26|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_LMS_RR_No_Obstacle_Copy : 27|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_LMS_Obstacle_Detected_Copy : 28|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Safety_Lidars_Ok : 29|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Doors_Enabling_Traction_Co : 32|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_EStop_Button : 33|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_EStop_Manual_State : 34|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Estop_Manual_Button : 35|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Safety_Disabled : 36|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Relays_EStop_Check_NOK : 37|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Wheel_Encoders_Consistent_ : 38|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Motor_And_Coders_Speed_Con : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_FSC_Operational : 40|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_RSC_Operational : 41|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Power_In_Controller_KSI : 42|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Interlock_Steering_Control : 43|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Interlock_Traction_Control : 44|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_EL_Brk_Engaged : 45|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_FS_Brk_Released : 46|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Regenerative_Decel_Ok : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_EL_Brk_Decel_Ok : 48|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_EStop_FTC_Not_Required : 49|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Ramp_Moving : 50|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Ramp_Defaults : 51|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Ramp_Enabling_Traction_Cop : 52|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Suspension_Activated : 53|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_MECU_Alert_Battery_Low : 54|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Battery_Low_Timeout : 55|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Batt_Low_Alert_Stop_Statio : 56|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_SStp_Battery_Low : 57|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Button_SOS : 58|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_rearm_operator_requested : 62|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Cmd_And_Coders_Speed_Consi : 63|1@1+ (1,0) [0|1] "" Vector__XXX
+
+
+BO_ 660 Safety_PLC_System_Status_1: 8 Vector__XXX
+SG_ s_PLC_LMS_FL_Status_Copy : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_LMS_FR_Status_Copy : 1|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_LMS_RR_Status_Copy : 2|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_LMS_RL_Status_Copy : 3|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_LMS_FL_NoHydro : 4|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_LMS_FR_NoHydro : 5|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_LMS_RR_NoHydro : 6|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_LMS_RL_NoHydro : 7|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_Button_Ramp_Pressed : 8|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_Button_Doors_Pressed : 9|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Ok : 10|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PLC_Trambells_On : 13|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PLC_Headlights_On : 14|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Vehicle_Running : 15|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_LMS_Front_In_1 : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_LMS_Front_In_2 : 17|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_LMS_Front_In_3 : 18|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_LMS_Front_In_4 : 19|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_LMS_Rear_In_1 : 20|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_LMS_Rear_In_2 : 21|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_LMS_Rear_In_3 : 22|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_LMS_Rear_In_4 : 23|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_RCU_Interlock : 24|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_Ramp_In_Input : 25|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Lower_Suspension_Enable : 26|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PLC_Ramp_Unfold : 27|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PLC_Ramp_Fold : 28|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Ramp_Enabled_Doors_Opened : 29|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Ramp_Enabled_Vhc_Parked : 30|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ FTC_Motor_Speed_B0 : 32|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ FTC_Motor_Speed_B1 : 33|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ FTC_Motor_Speed_B2 : 34|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ FTC_Motor_Speed_B3 : 35|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ MOC_Speed_B0 : 36|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ MOC_Speed_B1 : 37|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ MOC_Speed_B2 : 38|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ MOC_Speed_B3 : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_MECU_PCN_Heartbeat : 40|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Code_Version : 47|9@1+ (0.01,0) [0|5.11] "" Vector__XXX
+SG_ s_PLC_Doors_Soft_Stop : 56|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Ramp_Soft_Stop : 57|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Degraded_Safety_On : 58|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Programming_Mode : 59|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Rear_FSB_Error : 60|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Front_FSB_Error : 61|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Loading_Mode_Enable : 62|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Stop_Station : 63|1@1+ (1,0) [0|1] "" Vector__XXX
+
+
+BO_ 916 Safety_PLC_EStop_Causes: 8 Vector__XXX
+SG_ s_Vhc_No_EStop : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_Emergency_Door_Button_Int_Rele : 1|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_Emergency_Door_Button_Ext_Rele : 2|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_EStop_Manual_State : 3|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_PCN_Estop_Required : 4|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_RCU_No_EStop : 5|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_Programming_Mode : 6|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PCN_Heartbeat_Ok : 7|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PCN_Heartbeat_Check : 8|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_EStop_Safety_ON_And_Rearm : 9|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_Lidars_Ok : 10|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_LMS_FL_Status : 11|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_LMS_FR_Status : 12|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_LMS_RR_Status : 13|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_LMS_RL_Status : 14|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_Err_When_Tr_Auth : 15|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_FTC_Running : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_RTC_Running : 17|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_FSC_No_Fault : 18|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_RSC_No_Fault : 19|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_CAN_input_Op : 20|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_CAN_output_Op : 21|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_SStp_Too_Long : 22|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Wheel_Encoders_Consistent : 23|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Reverse_Inconsistency : 24|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_MOC_Reverse : 25|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_FTC_Vehicle_Reverse : 26|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_LMS_Obstacle_Detected : 27|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_LMS_FL_No_Obstacle : 28|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_LMS_FR_No_Obstacle : 29|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_LMS_RR_No_Obstacle : 30|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_LMS_RL_No_Obstacle : 31|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Front_KSI_Inconsistency : 32|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Input_Front_KSI_Enabled : 33|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Traction_Authorized : 34|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Front_KVar_Inconsistency : 35|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Input_Front_KVar_Enabled : 36|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Rear_KSI_Inconsistency : 37|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Input_Rear_KSI_Enabled : 38|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Rear_KVar_Inconsistency : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Input_Rear_KVAR_Enabled : 40|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_MECU_EStop_Not_Required : 41|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_MECU_Heartbeat_NOK : 42|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Error_FSB_Standstill : 43|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Error_F_FSB_Moving : 44|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Max_Speed_Overshoot : 45|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Error_R_FSB_Moving : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_FTC_Reset_Request : 48|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_EStop_Safety_ON_NRearm : 49|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_MECU_Failsoft_Auto_Enabled : 55|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_RCU_Safety_Disabled : 56|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_FTC_Operational : 57|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Doors_EStop : 59|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Ramp_EStop : 60|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_UE11_ELB_Monitoring_Error : 61|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_MECU_EStop_Hydrau_Not_Requ : 62|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_EStop_Not_Triggered_Copy : 63|1@1+ (1,0) [0|1] "" Vector__XXX
+
+
+BO_ 1172 Safety_PLC_SStp_Causes: 8 Vector__XXX
+SG_ s_PLC_Relay_FSB_F_Ctrl_Select : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Relay_FSB_R_Ctrl_Select : 1|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_SStp_Doors : 2|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_SStp_Ramp : 3|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_SStp_When_Traction_Authori : 4|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Inconsitency_Direction_Mov : 5|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Spd_Overshoot_Timer_Trigge : 6|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Inconsistency_Auto_Mode_St : 7|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_FTC_Auto_Mode_On_2 : 8|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_SStp_Battery_Low_Copy : 9|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Battery_Low_Timeout_Copy : 10|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Batt_Low_Alert_Stop_Statio : 11|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Relay_ELB_FL_Ctrl_Select : 12|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Relay_ELB_FR_Ctrl_Select : 13|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Relay_ELB_RR_Ctrl_Select : 14|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Relay_ELB_RL_Ctrl_Select : 15|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_SStp_Rearming_Auto : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_p_MECU_Rearm_Once_Stopped_ : 17|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_p_MECU_Rearm_While_Moving_ : 18|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_RFSB_Relay_Inconsistency : 19|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Input_RFSB_Relay_Command : 20|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_c_FSB : 21|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_ELB_Relay_Inconsistency : 22|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_ELB_Relay_Command : 23|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_c_ELB : 24|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_FFSB_Relay_Inconsistency : 25|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Input_FFSB_Relay_Command : 26|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_SStp_Weight_Overload : 27|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_MECU_SStop_Not_Required : 28|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_SStp_Not_Required_Copy : 29|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_SStp_Standstill_FSB_F : 32|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_FSB_F_Released : 33|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_MOC_Vehicle_Standstill : 34|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_SStp_Standstill_FSB_R : 35|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_FSB_R_Released : 36|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_SStop_Inconsistent_LMS_Con : 37|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_SStop_Inconsistent_Hydro_C : 38|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_FTC_sstop_Single_Drive : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_FTC_sstop_speed_cmd : 40|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_FTC_sstop_steer_front_cmd : 41|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_FTC_sstop_steer_rear_cmd : 42|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_FTC_sstop_accel_cmd : 43|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_FTC_sstop_decel_cmd : 44|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_FTC_sstop_steer_sign : 46|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_FTC_sstop_RCU_Monitoring : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_MECU_SStop_by_SW_Inconsist : 48|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_c_Rearm_Operator : 56|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Input_Button_Rearm : 57|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_c_MECU_Rearm : 58|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_c_Rearm_Auto_Stopped : 59|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_c_Rearm_Auto_Moving : 60|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_c_Rearm : 61|1@1+ (1,0) [0|1] "" Vector__XXX
+
+
+BO_ 788 Front_Traction_Speed_Info_314: 8 Vector__XXX
+SG_ s_FTC_Motor_Speed_Id : 0|4@1+ (1,0) [0|15] "" Vector__XXX
+SG_ s_FTC_Speed_Cmd_Id : 4|4@1+ (1,0) [0|15] "" Vector__XXX
+SG_ s_FTC_Vehicle_Reverse_2 : 8|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_Movement_Wished : 9|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_FTC_Master_Running : 10|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_Request_Reset : 11|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_Auto_Mode_On_2 : 12|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_FTC_FSB_Release : 13|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_Bit0_Decel_Speed_Id : 14|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_Bit1_Decel_Speed_Id : 15|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_sstop_speed_cmd : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_sstop_steering_front_cmd : 17|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_sstop_steering_rear_cmd : 18|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_sstop_accel_cmd : 19|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_sstop_decel_cmd : 20|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_sstop_steering_sign : 22|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_FTC_sstop_Requested : 23|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_sstop_Single_Drive : 24|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_estop_Single_Drive : 25|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_Emergency_From_PLC_receive : 26|1@1+ (1,0) [0|1] "" Vector__XXX
+
+
+BO_ 518 Front_Traction_Motion_Feedb_206: 8 Vector__XXX
+SG_ s_FTC_Speed_Feedback : 0|16@1- (0.001,0) [-32.768|32.767] "m/s" Vector__XXX
+SG_ s_FTC_Front_Steering_Feedback : 16|16@1- (0.0001,0) [-3.2768|3.2767] "rad" Vector__XXX
+SG_ s_FTC_Rear_Steering_Feedback : 32|16@1- (0.0001,0) [-3.2768|3.2767] "rad" Vector__XXX
+SG_ s_FTC_Total_Distance_Travelled : 48|16@1+ (1,0) [0|65535] "km" Vector__XXX
+
+
+BO_ 1154 FTC_RTC_Consumption_Info_482: 8 Vector__XXX
+SG_ s_FTC_Current_rms : 0|16@1- (0.1,0) [-3276.8|3276.7] "Arms" Vector__XXX
+SG_ s_FTC_Torque : 16|16@1- (0.1,0) [-3276.8|3276.7] "Nm" Vector__XXX
+SG_ s_RTC_Current_rms_Copy : 32|16@1- (0.1,0) [-3276.8|3276.7] "Arms" Vector__XXX
+SG_ s_RTC_Torque_Copy : 48|16@1- (0.1,0) [-3276.8|3276.7] "Nm" Vector__XXX
+
+
+BO_ 517 Front_Steering_Command_205: 8 Vector__XXX
+SG_ s_RTC_Motor_Speed_Rpm_For_FSC : 0|16@1- (1,0) [-32768|32767] "rpm" Vector__XXX
+SG_ s_RTC_RTC_Ready_For_FSC : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_RTC_RTC_CAN_Interlock_For_FSC : 24|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_RTC_FSC_Command : 32|16@1- (1,0) [-32768|32767] "%" Vector__XXX
+
+
+BO_ 516 Rear_Steering_Command: 8 Vector__XXX
+SG_ s_RTC_Motor_Speed_Rpm_For_RSC : 0|16@1- (1,0) [-32768|32767] "rpm" Vector__XXX
+SG_ s_RTC_RTC_Ready_For_RSC : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_RTC_RTC_CAN_Interlock_For_RSC : 24|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_RTC_RSC_Command : 32|16@1- (1,0) [-32768|32767] "%" Vector__XXX
+
+
+BO_ 1952 FTC_Navigator_Parameters_7A0: 8 Vector__XXX
+SG_ p_FTC_Min_Speed : 0|4@1+ (0.1,0) [0|1.5] "m/s" Vector__XXX
+SG_ p_FTC_Navigator_Decel_Command_En : 4|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ p_FTC_Navigator_Distinct_Steerin : 5|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ p_FTC_Navigator_Accel_Command_En : 6|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ p_FTC_Max_Speed_Fwd : 8|8@1+ (0.1,0) [0|25.5] "m/s" Vector__XXX
+SG_ p_FTC_Max_Speed_Reverse : 16|8@1+ (0.1,0) [0|25.5] "m/s²" Vector__XXX
+SG_ p_FTC_Max_Accel : 32|8@1+ (0.1,0) [0|25.5] "m/s²" Vector__XXX
+SG_ p_FTC_Max_Decel : 40|8@1+ (0.1,0) [0|25.5] "m/s²" Vector__XXX
+SG_ p_FTC_Min_Accel : 48|4@1+ (0.1,0) [0|1.5] "m/s²" Vector__XXX
+SG_ p_FTC_Min_Decel : 52|4@1+ (0.1,0) [0|1.5] "m/s²" Vector__XXX
+SG_ p_FTC_Max_Steering : 56|8@1+ (0.1,0) [0|25.5] "deg" Vector__XXX
+
+
+BO_ 386 Front_Traction_Status_182: 8 Vector__XXX
+SG_ s_FTC_Vehicle_Acceleration : 0|16@1- (0.01,0) [-327.68|327.67] "m/s²" Vector__XXX
+SG_ s_FTC_Speed_Feedback_Copy : 16|16@1- (0.001,0) [-32.768|32.767] "m/s" Vector__XXX
+SG_ s_FTC_Null_Speed : 32|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_FTC_Blinkers_Left_On : 33|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_FTC_Blinkers_Right_On : 34|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_FTC_EL_Brk_Release : 35|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_FTC_Brake_Lights_On : 36|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_Vehicle_Reverse : 37|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_Auto_Mode_On : 38|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_Door_Valve_Active : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_Front_Steering_Ok : 40|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_Rear_Steering_Ok : 41|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_System_Running_From_PLC : 42|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_Soft_Stop_Not_Required : 43|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_EStop_Not_Required_By_FTC : 44|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_Interlock_On : 45|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_Gearbox_Monitoring_On : 46|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_Vehicle_Decelerating : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_FTC_Front_Steering_Comm_Fault : 48|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_FTC_Rear_Steering_Comm_Fault : 49|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_FTC_Front_Steering_Shutdown_Fa : 50|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_FTC_Front_Steering_Limit_Fault : 51|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_FTC_Rear_Steering_Shutdown_Fau : 52|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_FTC_Rear_Steering_Limit_Fault : 53|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_RTC_Traction_Limitation_Ac : 54|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_RTC_Steering_Limitation_Ac : 55|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_FTC_MECU_PDO_Timeout : 56|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_FTC_BMS_PDO_Timeout : 57|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_FTC_Hyd_Brk_Fault : 58|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_FTC_PLC_PDO_Timeout : 59|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_FTC_PCN_PDO_Timeout : 60|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_FTC_RTC_PDO_Timeout : 61|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_FTC_Error_Steering_Command_Tol : 62|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_FTC_Error_Steering_Measure_Tol : 63|1@1+ (1,0) [0|1] "" Vector__XXX
+
+
+BO_ 1794 Front_Traction_Heartbeat_702: 1 Vector__XXX
+SG_ s_FTC_Heartbeat_State : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 1965 FTC_Mon_IO_Status_7AD: 8 Vector__XXX
+SG_ s_FTC_J1_16_Pot_Wiper : 0|16@1- (1,0) [-32768|32767] "V" Vector__XXX
+SG_ s_FTC_J1_17_Pot_2_Wiper : 16|16@1- (1,0) [-32768|32767] "V" Vector__XXX
+SG_ s_FTC_J1_1_KSI : 32|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_J1_2_Prop_Driver : 33|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_J1_33_Switch_8 : 34|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_J1_22_Switch_7 : 35|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_J1_5_Driver_2 : 36|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_J1_6_Driver_1 : 37|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_J1_24_Analog_1 : 38|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_J1_9_Switch_3 : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_J1_10_Switch_4 : 40|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_J1_11_Switch_5 : 41|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_J1_8_Analog_2 : 48|16@1+ (0.009766,0) [0|640.01481] "V" Vector__XXX
+
+
+BO_ 515 FTC_Parameters_Config_203: 8 Vector__XXX
+SG_ s_FTC_Parameters_Config : 0|16@1- (1,0) [-32768|32767] "" Vector__XXX
+SG_ s_FTC_Parameter_1 : 16|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ s_FTC_Parameter_2 : 32|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ s_FTC_Parameter_3 : 48|16@1+ (1,0) [0|65535] "" Vector__XXX
+
+
+BO_ 771 FTC_Steering_Commands_303: 8 Vector__XXX
+SG_ c_FTC_OS_Throttle : 0|16@1- (1,0) [-32768|32767] "" Vector__XXX
+SG_ c_FTC_Pot2_raw : 16|16@1- (1,0) [-32768|32767] "" Vector__XXX
+SG_ s_FTC_VHC_Mode : 32|16@1- (1,0) [-32768|32767] "" Vector__XXX
+
+
+BO_ 773 Front_Steering_Command_Sec_305: 8 Vector__XXX
+SG_ c_FTC_FSC_Command : 0|16@1- (1,0) [-32768|32767] "%" Vector__XXX
+
+
+BO_ 772 Rear_Steering_Command_Secondary: 8 Vector__XXX
+SG_ c_FTC_RSC_Command : 0|16@1- (1,0) [-32768|32767] "%" Vector__XXX
+
+
+BO_ 1966 RTC_Mon_IO_Status: 8 Vector__XXX
+SG_ s_RTC_J1_16_Pot_Wiper : 0|16@1- (1,0) [-32768|32767] "" Vector__XXX
+SG_ s_RTC_J1_17_Pot_2_Wiper : 16|16@1- (1,0) [-32768|32767] "" Vector__XXX
+SG_ s_RTC_J1_1_KSI : 32|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_RTC_J1_2_Prop_Driver : 33|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_RTC_J1_9_Switch_3 : 34|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_RTC_J1_5_Driver_2 : 35|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_RTC_J1_6_Driver_1 : 36|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_RTC_J1_8_Analog_2 : 40|16@1+ (0.009766,0) [0|640.01481] "V" Vector__XXX
+
+
+BO_ 387 Rear_Traction_Status: 8 Vector__XXX
+SG_ s_RTC_EStop_Not_Required_By_RTC : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_RTC_Interlock_On : 1|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_RTC_FTC_PDO_Timeout : 8|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_RTC_MECU_PDO_Timeout : 9|1@1+ (1,0) [0|1] "" Vector__XXX
+
+
+BO_ 1795 Rear_Traction_Heartbeat: 1 Vector__XXX
+SG_ s_RTC_Heartbeat_State : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 1667 Rear_Traction_Mode_Info_1: 8 Vector__XXX
+SG_ s_RTC_Working_Mode : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_RTC_Working_Mode_Runtime : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_RTC_Throttle_Multiplier : 16|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ s_RTC_Param_Received : 32|4@1+ (1,0) [0|15] "" Vector__XXX
+SG_ s_RTC_wm_initialized : 36|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_RTC_Regen_State : 37|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_RTC_FSC_First_CAN_Frame_Receiv : 38|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_RTC_RSC_First_CAN_Frame_Receiv : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_RTC_Front_Steering_Comm_Fault : 40|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_RTC_Rear_Steering_Comm_Fault : 41|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_RTC_Front_Steering_Shutdown_Fa : 42|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_RTC_Front_Steering_Limit_Fault : 43|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_RTC_Rear_Steering_Shutdown_Fau : 44|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_RTC_Rear_Steering_Limit_Fault : 45|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_RTC_FTC_Traction_Limitation_Ac : 46|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_RTC_FTC_Steering_Limitation_Ac : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_RTC_FSB_Command : 48|16@1+ (1,0) [0|65535] "" Vector__XXX
+
+
+BO_ 1155 Rear_Traction_Mode_Info_2: 8 Vector__XXX
+SG_ s_RTC_FSC_Angle : 0|16@1- (0.0001,0) [-3.2768|3.2767] "" Vector__XXX
+SG_ s_RTC_RSC_Angle : 16|16@1- (0.0001,0) [-3.2768|3.2767] "" Vector__XXX
+SG_ s_RTC_Current_rms : 32|16@1- (0.1,0) [-3276.8|3276.7] "Arms" Vector__XXX
+SG_ s_RTC_Torque : 48|16@1- (0.1,0) [-3276.8|3276.7] "Nm" Vector__XXX
+
+
+BO_ 422 Rear_Traction_Info_Battery: 8 Vector__XXX
+SG_ s_RTC_Abs_Vehicle_Speed_E4V : 0|16@1+ (0.1,0) [0|6553.5] "km/h" Vector__XXX
+SG_ s_RTC_Total_Distance_Travelled_E : 16|32@1+ (0.1,0) [0|429496729.5] "km" Vector__XXX
+SG_ s_RTC_Current_rms_E4V : 48|16@1+ (0.1,0) [0|6553.5] "Arms" Vector__XXX
+
+
+BO_ 774 Rear_Traction_Motion_Feedback: 8 Vector__XXX
+SG_ s_RTC_Speed_Feedback : 0|16@1- (0.001,0) [-32.768|32.767] "m/s" Vector__XXX
+SG_ s_RTC_Total_Distance_Travelled : 48|16@1+ (1,0) [0|65535] "km" Vector__XXX
+
+
+BO_ 131 Rear_Traction_Emergency: 8 Vector__XXX
+SG_ e_RTC_Emcy_ErrorCode : 0|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ e_RTC_Emcy_ErrorRegister : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ e_RTC_Emcy_Byte4 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ e_RTC_Emcy_Byte5 : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ e_RTC_Emcy_Byte6 : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ e_RTC_Emcy_Byte7 : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ e_RTC_Emcy_Byte8 : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 1408 E4V_BMS_Status0_580: 8 Vector__XXX
+SG_ Battery_Current : 0|16@1- (0.1,0) [-3276.8|3276.7] "A" Vector__XXX
+SG_ Battery_Voltage : 16|16@1+ (0.01,0) [0|655.35] "V" Vector__XXX
+SG_ Internal_temperature_of_pack : 32|8@1- (1,0) [-128|127] "deg_C" Vector__XXX
+SG_ Battery_gauge_as_percentage_of_A : 40|8@1+ (1,0) [0|255] "%" Vector__XXX
+SG_ Actual_pack_SubMode : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ Battery_Regeneration_Current : 56|8@1+ (5,0) [0|1275] "A" Vector__XXX
+
+
+BO_ 0 MECU_NMT_000: 2 Vector__XXX
+SG_ c_NMT_Command_Specifier : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ c_NMT_Node_ID : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 532 PC_Vehicle_Commands_214: 8 Vector__XXX
+SG_ s_MECU_Ramp_Initializing : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Ramp_Timeout_Movement : 1|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_Ramp_Unfold : 2|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_Ramp_Fold : 3|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_Lower_Suspensions : 4|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_Suspensions_Enabled : 5|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_MECU_Suspensions_Auth_Tra : 6|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_Blink_2Hz_Int_Ramp_Button : 7|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Navigator_Ok : 8|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Stop_Station : 9|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Doors_Button_Enabled : 10|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Ramp_Button_Enabled : 11|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_Doors_Lights_Warn : 12|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_PCN_Rearm : 14|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_PCN_Estop_NotRequired : 15|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_FlashLight_Request : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_PCN_TramBell_Request : 17|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Battery_Alert_Level : 18|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Vehicle_Overload : 20|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Ready_For_Init_1222 : 21|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_Doors_Lights_On : 22|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Heartbit : 23|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_MECU_Doors_Auth_Traction : 24|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_MECU_Ramp_Auth_Traction : 25|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Doors_Opened_PLC : 26|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Doors_Closed_PLC : 27|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Doors_Partially_Opened : 28|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Doors_Obstruction_PLC : 29|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Doors_Error_PLC : 30|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Safety_Disabled_PLC : 32|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_Transport_Loading : 33|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_Rearm : 34|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_RCU_TramBell_Request : 35|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_RCU_Towing_Mode_Enabled : 36|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_RCU_FailSoft_Mode_Enabled : 37|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_RCU_Auto_Request_PLC : 38|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ p_MECU_back_up_beeper_enabled : 40|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ p_MECU_Remote_Estop_RCU_enabled : 41|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_Diag_Vehicle_Reverse : 44|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_Diag_Buttons_Disabled : 45|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_Diag_Pedestrian_Alert : 46|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_Diag_MECU_EStop : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_Diag_PLC_Mode_On : 48|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ p_MECU_Rearm_Once_Stopped_Enable : 49|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_Obstacle_Detection_Auto_D : 50|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ p_MECU_Ramp_Enabled : 51|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ p_MECU_Mode_Indicator_Enabled : 52|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_Failsoft_Auto_Enabled : 53|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_Programming_Controller : 54|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_SStop_by_SW_Inconsistency : 55|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_EStop_Not_Required : 56|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_SStop_Not_Required : 57|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Hydro_Activated : 62|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Estop_Hydrau_Not_Required : 63|1@1+ (1,0) [0|1] "" Vector__XXX
+
+
+BO_ 128 MECU_Emergency_080: 8 Vector__XXX
+SG_ e_MECU_Emcy_ErrorCode : 0|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ e_MECU_Emcy_ErrorRegister : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ e_MECU_Emcy_SubCode : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ e_MECU_Emcy_FlashCode : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 514 MECU_Traction_Info_202: 8 Vector__XXX
+SG_ s_MECU_Hyd_Pressure : 0|16@1+ (0.005,0) [0|327.675] "bar" Vector__XXX
+SG_ s_MECU_EL_Brk_Initialized : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_EL_Brk_Released : 17|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_EL_Brk_Moving : 18|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ p_MECU_Use_Hyd : 19|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Hyd_Brk_Init_OK : 20|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Alert_Battery_Low_PLC : 21|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Controllers_Initialized : 22|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Towing_Mode_Enabled : 24|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Front_Steering_Axle_Selec : 25|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Rear_Steering_Axle_Select : 26|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ p_MECU_Hyd_Braking_Test_Enable : 27|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Purge_Mode_Enabled : 28|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_RCU_Auto_Request_FTC : 29|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Front_GearBox_Error : 30|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Rear_GearBox_Error : 31|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Hyd_Brk_Closed_Loop_Enabl : 32|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_MECU_StopWithoutELB : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Hyd_Brk_Pressure_Setpoint : 48|16@1+ (0.005,0) [0|327.675] "bar" Vector__XXX
+
+
+BO_ 202 Doors_Veh_DCU_1_0CA: 8 Vector__XXX
+SG_ s_MECU_DCU_Vehicle_Standstill : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_DCU_Reset_Emergency_Valve : 2|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_DCU_Doors_Actuation_Reque : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ c_MECU_DCU_Doors_Position1 : 16|8@1+ (0.004,0) [0|1.02] "%" Vector__XXX
+SG_ c_MECU_DCU_Doors_Position2 : 24|8@1+ (0.004,0) [0|1.02] "%" Vector__XXX
+SG_ c_MECU_DCU_Disable_Obstruction_S : 32|4@1+ (1,0) [0|15] "" Vector__XXX
+SG_ c_MECU_DCU_Entrance_Light : 40|2@1+ (1,0) [0|3] "" Vector__XXX
+SG_ c_MECU_DCU_Buzzer : 42|2@1+ (1,0) [0|3] "" Vector__XXX
+SG_ c_MECU_DCU_Exterior_Ramp_Button_ : 50|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_DCU_Exterior_Door_Button_ : 52|1@1+ (1,0) [0|1] "" Vector__XXX
+
+
+BO_ 1030 MECU_System_States_406: 8 Vector__XXX
+SG_ s_MECU_Doors_Opened_PCN : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Doors_Closed_PCN : 1|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Ramp_Unfolded : 2|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Ramp_Folded : 3|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Suspension_Low : 4|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Suspension_Up : 5|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Vehicle_Standstill : 6|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Vehicle_Parked : 7|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_EStop_Not_Triggered : 8|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Auto_Mode : 9|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Vehicle_Reverse : 10|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Trambell_LockDmd : 11|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Rearming_Authorized : 12|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Doors_Cmd_Failed : 13|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Failsoft_enabled_PCN : 14|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_LMS_FL_No_Obstacle_Detect : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_LMS_FR_No_Obstacle_Detect : 17|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_LMS_RL_No_Obstacle_Detect : 18|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_LMS_RR_No_Obstacle_Detect : 19|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Obstacle_Detected_EStop : 20|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Lidars_Ok : 21|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Doors_Obstruction_PCN : 22|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Doors_Error_PCN : 23|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Doors_Enabling_Traction : 24|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_EStop_Button : 25|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_EStop_Manual_State : 26|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Estop_Manual_Button : 27|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Safety_Disabled_PCN : 28|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Relays_EStop_Check_NOK : 29|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_PLC_Speed_Measures_Consis : 30|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Motor_And_Coders_Speed_Co : 31|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_FSC_Operational : 32|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_RSC_Operational : 33|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Power_In_Controller_KSI : 34|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Interlock_Steering_Contro : 35|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Interlock_Traction_Contro : 36|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_EL_Brk_Engaged : 37|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_FS_Brk_Released : 38|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Regenerative_Decel_Ok : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_EL_Brk_Decel_Ok : 40|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_EStop_FTC_Not_Required : 41|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Ramp_Moving : 42|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Ramp_Defaults : 43|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Ramp_Enabling_Traction : 44|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Suspension_Activated : 45|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Alert_Battery_Low_PCN : 46|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Battery_Low_Timeout : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Battery_Low_Stop_Station : 48|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Soft_Stop_Battery_Low : 49|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Button_SOS : 50|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Soft_Stop_Not_Required : 51|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_ELB_Error_Engaging : 52|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_ELB_Error_Releasing : 53|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PLC_Cmd_And_Coders_Speed_Consi : 55|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_p_Ramp_Enabled : 56|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_p_Mode_Indicator_Enabled : 57|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_p_Use_Hydraulic : 58|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_FTC_Traction_Limitation_A : 60|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_FTC_Steering_Limitation_A : 61|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Warning_Weight_Sensor : 62|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_MECU_Error_Weight_Sensor : 63|1@1+ (1,0) [0|1] "" Vector__XXX
+
+
+BO_ 403 PCN_Motion_Command: 8 Vector__XXX
+SG_ c_PCN_Acceleration_Setpoint : 0|16@1- (0.001,0) [-32.768|32.767] "m/s²" Vector__XXX
+SG_ c_PCN_Speed_Setpoint : 16|16@1- (0.001,0) [-32.768|32.767] "m/s" Vector__XXX
+SG_ c_PCN_Front_Steering_Setpoint : 32|16@1- (0.0001,0) [-3.2768|3.2767] "rad" Vector__XXX
+SG_ c_PCN_Rear_Steering_Setpoint : 48|16@1- (0.0001,0) [-3.2768|3.2767] "rad" Vector__XXX
+
+
+BO_ 659 PCN_Autonomous_Command: 8 Vector__XXX
+SG_ c_PCN_Blinkers_Left_On : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Blinkers_Right_On : 1|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Warning_On : 2|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_FlashLights_On : 5|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Low_Beam_Lights_On : 6|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Doors_Open : 8|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Doors_Close : 9|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Ramp_Unfold : 10|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Ramp_Fold : 11|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Suspension_Low : 12|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Suspension_Up : 13|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Trambell_On : 14|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PCN_Navigator_Ok : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PCN_Stop_Station : 17|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Enable_Doors_Button : 18|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Enable_Ramp_Button : 19|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Enable_Suspension_Button : 20|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Rearm : 22|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Disable_Obst_Detect_Auto : 24|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Estop_NotRequired : 30|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_StopWithoutELB : 31|1@1+ (1,0) [0|1] "" Vector__XXX
+
+
+BO_ 915 PCN_Parameters_Config: 5 Vector__XXX
+SG_ c_PCN_ID_Parameter : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ p_PCN_Parameter_value : 8|32@1+ (1,0) [0|4294967295] "" Vector__XXX
+
+
+BO_ 1171 PCN_Diagnostic_Command: 8 Vector__XXX
+SG_ c_PCN_Curtis_Diag_Mode_On : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_PLC_Diag_Mode_On : 1|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Diag_Stop_Lights_On : 2|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Diag_Vehicle_Reverse : 3|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Diag_EL_Brks_Release : 4|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Diag_FS_Brks_Release : 5|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Diag_Force_FTC_Error : 6|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Diag_Force_RTC_Error : 7|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Diag_LMS_Bit0 : 8|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Diag_LMS_Bit1 : 9|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Diag_LMS_Bit2 : 10|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Diag_LMS_Bit3 : 11|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Diag_Buttons_Disable : 12|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Diag_Pedestrian_Alert : 13|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Diag_MECU_NOk : 14|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Diag_Hyd_Brk_Init : 15|1@1+ (1,0) [0|1] "" Vector__XXX
+
+
+BO_ 1300 Safety_PC_Info: 8 Vector__XXX
+SG_ s_PCS_Heartbeat : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PCS_EStop_Not_Required : 1|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PCS_SStop_Not_Required : 2|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PCS_SCES_Ready : 7|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PCS_Obstacle_Detected : 8|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PCS_Dirty_Lidar : 9|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PCS_LiDAR_Monitoring_Error : 10|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PCS_Odometry_Monitoring_Error : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PCS_Internal_Assertion_Error : 24|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_PCS_CRC_8 : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 133 Front_Steering_Emergency_085: 8 Vector__XXX
+SG_ e_FSC_Emcy_ErrorCode : 0|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ e_FSC_Emcy_ErrorRegister : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ e_FSC_Emcy_SubCode : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ e_FSC_Emcy_FlashCode : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ e_FSC_Emcy_Traction_Fault_Action : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 389 Front_Steering_Feedback_185: 8 Vector__XXX
+SG_ s_FSC_Front_Steering_Angle : 0|16@1- (0.000610371,0) [-20.000636928|20.000026557] "deg" Vector__XXX
+SG_ s_FSC_Traction_Cutback : 24|8@1+ (1,0) [0|255] "%" Vector__XXX
+SG_ s_FSC_Traction_Fault_Action : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_FSC_Enable_Traction : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 645 Front_Steering_Status_285: 8 Vector__XXX
+SG_ s_FSC_Traction_Enable_Inverted : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FSC_Traction_Cutback_Inverted : 8|8@1+ (1,0) [0|255] "%" Vector__XXX
+SG_ s_FSC_Interlock_Input_1 : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FSC_Home_Input_2 : 17|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FSC_Interlock_Input_3 : 18|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FSC_Home_Input_4 : 19|1@1+ (1,0) [0|1] "" Vector__XXX
+
+
+BO_ 1797 Front_Steering_Heartbeat_705: 1 Vector__XXX
+SG_ s_FSC_Heartbeat_State : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 132 Rear_Steering_Emergency: 8 Vector__XXX
+SG_ e_RSC_Emcy_ErrorCode : 0|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ e_RSC_Emcy_ErrorRegister : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ e_RSC_Emcy_SubCode : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ e_RSC_Emcy_FlashCode : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ e_RSC_Emcy_Traction_Fault_Action : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 388 Rear_Steering_Feedback: 8 Vector__XXX
+SG_ s_RSC_Rear_Steering_Angle : 0|16@1- (0.000610371,0) [-20.000636928|20.000026557] "deg" Vector__XXX
+SG_ s_RSC_Traction_Cutback : 24|8@1+ (1,0) [0|255] "%" Vector__XXX
+SG_ s_RSC_Traction_Fault_Action : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_RSC_Enable_Traction : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 644 Rear_Steering_Status: 8 Vector__XXX
+SG_ s_RSC_Traction_Enable_Inverted : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_RSC_Traction_Cutback_Inverted : 8|8@1+ (1,0) [0|255] "%" Vector__XXX
+SG_ s_RSC_Interlock_Input_1 : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_RSC_Home_Input_2 : 17|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_RSC_Interlock_Input_3 : 18|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_RSC_Home_Input_4 : 19|1@1+ (1,0) [0|1] "" Vector__XXX
+
+
+BO_ 1796 Rear_Steering_Heartbeat: 1 Vector__XXX
+SG_ s_RSC_Heartbeat_State : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 138 Doors_DCU_Veh_1_08A: 8 Vector__XXX
+SG_ s_DCU_door_system_type : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_DCU_exterior_ramp_button_press : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_DCU_exterior_door_button_press : 17|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_DCU_workshop_button_pressed : 24|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_DCU_plc_open_request : 25|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_DCU_plc_close_request : 26|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_DCU_passenger_halt_button_pres : 27|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_DCU_wheelchair_halt_button_pre : 28|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_DCU_doors_sensitive_edge_trigg : 32|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_DCU_light_barrier_activated_1 : 34|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_DCU_light_barrier_activated_2 : 35|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_DCU_doors_closed : 36|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_DCU_Emergency_pressure_switch_ : 37|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_DCU_sensitive_edge_failed : 40|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_DCU_buzzer_short_circuit : 41|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_DCU_entrance_light_short_circu : 42|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_DCU_sensitive_edge_short_circu : 43|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_DCU_electric_motor_open_load : 44|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_DCU_electric_motor_short_circu : 45|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_DCU_electric_Brk_open_load : 46|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_DCU_electric_Brk_open_circuit : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_DCU_power_vbat_missing : 48|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_DCU_power_v1_missing : 49|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_DCU_position_sensor_power_supp : 50|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_DCU_sensor_power_supply_short_ : 51|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_DCU_position_input_missing_or_ : 52|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_DCU_right_sensitive_edge_faile : 56|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_DCU_right_electric_motor_open_ : 60|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_DCU_right_electric_motor_short : 61|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_DCU_right_electric_Brk_open_lo : 62|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ e_DCU_right_electric_Brk_open_ci : 63|1@1+ (1,0) [0|1] "" Vector__XXX
+
+
+BO_ 394 Doors_DCU_Veh_2_18A: 8 Vector__XXX
+SG_ s_DCU_door_lock_status : 0|12@1+ (1,0) [0|4095] "" Vector__XXX
+SG_ s_DCU_door_actuation_status1 : 16|4@1+ (1,0) [0|15] "" Vector__XXX
+SG_ s_DCU_door_actuation_status2 : 20|4@1+ (1,0) [0|15] "" Vector__XXX
+SG_ s_DCU_door_obstruction_sts1 : 32|4@1+ (1,0) [0|15] "" Vector__XXX
+SG_ s_DCU_door_obstruction_sts2 : 36|4@1+ (1,0) [0|15] "" Vector__XXX
+SG_ s_DCU_door_mode : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+SG_ s_DCU_right_door_mode : 52|4@1+ (1,0) [0|15] "" Vector__XXX
+
+
+BO_ 650 Doors_DCU_Veh_3_28A: 8 Vector__XXX
+SG_ s_DCU_right_door_lock_status : 0|4@1+ (1,0) [0|15] "" Vector__XXX
+SG_ s_DCU_door_position : 16|8@1+ (0.004,0) [0|1.02] "%" Vector__XXX
+SG_ s_DCU_right_door_position : 32|8@1+ (0.004,0) [0|1.02] "%" Vector__XXX
+SG_ s_DCU_Door_Encoder_Pulse_Count : 48|11@1+ (1,0) [0|2047] "" Vector__XXX
+
+
+BO_ 1953 MECU_Mon_System_Config_7A1: 8 Vector__XXX
+SG_ s_MECU_Vehicle_Type : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_MECU_Vehicle_Version : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_MECU_Low_Level_Config : 16|24@1+ (1,0) [0|16777215] "" Vector__XXX
+SG_ s_MECU_Low_Level_Config_RC : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 1954 MECU_Mon_System_Version_7A2: 8 Vector__XXX
+SG_ s_MECU_MECU_Software_Version : 0|16@1+ (0.01,0) [0|655.35] "" Vector__XXX
+SG_ s_MECU_FTC_Software_Version : 16|16@1+ (0.01,0) [0|655.35] "" Vector__XXX
+SG_ s_MECU_RTC_Software_Version : 32|16@1+ (0.01,0) [0|655.35] "" Vector__XXX
+SG_ s_MECU_PLC_Software_Version : 48|16@1+ (0.01,0) [0|655.35] "" Vector__XXX
+
+
+BO_ 1955 MECU_Mon_System_HourMeter_7A3: 8 Vector__XXX
+SG_ s_MECU_MECU_Total_Time : 0|20@1+ (5,0) [0|5242875] "min" Vector__XXX
+SG_ s_MECU_MECU_Time_Since_Last_Rese : 20|12@1+ (1,0) [0|4095] "min" Vector__XXX
+SG_ s_MECU_FTC_Total_Time : 32|20@1+ (5,0) [0|5242875] "min" Vector__XXX
+SG_ s_MECU_FTC_Time_Since_Last_Reset : 52|12@1+ (1,0) [0|4095] "min" Vector__XXX
+
+
+BO_ 1956 MECU_Mon_System_HourMeter_2: 8 Vector__XXX
+SG_ s_MECU_RTC_Total_Time : 0|20@1+ (5,0) [0|5242875] "min" Vector__XXX
+SG_ s_MECU_RTC_Time_Since_Last_Reset : 20|12@1+ (1,0) [0|4095] "min" Vector__XXX
+SG_ s_MECU_48V_Total_Time : 32|20@1+ (10,0) [0|10485750] "min" Vector__XXX
+
+
+BO_ 1957 MECU_Mon_System_HourMeter_3: 8 Vector__XXX
+SG_ s_MECU_Charge_Total_Time : 0|20@1+ (10,0) [0|10485750] "min" Vector__XXX
+SG_ s_MECU_Auto_Mode_Total_Time : 20|20@1+ (5,0) [0|5242875] "min" Vector__XXX
+SG_ s_MECU_Auto_Mode_Running_Time : 40|20@1+ (5,0) [0|5242875] "min" Vector__XXX
+
+
+BO_ 1958 MECU_Mon_System_Count_1_7A6: 8 Vector__XXX
+SG_ s_MECU_Doors_Cycle_Count : 0|20@1+ (1,0) [0|1048575] "" Vector__XXX
+SG_ S_MECU_Doors_Minor_Error : 20|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Ramp_Cycle_Count : 24|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ s_MECU_Eeprom_Parameters_Count : 40|16@1+ (20,0) [0|1310700] "" Vector__XXX
+SG_ s_MECU_Eeprom_Monitoring_percent : 56|8@1+ (2,0) [0|510] "%" Vector__XXX
+
+
+BO_ 1959 MECU_Mon_System_Count_2_7A7: 8 Vector__XXX
+SG_ s_MECU_Suspension_Comp_Cycle_Cou : 0|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ s_MECU_Suspension_Cycle_Count : 16|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ s_MECU_12V_Power_On_Count : 32|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ s_MECU_48V_Power_On_Count : 48|16@1+ (1,0) [0|65535] "" Vector__XXX
+
+
+BO_ 1960 MECU_Mon_System_Count_3_7A8: 8 Vector__XXX
+SG_ s_MECU_Traction_Power_On_Count : 0|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ s_MECU_AirCon_Power_On_Count : 16|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ s_MECU_Battery_Full_Charge_Count : 32|12@1+ (1,0) [0|4095] "" Vector__XXX
+SG_ s_MECU_Battery_Partial_Charge_Co : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 1961 MECU_Mon_System_Status_7A9: 8 Vector__XXX
+SG_ s_MECU_AirCon_On : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_AirCon_Heating_Mode : 1|2@1+ (1,0) [0|3] "" Vector__XXX
+SG_ s_MECU_Low_Beam_Lights_On : 3|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Deicing_On : 4|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Deicing_Mode : 5|2@1+ (1,0) [0|3] "" Vector__XXX
+SG_ s_MECU_Heating_On : 7|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Suspension_Comp_On : 10|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_DayTime_Light_On : 11|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Position_Light_On : 12|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_High_Beam_Light_On : 13|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Reversing_Light_On : 14|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Braking_Light_On : 15|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Cabin_Temperature : 16|8@1- (1,0) [-128|127] "°C" Vector__XXX
+SG_ s_MECU_Ext_Temperature : 24|8@1- (1,0) [-128|127] "°C" Vector__XXX
+SG_ s_MECU_Weight_Estimate : 32|12@1+ (1,0) [0|4095] "kg" Vector__XXX
+SG_ s_MECU_Left_Blinker_On : 44|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Right_Blinker_On : 45|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Warning_Lights_On : 46|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_System_Power_State : 48|2@1+ (1,0) [0|3] "" Vector__XXX
+SG_ s_MECU_Charge_State : 53|3@1+ (1,0) [0|7] "" Vector__XXX
+SG_ s_MECU_Wipers_On : 56|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Wipers_Idle_Time : 57|7@1+ (1,0) [0|127] "s" Vector__XXX
+
+
+BO_ 1968 MECU_Mon_Traction_Fb_Front_7B0: 8 Vector__XXX
+SG_ s_MECU_FTC_Traction_Current : 0|16@1- (0.1,0) [-3276.8|3276.7] "Arms" Vector__XXX
+SG_ s_MECU_FTC_Traction_Torque : 16|16@1- (0.1,0) [-3276.8|3276.7] "N.m" Vector__XXX
+SG_ s_MECU_FTC_Traction_Torque_Min : 32|16@1- (0.1,0) [-3276.8|3276.7] "N.m" Vector__XXX
+SG_ s_MECU_FTC_Traction_Torque_Max : 48|16@1- (0.1,0) [-3276.8|3276.7] "N.m" Vector__XXX
+
+
+BO_ 1969 MECU_Mon_Traction_Fb_Rear_7B1: 8 Vector__XXX
+SG_ s_MECU_RTC_Traction_Current : 0|16@1- (0.1,0) [-3276.8|3276.7] "Arms" Vector__XXX
+SG_ s_MECU_RTC_Traction_Torque : 16|16@1- (0.1,0) [-3276.8|3276.7] "N.m" Vector__XXX
+SG_ s_MECU_RTC_Traction_Torque_Min : 32|16@1- (0.1,0) [-3276.8|3276.7] "N.m" Vector__XXX
+SG_ s_MECU_RTC_Traction_Torque_Max : 48|16@1- (0.1,0) [-3276.8|3276.7] "N.m" Vector__XXX
+
+
+BO_ 1967 MECU_Mon_Battery_Info_1_7AF: 8 Vector__XXX
+SG_ s_MECU_Battery_Current : 0|16@1- (0.1,0) [-3276.8|3276.7] "A" Vector__XXX
+SG_ s_MECU_Battery_Current_Max : 16|16@1- (0.1,0) [-3276.8|3276.7] "A" Vector__XXX
+SG_ s_MECU_Battery_Current_Min : 32|16@1- (0.1,0) [-3276.8|3276.7] "A" Vector__XXX
+SG_ s_MECU_Battery_Voltage : 48|16@1- (0.01,0) [-327.68|327.67] "V" Vector__XXX
+
+
+BO_ 1962 MECU_Mon_Battery_Info_2_7AA: 8 Vector__XXX
+SG_ s_MECU_Battery_State_Of_Charge : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_MECU_Battery_Pack_Capacity : 8|16@1+ (1,0) [0|65535] "Wh" Vector__XXX
+SG_ s_MECU_Battery_Int_Temperature : 24|8@1- (1,0) [-128|127] "°C" Vector__XXX
+SG_ s_MECU_Battery_Status : 32|4@1+ (1,0) [0|15] "" Vector__XXX
+SG_ s_MECU_Battery_Pack_Count : 36|4@1+ (1,0) [0|15] "" Vector__XXX
+SG_ s_MECU_Battery_Low : 40|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Battery_Energy_Delivered : 48|16@1- (1,0) [-32768|32767] "Wh" Vector__XXX
+
+
+BO_ 1963 MECU_Mon_IO_Status_1_7AB: 8 Vector__XXX
+SG_ s_MECU_IO_Input_01 : 0|10@1+ (1,0) [0|1023] "" Vector__XXX
+SG_ s_MECU_IO_Input_02 : 10|10@1+ (1,0) [0|1023] "" Vector__XXX
+SG_ s_MECU_IO_Input_03 : 20|10@1+ (1,0) [0|1023] "" Vector__XXX
+SG_ s_MECU_IO_Input_04 : 30|10@1+ (1,0) [0|1023] "" Vector__XXX
+SG_ s_MECU_IO_Input_05 : 40|10@1+ (1,0) [0|1023] "" Vector__XXX
+SG_ s_MECU_IO_Input_06 : 50|10@1+ (1,0) [0|1023] "" Vector__XXX
+
+
+BO_ 1964 MECU_Mon_IO_Status_2_7AC: 8 Vector__XXX
+SG_ s_MECU_IO_Input_07 : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_IO_Input_08 : 1|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_IO_Input_09 : 2|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_IO_Input_10 : 3|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_IO_Input_11 : 4|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_IO_Input_13 : 5|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_IO_Input_14 : 6|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_IO_Input_15 : 7|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_IO_Input_12 : 8|10@1+ (1,0) [0|1023] "" Vector__XXX
+SG_ s_MECU_Supply_Voltage : 24|10@1+ (0.1,0) [0|102.3] "V" Vector__XXX
+SG_ s_MECU_IO_Output_01 : 40|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_IO_Output_02 : 41|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_IO_Output_03 : 42|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_IO_Output_04 : 43|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_IO_Output_05 : 44|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_IO_Output_06 : 45|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_IO_Output_07 : 46|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_IO_Output_08 : 47|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_IO_Output_09 : 48|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_IO_Output_10 : 49|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_IO_Output_11 : 50|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_IO_Output_12 : 51|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_IO_Output_13 : 52|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_IO_Output_14 : 53|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_IO_Output_15 : 54|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_IO_Output_16 : 55|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_IO_Output_17 : 56|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_IO_Output_18 : 57|1@1+ (1,0) [0|1] "" Vector__XXX
+
+
+BO_ 1800 RCU_Heartbeat_708: 1 Vector__XXX
+SG_ s_RCU_Heartbeat_State : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 776 MECU_RCU_Display_308: 8 Vector__XXX
+SG_ s_MECU_RCU_Battery_Level : 0|16@1+ (1,0) [0|65535] "%" Vector__XXX
+SG_ s_MECU_RCU_Battery_Temp : 16|16@1- (1,0) [-32768|32767] "°C" Vector__XXX
+SG_ s_MECU_RCU_12V_Voltage : 32|16@1+ (0.001,0) [0|65.535] "V" Vector__XXX
+SG_ s_MECU_RCU_Battery_Status : 48|16@1+ (1,0) [0|65535] "" Vector__XXX
+
+
+BO_ 1970 MECU_Mon_States_Machine_7B2: 8 Vector__XXX
+SG_ S_Mecu_Prog_State : 0|2@1+ (1,0) [0|3] "" Vector__XXX
+SG_ S_Mecu_Power_State : 2|2@1+ (1,0) [0|3] "" Vector__XXX
+SG_ S_Mecu_System_State : 4|4@1+ (1,0) [0|15] "" Vector__XXX
+SG_ S_Mecu_Running_Mode : 8|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_SStop_by_Towing_Auto : 9|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ S_Mecu_Pkg_Brk_State : 10|4@1+ (1,0) [0|15] "" Vector__XXX
+SG_ S_Mecu_Blinkers_On_Off : 18|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ S_Mecu_Blinkers_State : 19|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Front_GearBox_Error_Copy : 22|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Rear_GearBox_Error_Copy : 23|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Warning_SW_inconsistency : 24|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ S_Mecu_Deicing_On_Off : 26|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ S_Mecu_Deicing_State : 27|2@1+ (1,0) [0|3] "" Vector__XXX
+SG_ S_Mecu_Wipers_State : 29|2@1+ (1,0) [0|3] "" Vector__XXX
+SG_ s_MECU_EStop_by_battery_mode : 31|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_reading_param_eeprom_status : 32|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_reading_info_eeprom_status : 33|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_EStop_by_emergency_frame : 34|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_EStop_by_heartbeat_timeou : 35|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_SStop_by_ELB_fuse : 36|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_SStop_by_Loading_Auto : 37|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_reading_param_eeprom_comp : 39|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ S_Mecu_Init_Plc_Failed_Nr : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ S_Execution_Duration : 48|8@1+ (1,0) [0|255] "ms" Vector__XXX
+SG_ S_Mecu_Can_A_State : 56|4@1+ (1,0) [0|15] "" Vector__XXX
+SG_ S_Mecu_Can_B_State : 60|4@1+ (1,0) [0|15] "" Vector__XXX
+
+
+BO_ 1971 MECU_Last_EStop_Info_1_7B3: 8 Vector__XXX
+SG_ s_MECU_Last_EStop_Max_Regen_Curr : 0|16@1- (0.1,0) [-3276.8|3276.7] "A" Vector__XXX
+SG_ s_MECU_Last_EStop_Max_Regen_Torq : 16|16@1- (0.1,0) [-3276.8|3276.7] "N.m" Vector__XXX
+SG_ s_MECU_Last_EStop_Speed_FSB : 32|16@1- (0.001,0) [-32.768|32.767] "m/s" Vector__XXX
+SG_ s_MECU_Last_EStop_Speed_ELB : 48|16@1- (0.001,0) [-32.768|32.767] "m/s" Vector__XXX
+
+
+BO_ 1972 MECU_Last_EStop_Info_2_7B4: 8 Vector__XXX
+SG_ s_MECU_Last_EStop_Braking_Distan : 0|16@1+ (0.01,0) [0|655.35] "m" Vector__XXX
+SG_ s_MECU_Last_EStop_Weight_Estimat : 16|16@1+ (1,0) [0|65535] "kg" Vector__XXX
+SG_ s_MECU_Last_EStop_Max_Decelerati : 32|16@1- (0.001,0) [-32.768|32.767] "m/s²" Vector__XXX
+
+
+BO_ 1670 PCN_Accessories_Command: 5 Vector__XXX
+SG_ c_PCN_Wipers_On : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Wipers_Idle_Time : 1|7@1+ (1,0) [0|127] "s" Vector__XXX
+SG_ c_PCN_Deicing_On : 9|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Deicing_Mode : 10|2@1+ (1,0) [0|3] "" Vector__XXX
+SG_ c_PCN_Deicing_Time_On : 12|4@1+ (1,0) [0|15] "min" Vector__XXX
+SG_ c_PCN_Deicing_Time_Off : 16|4@1+ (1,0) [0|15] "min" Vector__XXX
+SG_ c_PCN_AirCon_On : 24|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_Heating_On : 25|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_PCN_AirCon_Heating_Mode : 26|2@1+ (1,0) [0|3] "" Vector__XXX
+SG_ c_PCN_AirCon_Heating_Temperature : 32|8@1- (1,0) [-128|127] "°C" Vector__XXX
+
+
+BO_ 380 CLU_ID7_171: 8 Vector__XXX
+SG_ ACLNZ : 32|16@1+ (0.001962,-64.2555) [0|64.32417] "m/s2" Vector__XXX
+
+
+BO_ 376 CLU_ID4_178: 8 Vector__XXX
+SG_ ACLNX : 32|16@1+ (0.001962,-64.2555) [0|64.32417] "m/s2" Vector__XXX
+
+
+BO_ 372 CLU_ID1_174: 8 Vector__XXX
+SG_ ACLNY : 32|16@1+ (0.001962,-64.2555) [0|64.32417] "m/s2" Vector__XXX
+
+
+BO_ 257 MECU_AVAS_Current_Gear_Shift_101: 8 Vector__XXX
+SG_ s_MECU_AVAS_Cur_Gear_Shift_Pos : 50|3@0+ (1,0) [0|7] "" Vector__XXX
+
+
+BO_ 513 MECU_AVAS_Vhc_Speed_201: 8 Vector__XXX
+SG_ s_MECU_AVAS_Vhc_Speed_1 : 4|5@0+ (1,0) [0|31] "" Vector__XXX
+SG_ s_MECU_AVAS_Vhc_Speed_2 : 15|8@0+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 769 MECU_AVAS_Close_Cmd_301: 8 Vector__XXX
+SG_ c_MECU_AVAS_Close_Cmd : 0|1@0+ (1,0) [0|1] "" Vector__XXX
+
+
+BO_ 397 GEN2CHARGE_States_18D: 8 Vector__XXX
+SG_ s_GEN2CHARGE_FSM_State : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_GEN2CHARGE_battery_gauge : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_GEN2CHARGE_bms_mode : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_GEN2CHARGE_bms_submode : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_GEN2CHARGE_E4V_timeout : 32|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_GEN2CHARGE_Cycle_Duration : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_GEN2CHARGE_RELAIS_state : 48|1@1+ (1,0) [0|1] "" Vector__XXX
+
+
+BO_ 653 GEN2CHARGE_States_Dbg_28D: 8 Vector__XXX
+SG_ s_GEN2CHARGE_Debug_0 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_GEN2CHARGE_Debug_1 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_GEN2CHARGE_Debug_2 : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_GEN2CHARGE_Debug_3 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_GEN2CHARGE_Debug_4 : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_GEN2CHARGE_Debug_5 : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_GEN2CHARGE_Debug_6 : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_GEN2CHARGE_Debug_7 : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 1974 MECU_Mon_States_Machine_2: 8 Vector__XXX
+SG_ s_MECU_Doors_State : 0|3@1+ (1,0) [0|7] "" Vector__XXX
+SG_ s_MECU_Doors_Operational_State : 3|4@1+ (1,0) [0|15] "" Vector__XXX
+SG_ s_MECU_Ramp_State : 7|3@1+ (1,0) [0|7] "" Vector__XXX
+SG_ s_MECU_Ramp_Operational_state : 10|3@1+ (1,0) [0|7] "" Vector__XXX
+SG_ s_MECU_Suspensions_State : 13|3@1+ (1,0) [0|7] "" Vector__XXX
+SG_ s_MECU_Doors_Almost_Opened : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_MECU_Aircon_State : 17|3@1+ (1,0) [0|7] "" Vector__XXX
+
+
+BO_ 1939 PCN_Protected_Parameters_Config: 5 Vector__XXX
+SG_ c_PCN_ID_Protected_Parameter : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ p_PCN_Protected_Parameter_value : 8|32@1+ (1,0) [0|4294967295] "" Vector__XXX
+
+
+BO_ 2034 MECU_Parameters_Echo_7F2: 6 Vector__XXX
+SG_ p_MECU_Echo_Status : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ p_MECU_Echo_Parameter_Id : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ p_MECU_Echo_Parameter_value : 16|32@1+ (1,0) [0|4294967295] "" Vector__XXX
+
+
+BO_ 2032 MECU_System_Error_7F0: 8 Vector__XXX
+SG_ s_MECU_Error_Code : 0|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ s_MECU_Error_Data_1 : 16|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ s_MECU_Error_Data_2 : 32|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ s_MECU_Error_Data_3 : 48|16@1+ (1,0) [0|65535] "" Vector__XXX
+
+
+BO_ 2033 MECU_Slave_System_Error_7F1: 8 Vector__XXX
+SG_ s_MECU_Slave_Error_Code : 0|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ s_MECU_Slave_Error_Data_1 : 16|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ s_MECU_Slave_Error_Data_2 : 32|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ s_MECU_Slave_Error_Data_3 : 48|16@1+ (1,0) [0|65535] "" Vector__XXX
+
+
+BO_ 1973 MECU_Mon_System_Status_2: 8 Vector__XXX
+SG_ p_MECU_Hyd_Brk_Mode : 18|2@1+ (1,0) [0|3] "" Vector__XXX
+SG_ p_MECU_Tilt_Enabled : 20|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ p_MECU_Rearm_Auto_Mode : 21|2@1+ (1,0) [0|3] "" Vector__XXX
+
+
+BO_ 770 MECU_AVAS_Signaling_302: 8 Vector__XXX
+SG_ c_MECU_AVAS_Back_Up_Beeper : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_MECU_AVAS_Gong : 40|1@1+ (1,0) [0|1] "" Vector__XXX
+
+
+BO_ 648 RCU_Int_Params: 8 Vector__XXX
+SG_ c_RCU_Steering_Mode : 0|16@1- (1,0) [-32768|32767] "" Vector__XXX
+SG_ s_RCU_Receive_Radio_Copy : 48|16@1- (1,0) [-32768|32767] "" Vector__XXX
+
+
+BO_ 392 RCU_Bool_Params: 8 Vector__XXX
+SG_ c_RCU_Trambell_Enable : 1|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_RCU_Wipers_Enable : 3|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_RCU_Air_Conditioning_Enable : 4|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_RCU_Deicing_Enable : 5|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_RCU_Heating_Enable : 6|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_RCU_Loading_Enable : 8|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_RCU_Hibernation_Enable : 9|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_RCU_Shunt_Brakes_Enable : 11|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_RCU_Safety_Disable : 12|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_RCU_Programming_Enable : 13|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_RCU_Bleeding_Enable : 14|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_RCU_Towing_Enable : 15|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_RCU_Switch_Ramp_Enable : 17|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_RCU_Failsoft_Enable : 18|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_RCU_Gearbox_Reset : 19|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_RCU_Rearming_Enable : 24|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_RCU_Auto_Mode_Enable : 25|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_RCU_Left_Blinker_Enable : 26|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_RCU_Right_Blinker_Enable : 27|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_RCU_Light_Enable : 28|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ c_RCU_Warning_Enable : 29|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_RCU_Receive_Radio : 63|1@1+ (1,0) [0|1] "" Vector__XXX
+
+
+BO_ 806 BMS_IMD_IMR_A_326: 4 Vector__XXX
+SG_ Discharge_current_limit : 0|16@1+ (0.1,0) [0|6553.5] "A" Vector__XXX
+SG_ Regen_current_limit : 16|16@1+ (0.1,0) [0|6553.5] "A" Vector__XXX
+
+
+BO_ 550 E4V_BMS_TO_AC_MASTER_226: 8 Vector__XXX
+SG_ CAN_Drive_curr_reduction : 0|16@1+ (1,0) [0|65535] "%" Vector__XXX
+SG_ CAN_Regen_curr_reduction : 16|16@1- (1,0) [-32768|32767] "%" Vector__XXX
+SG_ CAN_BMS_in_fault_bit : 32|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ CAN_BMS_BDI_Percentage : 40|8@1+ (1,0) [0|255] "%" Vector__XXX
+
+
+BO_ 1414 E4V_BMS_Current_MAX_Charge_586: 8 Vector__XXX
+SG_ Maximum_Charge_Current : 0|32@1+ (0.1,0) [0|429496729.5] "A" Vector__XXX
+
+
+BO_ 1415 E4V_BMS_Voltage_MAX_Charge_587: 8 Vector__XXX
+SG_ Maximum_Charge_Voltage : 0|16@1+ (1,0) [0|65535] "V" Vector__XXX
+
+
+BO_ 642 Front_Traction_System_Info_282: 8 Vector__XXX
+SG_ s_FTC_FTC_Master_Vcl_Version : 0|16@1+ (0.01,0) [0|655.35] "" Vector__XXX
+SG_ s_FTC_Total_Time : 16|16@1+ (1,0) [0|65535] "h" Vector__XXX
+SG_ s_FTC_Time_Since_Last_Reset : 32|8@1+ (10,0) [0|2550] "mn" Vector__XXX
+SG_ s_FTC_Serial_Number : 40|24@1+ (1,0) [0|16777215] "" Vector__XXX
+
+
+BO_ 898 Front_Traction_Mode_Info_382: 8 Vector__XXX
+SG_ s_FTC_Working_Mode : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_FTC_Working_Mode_Runtime : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_FTC_FSB_Command : 16|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ s_FTC_Auto_Mode_Enable : 37|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_WM_Initialized : 38|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_Traction_Limitation_Active : 40|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_Steering_Limitation_Active : 41|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_FTC_VCL_Throttle : 48|16@1+ (1,0) [0|65535] "" Vector__XXX
+
+
+BO_ 130 Front_Traction_Emergency_082: 8 Vector__XXX
+SG_ e_FTC_Emcy_ErrorCode : 0|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ e_FTC_Emcy_ErrorRegister : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ e_FTC_Emcy_Byte4 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ e_FTC_Emcy_Byte5 : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ e_FTC_Emcy_Byte6 : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ e_FTC_Emcy_Byte7 : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ e_FTC_Emcy_Byte8 : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 1603 Rear_Traction_System_Info_643: 8 Vector__XXX
+SG_ s_RTC_RTC_Master_Vcl_Version : 0|16@1+ (0.01,0) [0|655.35] "" Vector__XXX
+SG_ s_RTC_Total_Time : 16|16@1+ (1,0) [0|65535] "h" Vector__XXX
+SG_ s_RTC_Time_Since_Last_Reset : 32|8@1+ (10,0) [0|2550] "mn" Vector__XXX
+SG_ s_RTC_Serial_Number : 40|24@1+ (1,0) [0|16777215] "" Vector__XXX
+
+
+BO_ 1428 PLC_SDO_Received_594: 8 Vector__XXX
+SG_ s_MECU_PLs_init_byte_0 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_MECU_PLs_init_byte_1 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_MECU_PLs_init_byte_2 : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_MECU_PLs_init_byte_3 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_MECU_PLs_init_byte_4 : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_MECU_PLs_init_byte_5 : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_MECU_PLs_init_byte_6 : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ s_MECU_PLs_init_byte_7 : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 1556 PLC_SDO_Transmit_614: 8 Vector__XXX
+SG_ c_MECU_PLC_init_byte_0 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ c_MECU_PLC_init_byte_1 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ c_MECU_PLC_init_byte_2 : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ c_MECU_PLC_init_byte_3 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ c_MECU_PLC_init_byte_4 : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ c_MECU_PLC_init_byte_5 : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ c_MECU_PLC_init_byte_6 : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ c_MECU_PLC_init_byte_7 : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 1409 E4V_BMS_Status1_581: 8 Vector__XXX
+SG_ AmbienteTemperature : 0|16@1+ (0.1,0) [0|6553.5] "�C" Vector__XXX
+SG_ TotalOdometer : 32|24@1+ (0.1,0) [0|1677721.5] "km" Vector__XXX
+SG_ VehicleSpeed : 56|8@1+ (1,0) [0|255] "km/h" Vector__XXX
+
+
+BO_ 1412 E4V_BMS_INFO_584: 8 Vector__XXX
+SG_ Data_1 : 0|32@1+ (1,0) [0|4294967295] "" Vector__XXX
+SG_ Data_2 : 32|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ ID_Pack_Info : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ ID_Info : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 1413 E4V_BMS_ERROR_585: 8 Vector__XXX
+SG_ ID_Error : 0|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ ID_Pack_Error : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ Timeout_before_Open_Power_Relay : 16|16@1+ (1,0) [0|65535] "s" Vector__XXX
+
+
+BO_ 1416 E4V_BMS_Current_MAX_Discharg_588: 8 Vector__XXX
+SG_ Maximum_Discharge_Current : 0|32@1+ (0.1,0) [0|429496729.5] "A" Vector__XXX
+
+
+BO_ 553 E4V_BMS_TO_DISPLAY_229: 6 Vector__XXX
+SG_ s_BMS_Battery_Discharge_Indicato : 0|8@1+ (1,0) [0|255] "%" Vector__XXX
+SG_ s_BMS_Id_Error : 8|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ s_BMS_End_Of_Charge_Complete : 24|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_BMS_End_Of_Charge_Forced : 25|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_BMS_Wintering_Mode_On : 26|1@1+ (1,0) [0|1] "" Vector__XXX
+SG_ s_BMS_Complete_Charge_Requested : 27|1@1+ (1,0) [0|1] "" Vector__XXX
+
+
+BO_ 681 E4V_Hivernage_CMD_2A9: 1 Vector__XXX
+SG_ Wintering_Mode_Activation_Enable : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+
+
+BO_ 50 E4V_Horloge_BMS_032: 8 Vector__XXX
+SG_ Date_time_BMS_1 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ Date_time_BMS_2 : 8|8@1+ (1,0) [0|255] "s" Vector__XXX
+SG_ Date_time_BMS_3 : 16|8@1+ (1,0) [0|255] "mm" Vector__XXX
+SG_ Date_time_BMS_4 : 24|8@1+ (1,0) [0|255] "h" Vector__XXX
+SG_ Date_time_BMS_5 : 32|8@1+ (1,0) [0|255] "Day of week" Vector__XXX
+SG_ Date_time_BMS_6 : 40|8@1+ (1,0) [0|255] "Day" Vector__XXX
+SG_ Date_time_BMS_7 : 48|8@1+ (1,0) [0|255] "Month" Vector__XXX
+SG_ Date_time_BMS_8 : 56|8@1+ (1,0) [0|255] "Year" Vector__XXX
+
+
+BO_ 1410 E4V_BMS_Status2_582: 8 Vector__XXX
+SG_ CHARGE_RemainingTime : 0|16@1+ (1,0) [0|65535] "s" Vector__XXX
+SG_ GAUGE_RemainingEnergy : 16|16@1+ (10,0) [0|655350] "Wh" Vector__XXX
+SG_ Remaining Autonomy : 32|12@1- (1,0) [-2048|2047] "km" Vector__XXX
+SG_ FrameVersion : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 1568 E4V_BMS_TO_Charger_620: 8 Vector__XXX
+SG_ Command : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ Index_LO : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ Index_HI : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ Subindex : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ Data : 32|32@1+ (1,0) [0|4294967295] "" Vector__XXX
+
+
+BO_ 1440 Charger_TO_BMS_5A0: 8 Vector__XXX
+SG_ Command : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ Index_LO : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ Index_HI : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ Subindex : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ Data : 32|32@1+ (1,0) [0|4294967295] "" Vector__XXX
+
+
+BO_ 808 E4V_BMS_TO_Charger_328: 8 Vector__XXX
+SG_ Total_output_current_setpoint : 7|16@0+ (0.1,0) [0|6553.5] "A" Vector__XXX
+SG_ Maximum_voltage_setpoint : 23|16@0+ (0.1,0) [0|6553.5] "V" Vector__XXX
+SG_ BMS_protocol : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ Battery_detection_threshold : 47|16@0+ (0.1,0) [0|6553.5] "V" Vector__XXX
+SG_ Command type : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 424 Charger_TO_BMS_1A8: 8 Vector__XXX
+SG_ Max_programmed_current : 7|16@0+ (0.1,0) [0|6553.5] "A" Vector__XXX
+SG_ Max_programmend_voltage : 23|16@0+ (0.1,0) [0|6553.5] "V" Vector__XXX
+SG_ End_of_pre_charge : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ OK_als_ASCII_Zeichen : 40|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ Charger_code : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 928 ChargerSlave_TO_BMS_3A0: 8 Vector__XXX
+SG_ Charger_Current : 23|16@0+ (0.1,0) [0|6553.5] "A" Vector__XXX
+SG_ reserved : 0|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ Charger_Voltage : 39|16@0+ (0.1,0) [0|6553.5] "V" Vector__XXX
+SG_ Charger_Ampere_Hours : 55|16@0+ (0.1,0) [0|6553.5] "Ah" Vector__XXX
+
+
+BO_ 936 ChargerMaster_TO_BMS_3A8: 8 Vector__XXX
+SG_ reserved : 0|16@1+ (1,0) [0|65535] "" Vector__XXX
+SG_ Charger_Current : 23|16@0+ (0.1,0) [0|6553.5] "A" Vector__XXX
+SG_ Charger_Voltage : 39|16@0+ (0.1,0) [0|6553.5] "V" Vector__XXX
+SG_ Charger_Ampere_Hours : 55|16@0+ (0.1,0) [0|6553.5] "Ah" Vector__XXX
+
+
+BO_ 672 ChargerSlave_TO_BMS: 8 Vector__XXX
+SG_ Zivan_alarm_flag : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ Protocol_identification_flag : 8|4@1+ (1,0) [0|15] "" Vector__XXX
+SG_ Display_alarm_code : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ Hardware_start_stop_status : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ Node_in_alarm : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 680 ChargerMaster_TO_BMS_2A8: 8 Vector__XXX
+SG_ Zivan_alarm_code : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ Protocol_identification_flag : 8|4@1+ (1,0) [0|15] "" Vector__XXX
+SG_ Display_alarm_code : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ Hardware_start_stop_status : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+SG_ Node_in_alarm : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 1456 BMS_5B0: 8 Vector__XXX
+SG_ BMS_5B0_Mux M : 56|8@1+ (1,0) [0|0] "" Vector__XXX
+SG_ Battery_Current_5B0_m32 : 16|16@1- (0.1,0) [-3276.8|3276.7] "A" Vector__XXX
+SG_ Battery_Voltage_5B0_m32 : 0|16@1+ (0.01,0) [0|655.35] "V" Vector__XXX
+SG_ Battery_gauge_5B0_m32 : 32|8@1+ (1,0) [0|255] "%" Vector__XXX
+SG_ Actual_pack_SubMode_5B0_m192 : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 1457 BMS_5B1: 8 Vector__XXX
+SG_ BMS_5B1_Mux M : 56|8@1+ (1,0) [0|0] "" Vector__XXX
+SG_ Battery_Current_5B1_m32 : 16|16@1- (0.1,0) [-3276.8|3276.7] "A" Vector__XXX
+SG_ Battery_Voltage_5B1_m32 : 0|16@1+ (0.01,0) [0|655.35] "V" Vector__XXX
+SG_ Battery_gauge_5B1_m32 : 32|8@1+ (1,0) [0|255] "%" Vector__XXX
+SG_ Actual_pack_SubMode_5B1_m192 : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 1458 BMS_5B2: 8 Vector__XXX
+SG_ BMS_5B2_Mux_M : 56|8@1+ (1,0) [0|0] "" Vector__XXX
+SG_ Battery_Voltage_5B2_m32 : 0|16@1+ (0.01,0) [0|655.35] "V" Vector__XXX
+SG_ Battery_Current_5B2_m32 : 16|16@1- (0.1,0) [-3276.8|3276.7] "A" Vector__XXX
+SG_ Battery_gauge_5B2_m32 : 32|8@1+ (1,0) [0|255] "%" Vector__XXX
+SG_ Actual_pack_SubMode_5B2_m192 : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BO_ 1459 BMS_5B3: 8 Vector__XXX
+SG_ BMS_5B3_Mux M : 56|8@1+ (1,0) [0|0] "" Vector__XXX
+SG_ Battery_Voltage_5B3_m0 : 0|16@1+ (0.01,0) [0|655.35] "V" Vector__XXX
+SG_ Battery_Current_5B3_m0 : 16|16@1- (0.1,0) [-3276.8|3276.7] "A" Vector__XXX
+SG_ Battery_gauge_5B3_m0 : 32|8@1+ (1,0) [0|255] "%" Vector__XXX
+SG_ Actual_pack_SubMode_5B3_m192 : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+
+
+BA_DEF_  "BusType" STRING ;
+BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;
+BA_DEF_ SG_  "GenSigStartValue" FLOAT -3.4E+038 3.4E+038;
+
+BA_DEF_DEF_  "BusType" "CAN";
+BA_DEF_DEF_  "GenMsgCycleTime" 0;
+BA_DEF_DEF_  "GenSigStartValue" 0;
+
+BA_ "BusType" "CAN";
+
+BA_ "GenMsgCycleTime" BO_ 1812 20;
+BA_ "GenMsgCycleTime" BO_ 404 100;
+BA_ "GenMsgCycleTime" BO_ 660 100;
+BA_ "GenMsgCycleTime" BO_ 916 100;
+BA_ "GenMsgCycleTime" BO_ 1172 100;
+BA_ "GenMsgCycleTime" BO_ 788 20;
+BA_ "GenMsgCycleTime" BO_ 518 20;
+BA_ "GenMsgCycleTime" BO_ 1154 100;
+BA_ "GenMsgCycleTime" BO_ 517 20;
+BA_ "GenMsgCycleTime" BO_ 516 20;
+BA_ "GenMsgCycleTime" BO_ 1952 100;
+BA_ "GenMsgCycleTime" BO_ 386 20;
+BA_ "GenMsgCycleTime" BO_ 1794 100;
+BA_ "GenMsgCycleTime" BO_ 1965 100;
+BA_ "GenMsgCycleTime" BO_ 773 20;
+BA_ "GenMsgCycleTime" BO_ 772 20;
+BA_ "GenMsgCycleTime" BO_ 1966 100;
+BA_ "GenMsgCycleTime" BO_ 387 100;
+BA_ "GenMsgCycleTime" BO_ 1795 100;
+BA_ "GenMsgCycleTime" BO_ 1667 20;
+BA_ "GenMsgCycleTime" BO_ 1155 20;
+BA_ "GenMsgCycleTime" BO_ 422 100;
+BA_ "GenMsgCycleTime" BO_ 774 20;
+BA_ "GenMsgCycleTime" BO_ 1408 100;
+BA_ "GenMsgCycleTime" BO_ 532 20;
+BA_ "GenMsgCycleTime" BO_ 514 100;
+BA_ "GenMsgCycleTime" BO_ 202 20;
+BA_ "GenMsgCycleTime" BO_ 1030 100;
+BA_ "GenMsgCycleTime" BO_ 403 20;
+BA_ "GenMsgCycleTime" BO_ 659 20;
+BA_ "GenMsgCycleTime" BO_ 1171 20;
+BA_ "GenMsgCycleTime" BO_ 1300 20;
+BA_ "GenMsgCycleTime" BO_ 389 20;
+BA_ "GenMsgCycleTime" BO_ 645 20;
+BA_ "GenMsgCycleTime" BO_ 1797 100;
+BA_ "GenMsgCycleTime" BO_ 388 20;
+BA_ "GenMsgCycleTime" BO_ 644 20;
+BA_ "GenMsgCycleTime" BO_ 1796 100;
+BA_ "GenMsgCycleTime" BO_ 138 50;
+BA_ "GenMsgCycleTime" BO_ 394 50;
+BA_ "GenMsgCycleTime" BO_ 650 50;
+BA_ "GenMsgCycleTime" BO_ 1953 1000;
+BA_ "GenMsgCycleTime" BO_ 1954 5000;
+BA_ "GenMsgCycleTime" BO_ 1955 60000;
+BA_ "GenMsgCycleTime" BO_ 1956 60000;
+BA_ "GenMsgCycleTime" BO_ 1957 60000;
+BA_ "GenMsgCycleTime" BO_ 1958 60000;
+BA_ "GenMsgCycleTime" BO_ 1959 60000;
+BA_ "GenMsgCycleTime" BO_ 1960 60000;
+BA_ "GenMsgCycleTime" BO_ 1961 100;
+BA_ "GenMsgCycleTime" BO_ 1968 500;
+BA_ "GenMsgCycleTime" BO_ 1969 500;
+BA_ "GenMsgCycleTime" BO_ 1967 500;
+BA_ "GenMsgCycleTime" BO_ 1962 30000;
+BA_ "GenMsgCycleTime" BO_ 1963 500;
+BA_ "GenMsgCycleTime" BO_ 1964 500;
+BA_ "GenMsgCycleTime" BO_ 1800 100;
+BA_ "GenMsgCycleTime" BO_ 776 1000;
+BA_ "GenMsgCycleTime" BO_ 1970 100;
+BA_ "GenMsgCycleTime" BO_ 1971 500;
+BA_ "GenMsgCycleTime" BO_ 1972 500;
+BA_ "GenMsgCycleTime" BO_ 380 10;
+BA_ "GenMsgCycleTime" BO_ 376 10;
+BA_ "GenMsgCycleTime" BO_ 372 10;
+BA_ "GenMsgCycleTime" BO_ 257 100;
+BA_ "GenMsgCycleTime" BO_ 513 100;
+BA_ "GenMsgCycleTime" BO_ 769 100;
+BA_ "GenMsgCycleTime" BO_ 397 100;
+BA_ "GenMsgCycleTime" BO_ 1974 100;
+BA_ "GenMsgCycleTime" BO_ 1973 1000;
+BA_ "GenMsgCycleTime" BO_ 770 100;
+BA_ "GenMsgCycleTime" BO_ 806 100;
+BA_ "GenMsgCycleTime" BO_ 550 100;
+BA_ "GenMsgCycleTime" BO_ 1415 1000;
+BA_ "GenMsgCycleTime" BO_ 642 100;
+BA_ "GenMsgCycleTime" BO_ 898 20;
+BA_ "GenMsgCycleTime" BO_ 130 20;
+BA_ "GenMsgCycleTime" BO_ 1603 100;
+BA_ "GenMsgCycleTime" BO_ 1409 1000;
+BA_ "GenMsgCycleTime" BO_ 1412 100;
+BA_ "GenMsgCycleTime" BO_ 1413 100;
+BA_ "GenMsgCycleTime" BO_ 1416 100;
+BA_ "GenMsgCycleTime" BO_ 50 100;
+BA_ "GenMsgCycleTime" BO_ 1410 1000;
+BA_ "GenMsgCycleTime" BO_ 928 1000;
+BA_ "GenMsgCycleTime" BO_ 936 1000;
+BA_ "GenMsgCycleTime" BO_ 672 4000;
+BA_ "GenMsgCycleTime" BO_ 680 4000;
+BA_ "GenMsgCycleTime" BO_ 1456 100;
+BA_ "GenMsgCycleTime" BO_ 1457 100;
+BA_ "GenMsgCycleTime" BO_ 1458 100;
+BA_ "GenMsgCycleTime" BO_ 1459 100;
+
+BA_ "GenSigStartValue" SG_ 148 e_PLC_Emcy_ErrorCode 0;
+BA_ "GenSigStartValue" SG_ 148 e_PLC_Emcy_ErrorRegister 0;
+BA_ "GenSigStartValue" SG_ 148 e_PLC_Emcy_M1_Module_In_Error 0;
+BA_ "GenSigStartValue" SG_ 148 e_PLC_Emcy_M2_Specific_Error 0;
+BA_ "GenSigStartValue" SG_ 148 e_PLC_Emcy_M3_Specific_Error 0;
+BA_ "GenSigStartValue" SG_ 148 e_PLC_Emcy_M4_Specific_Error 0;
+BA_ "GenSigStartValue" SG_ 148 e_PLC_Emcy_M5_Specific_Error 0;
+BA_ "GenSigStartValue" SG_ 1812 s_PLC_Heartbeat_State 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Doors_Closed 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Ramp_Unfolded 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Ramp_Folded_Copy 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Vehicle_Standstill 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Vehicle_Parked 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_EStop_Not_Triggered 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Auto_Mode 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Vehicle_Reverse 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Trambell_LockDmd 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Rearming_Authorized 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Failsoft_Mode_Active 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Auto_Button 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Rearming_state 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_LMS_FL_No_Obstacle_Copy 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_LMS_FR_No_Obstacle_Copy 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_LMS_RL_No_Obstacle_Copy 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_LMS_RR_No_Obstacle_Copy 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_LMS_Obstacle_Detected_Copy 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Safety_Lidars_Ok 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Doors_Enabling_Traction_Co 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_EStop_Button 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_EStop_Manual_State 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Estop_Manual_Button 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Safety_Disabled 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Relays_EStop_Check_NOK 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Wheel_Encoders_Consistent_ 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Motor_And_Coders_Speed_Con 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_FSC_Operational 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_RSC_Operational 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Power_In_Controller_KSI 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Interlock_Steering_Control 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Interlock_Traction_Control 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_EL_Brk_Engaged 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_FS_Brk_Released 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Regenerative_Decel_Ok 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_EL_Brk_Decel_Ok 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_EStop_FTC_Not_Required 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Ramp_Moving 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Ramp_Defaults 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Ramp_Enabling_Traction_Cop 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Suspension_Activated 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_MECU_Alert_Battery_Low 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Battery_Low_Timeout 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Batt_Low_Alert_Stop_Statio 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_SStp_Battery_Low 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Button_SOS 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_rearm_operator_requested 0;
+BA_ "GenSigStartValue" SG_ 404 s_PLC_Cmd_And_Coders_Speed_Consi 0;
+BA_ "GenSigStartValue" SG_ 660 s_PLC_LMS_FL_Status_Copy 0;
+BA_ "GenSigStartValue" SG_ 660 s_PLC_LMS_FR_Status_Copy 0;
+BA_ "GenSigStartValue" SG_ 660 s_PLC_LMS_RR_Status_Copy 0;
+BA_ "GenSigStartValue" SG_ 660 s_PLC_LMS_RL_Status_Copy 0;
+BA_ "GenSigStartValue" SG_ 660 s_PLC_LMS_FL_NoHydro 0;
+BA_ "GenSigStartValue" SG_ 660 s_PLC_LMS_FR_NoHydro 0;
+BA_ "GenSigStartValue" SG_ 660 s_PLC_LMS_RR_NoHydro 0;
+BA_ "GenSigStartValue" SG_ 660 s_PLC_LMS_RL_NoHydro 0;
+BA_ "GenSigStartValue" SG_ 660 s_Button_Ramp_Pressed 0;
+BA_ "GenSigStartValue" SG_ 660 s_Button_Doors_Pressed 0;
+BA_ "GenSigStartValue" SG_ 660 s_MECU_Ok 0;
+BA_ "GenSigStartValue" SG_ 660 c_PLC_Trambells_On 0;
+BA_ "GenSigStartValue" SG_ 660 c_PLC_Headlights_On 0;
+BA_ "GenSigStartValue" SG_ 660 s_PLC_Vehicle_Running 0;
+BA_ "GenSigStartValue" SG_ 660 c_LMS_Front_In_1 0;
+BA_ "GenSigStartValue" SG_ 660 c_LMS_Front_In_2 0;
+BA_ "GenSigStartValue" SG_ 660 c_LMS_Front_In_3 0;
+BA_ "GenSigStartValue" SG_ 660 c_LMS_Front_In_4 0;
+BA_ "GenSigStartValue" SG_ 660 c_LMS_Rear_In_1 0;
+BA_ "GenSigStartValue" SG_ 660 c_LMS_Rear_In_2 0;
+BA_ "GenSigStartValue" SG_ 660 c_LMS_Rear_In_3 0;
+BA_ "GenSigStartValue" SG_ 660 c_LMS_Rear_In_4 0;
+BA_ "GenSigStartValue" SG_ 660 s_RCU_Interlock 0;
+BA_ "GenSigStartValue" SG_ 660 s_Ramp_In_Input 0;
+BA_ "GenSigStartValue" SG_ 660 s_PLC_Lower_Suspension_Enable 0;
+BA_ "GenSigStartValue" SG_ 660 c_PLC_Ramp_Unfold 0;
+BA_ "GenSigStartValue" SG_ 660 c_PLC_Ramp_Fold 0;
+BA_ "GenSigStartValue" SG_ 660 s_PLC_Ramp_Enabled_Doors_Opened 0;
+BA_ "GenSigStartValue" SG_ 660 s_PLC_Ramp_Enabled_Vhc_Parked 0;
+BA_ "GenSigStartValue" SG_ 660 FTC_Motor_Speed_B0 0;
+BA_ "GenSigStartValue" SG_ 660 FTC_Motor_Speed_B1 0;
+BA_ "GenSigStartValue" SG_ 660 FTC_Motor_Speed_B2 0;
+BA_ "GenSigStartValue" SG_ 660 FTC_Motor_Speed_B3 0;
+BA_ "GenSigStartValue" SG_ 660 MOC_Speed_B0 0;
+BA_ "GenSigStartValue" SG_ 660 MOC_Speed_B1 0;
+BA_ "GenSigStartValue" SG_ 660 MOC_Speed_B2 0;
+BA_ "GenSigStartValue" SG_ 660 MOC_Speed_B3 0;
+BA_ "GenSigStartValue" SG_ 660 s_PLC_MECU_PCN_Heartbeat 0;
+BA_ "GenSigStartValue" SG_ 660 s_PLC_Code_Version 0;
+BA_ "GenSigStartValue" SG_ 660 s_PLC_Doors_Soft_Stop 0;
+BA_ "GenSigStartValue" SG_ 660 s_PLC_Ramp_Soft_Stop 0;
+BA_ "GenSigStartValue" SG_ 660 s_PLC_Degraded_Safety_On 0;
+BA_ "GenSigStartValue" SG_ 660 s_PLC_Programming_Mode 0;
+BA_ "GenSigStartValue" SG_ 660 s_PLC_Rear_FSB_Error 0;
+BA_ "GenSigStartValue" SG_ 660 s_PLC_Front_FSB_Error 0;
+BA_ "GenSigStartValue" SG_ 660 s_PLC_Loading_Mode_Enable 0;
+BA_ "GenSigStartValue" SG_ 660 s_PLC_Stop_Station 0;
+BA_ "GenSigStartValue" SG_ 916 s_Vhc_No_EStop 0;
+BA_ "GenSigStartValue" SG_ 916 s_Emergency_Door_Button_Int_Rele 0;
+BA_ "GenSigStartValue" SG_ 916 s_Emergency_Door_Button_Ext_Rele 0;
+BA_ "GenSigStartValue" SG_ 916 s_EStop_Manual_State 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_PCN_Estop_Required 0;
+BA_ "GenSigStartValue" SG_ 916 s_RCU_No_EStop 0;
+BA_ "GenSigStartValue" SG_ 916 s_Programming_Mode 0;
+BA_ "GenSigStartValue" SG_ 916 s_PCN_Heartbeat_Ok 0;
+BA_ "GenSigStartValue" SG_ 916 s_PCN_Heartbeat_Check 0;
+BA_ "GenSigStartValue" SG_ 916 s_EStop_Safety_ON_And_Rearm 0;
+BA_ "GenSigStartValue" SG_ 916 s_Lidars_Ok 0;
+BA_ "GenSigStartValue" SG_ 916 s_LMS_FL_Status 0;
+BA_ "GenSigStartValue" SG_ 916 s_LMS_FR_Status 0;
+BA_ "GenSigStartValue" SG_ 916 s_LMS_RR_Status 0;
+BA_ "GenSigStartValue" SG_ 916 s_LMS_RL_Status 0;
+BA_ "GenSigStartValue" SG_ 916 s_Err_When_Tr_Auth 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_FTC_Running 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_RTC_Running 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_FSC_No_Fault 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_RSC_No_Fault 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_CAN_input_Op 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_CAN_output_Op 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_SStp_Too_Long 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_Wheel_Encoders_Consistent 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_Reverse_Inconsistency 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_MOC_Reverse 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_FTC_Vehicle_Reverse 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_LMS_Obstacle_Detected 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_LMS_FL_No_Obstacle 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_LMS_FR_No_Obstacle 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_LMS_RR_No_Obstacle 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_LMS_RL_No_Obstacle 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_Front_KSI_Inconsistency 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_Input_Front_KSI_Enabled 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_Traction_Authorized 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_Front_KVar_Inconsistency 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_Input_Front_KVar_Enabled 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_Rear_KSI_Inconsistency 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_Input_Rear_KSI_Enabled 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_Rear_KVar_Inconsistency 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_Input_Rear_KVAR_Enabled 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_MECU_EStop_Not_Required 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_MECU_Heartbeat_NOK 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_Error_FSB_Standstill 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_Error_F_FSB_Moving 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_Max_Speed_Overshoot 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_Error_R_FSB_Moving 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_FTC_Reset_Request 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_EStop_Safety_ON_NRearm 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_MECU_Failsoft_Auto_Enabled 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_RCU_Safety_Disabled 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_FTC_Operational 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_Doors_EStop 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_Ramp_EStop 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_UE11_ELB_Monitoring_Error 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_MECU_EStop_Hydrau_Not_Requ 0;
+BA_ "GenSigStartValue" SG_ 916 s_PLC_EStop_Not_Triggered_Copy 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_Relay_FSB_F_Ctrl_Select 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_Relay_FSB_R_Ctrl_Select 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_SStp_Doors 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_SStp_Ramp 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_SStp_When_Traction_Authori 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_Inconsitency_Direction_Mov 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_Spd_Overshoot_Timer_Trigge 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_Inconsistency_Auto_Mode_St 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_FTC_Auto_Mode_On_2 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_SStp_Battery_Low_Copy 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_Battery_Low_Timeout_Copy 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_Batt_Low_Alert_Stop_Statio 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_Relay_ELB_FL_Ctrl_Select 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_Relay_ELB_FR_Ctrl_Select 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_Relay_ELB_RR_Ctrl_Select 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_Relay_ELB_RL_Ctrl_Select 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_SStp_Rearming_Auto 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_p_MECU_Rearm_Once_Stopped_ 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_p_MECU_Rearm_While_Moving_ 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_RFSB_Relay_Inconsistency 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_Input_RFSB_Relay_Command 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_c_FSB 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_ELB_Relay_Inconsistency 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_ELB_Relay_Command 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_c_ELB 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_FFSB_Relay_Inconsistency 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_Input_FFSB_Relay_Command 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_SStp_Weight_Overload 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_MECU_SStop_Not_Required 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_SStp_Not_Required_Copy 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_SStp_Standstill_FSB_F 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_FSB_F_Released 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_MOC_Vehicle_Standstill 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_SStp_Standstill_FSB_R 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_FSB_R_Released 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_SStop_Inconsistent_LMS_Con 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_SStop_Inconsistent_Hydro_C 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_FTC_sstop_Single_Drive 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_FTC_sstop_speed_cmd 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_FTC_sstop_steer_front_cmd 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_FTC_sstop_steer_rear_cmd 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_FTC_sstop_accel_cmd 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_FTC_sstop_decel_cmd 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_FTC_sstop_steer_sign 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_FTC_sstop_RCU_Monitoring 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_MECU_SStop_by_SW_Inconsist 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_c_Rearm_Operator 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_Input_Button_Rearm 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_c_MECU_Rearm 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_c_Rearm_Auto_Stopped 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_c_Rearm_Auto_Moving 0;
+BA_ "GenSigStartValue" SG_ 1172 s_PLC_c_Rearm 0;
+BA_ "GenSigStartValue" SG_ 788 s_FTC_Motor_Speed_Id 0;
+BA_ "GenSigStartValue" SG_ 788 s_FTC_Speed_Cmd_Id 0;
+BA_ "GenSigStartValue" SG_ 788 s_FTC_Vehicle_Reverse_2 0;
+BA_ "GenSigStartValue" SG_ 788 s_FTC_Movement_Wished 0;
+BA_ "GenSigStartValue" SG_ 788 s_FTC_FTC_Master_Running 0;
+BA_ "GenSigStartValue" SG_ 788 s_FTC_Request_Reset 0;
+BA_ "GenSigStartValue" SG_ 788 s_FTC_Auto_Mode_On_2 0;
+BA_ "GenSigStartValue" SG_ 788 c_FTC_FSB_Release 0;
+BA_ "GenSigStartValue" SG_ 788 s_FTC_Bit0_Decel_Speed_Id 0;
+BA_ "GenSigStartValue" SG_ 788 s_FTC_Bit1_Decel_Speed_Id 0;
+BA_ "GenSigStartValue" SG_ 788 s_FTC_sstop_speed_cmd 0;
+BA_ "GenSigStartValue" SG_ 788 s_FTC_sstop_steering_front_cmd 0;
+BA_ "GenSigStartValue" SG_ 788 s_FTC_sstop_steering_rear_cmd 0;
+BA_ "GenSigStartValue" SG_ 788 s_FTC_sstop_accel_cmd 0;
+BA_ "GenSigStartValue" SG_ 788 s_FTC_sstop_decel_cmd 0;
+BA_ "GenSigStartValue" SG_ 788 s_FTC_sstop_steering_sign 0;
+BA_ "GenSigStartValue" SG_ 788 c_FTC_sstop_Requested 0;
+BA_ "GenSigStartValue" SG_ 788 s_FTC_sstop_Single_Drive 0;
+BA_ "GenSigStartValue" SG_ 788 s_FTC_estop_Single_Drive 0;
+BA_ "GenSigStartValue" SG_ 788 s_FTC_Emergency_From_PLC_receive 0;
+BA_ "GenSigStartValue" SG_ 518 s_FTC_Speed_Feedback 0;
+BA_ "GenSigStartValue" SG_ 518 s_FTC_Front_Steering_Feedback 0;
+BA_ "GenSigStartValue" SG_ 518 s_FTC_Rear_Steering_Feedback 0;
+BA_ "GenSigStartValue" SG_ 518 s_FTC_Total_Distance_Travelled 0;
+BA_ "GenSigStartValue" SG_ 1154 s_FTC_Current_rms 0;
+BA_ "GenSigStartValue" SG_ 1154 s_FTC_Torque 0;
+BA_ "GenSigStartValue" SG_ 1154 s_RTC_Current_rms_Copy 0;
+BA_ "GenSigStartValue" SG_ 1154 s_RTC_Torque_Copy 0;
+BA_ "GenSigStartValue" SG_ 517 s_RTC_Motor_Speed_Rpm_For_FSC 0;
+BA_ "GenSigStartValue" SG_ 517 s_RTC_RTC_Ready_For_FSC 0;
+BA_ "GenSigStartValue" SG_ 517 s_RTC_RTC_CAN_Interlock_For_FSC 0;
+BA_ "GenSigStartValue" SG_ 517 c_RTC_FSC_Command 0;
+BA_ "GenSigStartValue" SG_ 516 s_RTC_Motor_Speed_Rpm_For_RSC 0;
+BA_ "GenSigStartValue" SG_ 516 s_RTC_RTC_Ready_For_RSC 0;
+BA_ "GenSigStartValue" SG_ 516 s_RTC_RTC_CAN_Interlock_For_RSC 0;
+BA_ "GenSigStartValue" SG_ 516 c_RTC_RSC_Command 0;
+BA_ "GenSigStartValue" SG_ 1952 p_FTC_Min_Speed 0;
+BA_ "GenSigStartValue" SG_ 1952 p_FTC_Navigator_Decel_Command_En 0;
+BA_ "GenSigStartValue" SG_ 1952 p_FTC_Navigator_Distinct_Steerin 0;
+BA_ "GenSigStartValue" SG_ 1952 p_FTC_Navigator_Accel_Command_En 0;
+BA_ "GenSigStartValue" SG_ 1952 p_FTC_Max_Speed_Fwd 0;
+BA_ "GenSigStartValue" SG_ 1952 p_FTC_Max_Speed_Reverse 0;
+BA_ "GenSigStartValue" SG_ 1952 p_FTC_Max_Accel 0;
+BA_ "GenSigStartValue" SG_ 1952 p_FTC_Max_Decel 0;
+BA_ "GenSigStartValue" SG_ 1952 p_FTC_Min_Accel 0;
+BA_ "GenSigStartValue" SG_ 1952 p_FTC_Min_Decel 0;
+BA_ "GenSigStartValue" SG_ 1952 p_FTC_Max_Steering 0;
+BA_ "GenSigStartValue" SG_ 386 s_FTC_Vehicle_Acceleration 0;
+BA_ "GenSigStartValue" SG_ 386 s_FTC_Speed_Feedback_Copy 0;
+BA_ "GenSigStartValue" SG_ 386 s_FTC_Null_Speed 0;
+BA_ "GenSigStartValue" SG_ 386 c_FTC_Blinkers_Left_On 0;
+BA_ "GenSigStartValue" SG_ 386 c_FTC_Blinkers_Right_On 0;
+BA_ "GenSigStartValue" SG_ 386 c_FTC_EL_Brk_Release 0;
+BA_ "GenSigStartValue" SG_ 386 c_FTC_Brake_Lights_On 0;
+BA_ "GenSigStartValue" SG_ 386 s_FTC_Vehicle_Reverse 0;
+BA_ "GenSigStartValue" SG_ 386 s_FTC_Auto_Mode_On 0;
+BA_ "GenSigStartValue" SG_ 386 s_FTC_Door_Valve_Active 0;
+BA_ "GenSigStartValue" SG_ 386 s_FTC_Front_Steering_Ok 0;
+BA_ "GenSigStartValue" SG_ 386 s_FTC_Rear_Steering_Ok 0;
+BA_ "GenSigStartValue" SG_ 386 s_FTC_System_Running_From_PLC 0;
+BA_ "GenSigStartValue" SG_ 386 s_FTC_Soft_Stop_Not_Required 0;
+BA_ "GenSigStartValue" SG_ 386 s_FTC_EStop_Not_Required_By_FTC 0;
+BA_ "GenSigStartValue" SG_ 386 s_FTC_Interlock_On 0;
+BA_ "GenSigStartValue" SG_ 386 s_FTC_Gearbox_Monitoring_On 0;
+BA_ "GenSigStartValue" SG_ 386 s_FTC_Vehicle_Decelerating 0;
+BA_ "GenSigStartValue" SG_ 386 e_FTC_Front_Steering_Comm_Fault 0;
+BA_ "GenSigStartValue" SG_ 386 e_FTC_Rear_Steering_Comm_Fault 0;
+BA_ "GenSigStartValue" SG_ 386 e_FTC_Front_Steering_Shutdown_Fa 0;
+BA_ "GenSigStartValue" SG_ 386 e_FTC_Front_Steering_Limit_Fault 0;
+BA_ "GenSigStartValue" SG_ 386 e_FTC_Rear_Steering_Shutdown_Fau 0;
+BA_ "GenSigStartValue" SG_ 386 e_FTC_Rear_Steering_Limit_Fault 0;
+BA_ "GenSigStartValue" SG_ 386 s_FTC_RTC_Traction_Limitation_Ac 0;
+BA_ "GenSigStartValue" SG_ 386 s_FTC_RTC_Steering_Limitation_Ac 0;
+BA_ "GenSigStartValue" SG_ 386 e_FTC_MECU_PDO_Timeout 0;
+BA_ "GenSigStartValue" SG_ 386 e_FTC_BMS_PDO_Timeout 0;
+BA_ "GenSigStartValue" SG_ 386 e_FTC_Hyd_Brk_Fault 0;
+BA_ "GenSigStartValue" SG_ 386 e_FTC_PLC_PDO_Timeout 0;
+BA_ "GenSigStartValue" SG_ 386 e_FTC_PCN_PDO_Timeout 0;
+BA_ "GenSigStartValue" SG_ 386 e_FTC_RTC_PDO_Timeout 0;
+BA_ "GenSigStartValue" SG_ 386 e_FTC_Error_Steering_Command_Tol 0;
+BA_ "GenSigStartValue" SG_ 386 e_FTC_Error_Steering_Measure_Tol 0;
+BA_ "GenSigStartValue" SG_ 1794 s_FTC_Heartbeat_State 0;
+BA_ "GenSigStartValue" SG_ 1965 s_FTC_J1_16_Pot_Wiper 0;
+BA_ "GenSigStartValue" SG_ 1965 s_FTC_J1_17_Pot_2_Wiper 0;
+BA_ "GenSigStartValue" SG_ 1965 s_FTC_J1_1_KSI 0;
+BA_ "GenSigStartValue" SG_ 1965 s_FTC_J1_2_Prop_Driver 0;
+BA_ "GenSigStartValue" SG_ 1965 s_FTC_J1_33_Switch_8 0;
+BA_ "GenSigStartValue" SG_ 1965 s_FTC_J1_22_Switch_7 0;
+BA_ "GenSigStartValue" SG_ 1965 s_FTC_J1_5_Driver_2 0;
+BA_ "GenSigStartValue" SG_ 1965 s_FTC_J1_6_Driver_1 0;
+BA_ "GenSigStartValue" SG_ 1965 s_FTC_J1_24_Analog_1 0;
+BA_ "GenSigStartValue" SG_ 1965 s_FTC_J1_9_Switch_3 0;
+BA_ "GenSigStartValue" SG_ 1965 s_FTC_J1_10_Switch_4 0;
+BA_ "GenSigStartValue" SG_ 1965 s_FTC_J1_11_Switch_5 0;
+BA_ "GenSigStartValue" SG_ 1965 s_FTC_J1_8_Analog_2 0;
+BA_ "GenSigStartValue" SG_ 515 s_FTC_Parameters_Config 0;
+BA_ "GenSigStartValue" SG_ 515 s_FTC_Parameter_1 0;
+BA_ "GenSigStartValue" SG_ 515 s_FTC_Parameter_2 0;
+BA_ "GenSigStartValue" SG_ 515 s_FTC_Parameter_3 0;
+BA_ "GenSigStartValue" SG_ 771 c_FTC_OS_Throttle 0;
+BA_ "GenSigStartValue" SG_ 771 c_FTC_Pot2_raw 0;
+BA_ "GenSigStartValue" SG_ 771 s_FTC_VHC_Mode 0;
+BA_ "GenSigStartValue" SG_ 773 c_FTC_FSC_Command 0;
+BA_ "GenSigStartValue" SG_ 772 c_FTC_RSC_Command 0;
+BA_ "GenSigStartValue" SG_ 1966 s_RTC_J1_16_Pot_Wiper 0;
+BA_ "GenSigStartValue" SG_ 1966 s_RTC_J1_17_Pot_2_Wiper 0;
+BA_ "GenSigStartValue" SG_ 1966 s_RTC_J1_1_KSI 0;
+BA_ "GenSigStartValue" SG_ 1966 s_RTC_J1_2_Prop_Driver 0;
+BA_ "GenSigStartValue" SG_ 1966 s_RTC_J1_9_Switch_3 0;
+BA_ "GenSigStartValue" SG_ 1966 s_RTC_J1_5_Driver_2 0;
+BA_ "GenSigStartValue" SG_ 1966 s_RTC_J1_6_Driver_1 0;
+BA_ "GenSigStartValue" SG_ 1966 s_RTC_J1_8_Analog_2 0;
+BA_ "GenSigStartValue" SG_ 387 s_RTC_EStop_Not_Required_By_RTC 0;
+BA_ "GenSigStartValue" SG_ 387 s_RTC_Interlock_On 0;
+BA_ "GenSigStartValue" SG_ 387 e_RTC_FTC_PDO_Timeout 0;
+BA_ "GenSigStartValue" SG_ 387 e_RTC_MECU_PDO_Timeout 0;
+BA_ "GenSigStartValue" SG_ 1795 s_RTC_Heartbeat_State 0;
+BA_ "GenSigStartValue" SG_ 1667 s_RTC_Working_Mode 0;
+BA_ "GenSigStartValue" SG_ 1667 s_RTC_Working_Mode_Runtime 0;
+BA_ "GenSigStartValue" SG_ 1667 s_RTC_Throttle_Multiplier 0;
+BA_ "GenSigStartValue" SG_ 1667 s_RTC_Param_Received 0;
+BA_ "GenSigStartValue" SG_ 1667 s_RTC_wm_initialized 0;
+BA_ "GenSigStartValue" SG_ 1667 s_RTC_Regen_State 0;
+BA_ "GenSigStartValue" SG_ 1667 s_RTC_FSC_First_CAN_Frame_Receiv 0;
+BA_ "GenSigStartValue" SG_ 1667 s_RTC_RSC_First_CAN_Frame_Receiv 0;
+BA_ "GenSigStartValue" SG_ 1667 e_RTC_Front_Steering_Comm_Fault 0;
+BA_ "GenSigStartValue" SG_ 1667 e_RTC_Rear_Steering_Comm_Fault 0;
+BA_ "GenSigStartValue" SG_ 1667 e_RTC_Front_Steering_Shutdown_Fa 0;
+BA_ "GenSigStartValue" SG_ 1667 e_RTC_Front_Steering_Limit_Fault 0;
+BA_ "GenSigStartValue" SG_ 1667 e_RTC_Rear_Steering_Shutdown_Fau 0;
+BA_ "GenSigStartValue" SG_ 1667 e_RTC_Rear_Steering_Limit_Fault 0;
+BA_ "GenSigStartValue" SG_ 1667 s_RTC_FTC_Traction_Limitation_Ac 0;
+BA_ "GenSigStartValue" SG_ 1667 s_RTC_FTC_Steering_Limitation_Ac 0;
+BA_ "GenSigStartValue" SG_ 1667 s_RTC_FSB_Command 0;
+BA_ "GenSigStartValue" SG_ 1155 s_RTC_FSC_Angle 0;
+BA_ "GenSigStartValue" SG_ 1155 s_RTC_RSC_Angle 0;
+BA_ "GenSigStartValue" SG_ 1155 s_RTC_Current_rms 0;
+BA_ "GenSigStartValue" SG_ 1155 s_RTC_Torque 0;
+BA_ "GenSigStartValue" SG_ 422 s_RTC_Abs_Vehicle_Speed_E4V 0;
+BA_ "GenSigStartValue" SG_ 422 s_RTC_Total_Distance_Travelled_E 0;
+BA_ "GenSigStartValue" SG_ 422 s_RTC_Current_rms_E4V 0;
+BA_ "GenSigStartValue" SG_ 774 s_RTC_Speed_Feedback 0;
+BA_ "GenSigStartValue" SG_ 774 s_RTC_Total_Distance_Travelled 0;
+BA_ "GenSigStartValue" SG_ 131 e_RTC_Emcy_ErrorCode 0;
+BA_ "GenSigStartValue" SG_ 131 e_RTC_Emcy_ErrorRegister 0;
+BA_ "GenSigStartValue" SG_ 131 e_RTC_Emcy_Byte4 0;
+BA_ "GenSigStartValue" SG_ 131 e_RTC_Emcy_Byte5 0;
+BA_ "GenSigStartValue" SG_ 131 e_RTC_Emcy_Byte6 0;
+BA_ "GenSigStartValue" SG_ 131 e_RTC_Emcy_Byte7 0;
+BA_ "GenSigStartValue" SG_ 131 e_RTC_Emcy_Byte8 0;
+BA_ "GenSigStartValue" SG_ 1408 Battery_Current 0;
+BA_ "GenSigStartValue" SG_ 1408 Battery_Voltage 0;
+BA_ "GenSigStartValue" SG_ 1408 Internal_temperature_of_pack 0;
+BA_ "GenSigStartValue" SG_ 1408 Battery_gauge_as_percentage_of_A 0;
+BA_ "GenSigStartValue" SG_ 1408 Actual_pack_SubMode 0;
+BA_ "GenSigStartValue" SG_ 1408 Battery_Regeneration_Current 0;
+BA_ "GenSigStartValue" SG_ 0 c_NMT_Command_Specifier 0;
+BA_ "GenSigStartValue" SG_ 0 c_NMT_Node_ID 0;
+BA_ "GenSigStartValue" SG_ 532 s_MECU_Ramp_Initializing 0;
+BA_ "GenSigStartValue" SG_ 532 s_MECU_Ramp_Timeout_Movement 0;
+BA_ "GenSigStartValue" SG_ 532 c_MECU_Ramp_Unfold 0;
+BA_ "GenSigStartValue" SG_ 532 c_MECU_Ramp_Fold 0;
+BA_ "GenSigStartValue" SG_ 532 c_MECU_Lower_Suspensions 0;
+BA_ "GenSigStartValue" SG_ 532 c_MECU_Suspensions_Enabled 0;
+BA_ "GenSigStartValue" SG_ 532 s_MECU_MECU_Suspensions_Auth_Tra 0;
+BA_ "GenSigStartValue" SG_ 532 c_MECU_Blink_2Hz_Int_Ramp_Button 0;
+BA_ "GenSigStartValue" SG_ 532 s_MECU_Navigator_Ok 0;
+BA_ "GenSigStartValue" SG_ 532 s_MECU_Stop_Station 0;
+BA_ "GenSigStartValue" SG_ 532 s_MECU_Doors_Button_Enabled 0;
+BA_ "GenSigStartValue" SG_ 532 s_MECU_Ramp_Button_Enabled 0;
+BA_ "GenSigStartValue" SG_ 532 c_MECU_Doors_Lights_Warn 0;
+BA_ "GenSigStartValue" SG_ 532 c_MECU_PCN_Rearm 0;
+BA_ "GenSigStartValue" SG_ 532 c_MECU_PCN_Estop_NotRequired 0;
+BA_ "GenSigStartValue" SG_ 532 c_MECU_FlashLight_Request 0;
+BA_ "GenSigStartValue" SG_ 532 c_MECU_PCN_TramBell_Request 0;
+BA_ "GenSigStartValue" SG_ 532 s_MECU_Battery_Alert_Level 0;
+BA_ "GenSigStartValue" SG_ 532 s_MECU_Vehicle_Overload 0;
+BA_ "GenSigStartValue" SG_ 532 s_MECU_Ready_For_Init_1222 0;
+BA_ "GenSigStartValue" SG_ 532 c_MECU_Doors_Lights_On 0;
+BA_ "GenSigStartValue" SG_ 532 s_MECU_Heartbit 0;
+BA_ "GenSigStartValue" SG_ 532 s_MECU_MECU_Doors_Auth_Traction 0;
+BA_ "GenSigStartValue" SG_ 532 s_MECU_MECU_Ramp_Auth_Traction 0;
+BA_ "GenSigStartValue" SG_ 532 s_MECU_Doors_Opened_PLC 0;
+BA_ "GenSigStartValue" SG_ 532 s_MECU_Doors_Closed_PLC 0;
+BA_ "GenSigStartValue" SG_ 532 s_MECU_Doors_Partially_Opened 0;
+BA_ "GenSigStartValue" SG_ 532 s_MECU_Doors_Obstruction_PLC 0;
+BA_ "GenSigStartValue" SG_ 532 s_MECU_Doors_Error_PLC 0;
+BA_ "GenSigStartValue" SG_ 532 s_MECU_Safety_Disabled_PLC 0;
+BA_ "GenSigStartValue" SG_ 532 c_MECU_Transport_Loading 0;
+BA_ "GenSigStartValue" SG_ 532 c_MECU_Rearm 0;
+BA_ "GenSigStartValue" SG_ 532 c_MECU_RCU_TramBell_Request 0;
+BA_ "GenSigStartValue" SG_ 532 s_MECU_RCU_Towing_Mode_Enabled 0;
+BA_ "GenSigStartValue" SG_ 532 s_MECU_RCU_FailSoft_Mode_Enabled 0;
+BA_ "GenSigStartValue" SG_ 532 s_MECU_RCU_Auto_Request_PLC 0;
+BA_ "GenSigStartValue" SG_ 532 p_MECU_back_up_beeper_enabled 0;
+BA_ "GenSigStartValue" SG_ 532 p_MECU_Remote_Estop_RCU_enabled 0;
+BA_ "GenSigStartValue" SG_ 532 c_MECU_Diag_Vehicle_Reverse 0;
+BA_ "GenSigStartValue" SG_ 532 c_MECU_Diag_Buttons_Disabled 0;
+BA_ "GenSigStartValue" SG_ 532 c_MECU_Diag_Pedestrian_Alert 0;
+BA_ "GenSigStartValue" SG_ 532 c_MECU_Diag_MECU_EStop 0;
+BA_ "GenSigStartValue" SG_ 532 c_MECU_Diag_PLC_Mode_On 0;
+BA_ "GenSigStartValue" SG_ 532 p_MECU_Rearm_Once_Stopped_Enable 0;
+BA_ "GenSigStartValue" SG_ 532 c_MECU_Obstacle_Detection_Auto_D 0;
+BA_ "GenSigStartValue" SG_ 532 p_MECU_Ramp_Enabled 0;
+BA_ "GenSigStartValue" SG_ 532 p_MECU_Mode_Indicator_Enabled 0;
+BA_ "GenSigStartValue" SG_ 532 c_MECU_Failsoft_Auto_Enabled 0;
+BA_ "GenSigStartValue" SG_ 532 c_MECU_Programming_Controller 0;
+BA_ "GenSigStartValue" SG_ 532 s_MECU_SStop_by_SW_Inconsistency 0;
+BA_ "GenSigStartValue" SG_ 532 c_MECU_EStop_Not_Required 0;
+BA_ "GenSigStartValue" SG_ 532 c_MECU_SStop_Not_Required 0;
+BA_ "GenSigStartValue" SG_ 532 s_MECU_Hydro_Activated 0;
+BA_ "GenSigStartValue" SG_ 532 s_MECU_Estop_Hydrau_Not_Required 0;
+BA_ "GenSigStartValue" SG_ 128 e_MECU_Emcy_ErrorCode 0;
+BA_ "GenSigStartValue" SG_ 128 e_MECU_Emcy_ErrorRegister 0;
+BA_ "GenSigStartValue" SG_ 128 e_MECU_Emcy_SubCode 0;
+BA_ "GenSigStartValue" SG_ 128 e_MECU_Emcy_FlashCode 0;
+BA_ "GenSigStartValue" SG_ 514 s_MECU_Hyd_Pressure 0;
+BA_ "GenSigStartValue" SG_ 514 s_MECU_EL_Brk_Initialized 0;
+BA_ "GenSigStartValue" SG_ 514 s_MECU_EL_Brk_Released 0;
+BA_ "GenSigStartValue" SG_ 514 s_MECU_EL_Brk_Moving 0;
+BA_ "GenSigStartValue" SG_ 514 p_MECU_Use_Hyd 0;
+BA_ "GenSigStartValue" SG_ 514 s_MECU_Hyd_Brk_Init_OK 0;
+BA_ "GenSigStartValue" SG_ 514 s_MECU_Alert_Battery_Low_PLC 0;
+BA_ "GenSigStartValue" SG_ 514 s_MECU_Controllers_Initialized 0;
+BA_ "GenSigStartValue" SG_ 514 s_MECU_Towing_Mode_Enabled 0;
+BA_ "GenSigStartValue" SG_ 514 s_MECU_Front_Steering_Axle_Selec 0;
+BA_ "GenSigStartValue" SG_ 514 s_MECU_Rear_Steering_Axle_Select 0;
+BA_ "GenSigStartValue" SG_ 514 p_MECU_Hyd_Braking_Test_Enable 0;
+BA_ "GenSigStartValue" SG_ 514 s_MECU_Purge_Mode_Enabled 0;
+BA_ "GenSigStartValue" SG_ 514 s_MECU_RCU_Auto_Request_FTC 0;
+BA_ "GenSigStartValue" SG_ 514 s_MECU_Front_GearBox_Error 0;
+BA_ "GenSigStartValue" SG_ 514 s_MECU_Rear_GearBox_Error 0;
+BA_ "GenSigStartValue" SG_ 514 s_MECU_Hyd_Brk_Closed_Loop_Enabl 0;
+BA_ "GenSigStartValue" SG_ 514 c_PCN_MECU_StopWithoutELB 0;
+BA_ "GenSigStartValue" SG_ 514 s_MECU_Hyd_Brk_Pressure_Setpoint 0;
+BA_ "GenSigStartValue" SG_ 202 s_MECU_DCU_Vehicle_Standstill 0;
+BA_ "GenSigStartValue" SG_ 202 c_MECU_DCU_Reset_Emergency_Valve 0;
+BA_ "GenSigStartValue" SG_ 202 c_MECU_DCU_Doors_Actuation_Reque 0;
+BA_ "GenSigStartValue" SG_ 202 c_MECU_DCU_Doors_Position1 0;
+BA_ "GenSigStartValue" SG_ 202 c_MECU_DCU_Doors_Position2 0;
+BA_ "GenSigStartValue" SG_ 202 c_MECU_DCU_Disable_Obstruction_S 0;
+BA_ "GenSigStartValue" SG_ 202 c_MECU_DCU_Entrance_Light 0;
+BA_ "GenSigStartValue" SG_ 202 c_MECU_DCU_Buzzer 0;
+BA_ "GenSigStartValue" SG_ 202 c_MECU_DCU_Exterior_Ramp_Button_ 0;
+BA_ "GenSigStartValue" SG_ 202 c_MECU_DCU_Exterior_Door_Button_ 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Doors_Opened_PCN 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Doors_Closed_PCN 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Ramp_Unfolded 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Ramp_Folded 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Suspension_Low 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Suspension_Up 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Vehicle_Standstill 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Vehicle_Parked 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_EStop_Not_Triggered 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Auto_Mode 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Vehicle_Reverse 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Trambell_LockDmd 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Rearming_Authorized 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Doors_Cmd_Failed 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Failsoft_enabled_PCN 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_LMS_FL_No_Obstacle_Detect 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_LMS_FR_No_Obstacle_Detect 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_LMS_RL_No_Obstacle_Detect 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_LMS_RR_No_Obstacle_Detect 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Obstacle_Detected_EStop 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Lidars_Ok 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Doors_Obstruction_PCN 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Doors_Error_PCN 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Doors_Enabling_Traction 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_EStop_Button 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_EStop_Manual_State 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Estop_Manual_Button 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Safety_Disabled_PCN 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Relays_EStop_Check_NOK 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_PLC_Speed_Measures_Consis 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Motor_And_Coders_Speed_Co 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_FSC_Operational 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_RSC_Operational 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Power_In_Controller_KSI 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Interlock_Steering_Contro 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Interlock_Traction_Contro 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_EL_Brk_Engaged 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_FS_Brk_Released 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Regenerative_Decel_Ok 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_EL_Brk_Decel_Ok 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_EStop_FTC_Not_Required 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Ramp_Moving 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Ramp_Defaults 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Ramp_Enabling_Traction 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Suspension_Activated 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Alert_Battery_Low_PCN 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Battery_Low_Timeout 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Battery_Low_Stop_Station 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Soft_Stop_Battery_Low 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Button_SOS 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Soft_Stop_Not_Required 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_ELB_Error_Engaging 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_ELB_Error_Releasing 0;
+BA_ "GenSigStartValue" SG_ 1030 s_PLC_Cmd_And_Coders_Speed_Consi 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_p_Ramp_Enabled 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_p_Mode_Indicator_Enabled 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_p_Use_Hydraulic 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_FTC_Traction_Limitation_A 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_FTC_Steering_Limitation_A 0;
+BA_ "GenSigStartValue" SG_ 1030 s_MECU_Warning_Weight_Sensor 0;
+BA_ "GenSigStartValue" SG_ 1030 e_MECU_Error_Weight_Sensor 0;
+BA_ "GenSigStartValue" SG_ 403 c_PCN_Acceleration_Setpoint 0;
+BA_ "GenSigStartValue" SG_ 403 c_PCN_Speed_Setpoint 0;
+BA_ "GenSigStartValue" SG_ 403 c_PCN_Front_Steering_Setpoint 0;
+BA_ "GenSigStartValue" SG_ 403 c_PCN_Rear_Steering_Setpoint 0;
+BA_ "GenSigStartValue" SG_ 659 c_PCN_Blinkers_Left_On 0;
+BA_ "GenSigStartValue" SG_ 659 c_PCN_Blinkers_Right_On 0;
+BA_ "GenSigStartValue" SG_ 659 c_PCN_Warning_On 0;
+BA_ "GenSigStartValue" SG_ 659 c_PCN_FlashLights_On 0;
+BA_ "GenSigStartValue" SG_ 659 c_PCN_Low_Beam_Lights_On 0;
+BA_ "GenSigStartValue" SG_ 659 c_PCN_Doors_Open 0;
+BA_ "GenSigStartValue" SG_ 659 c_PCN_Doors_Close 0;
+BA_ "GenSigStartValue" SG_ 659 c_PCN_Ramp_Unfold 0;
+BA_ "GenSigStartValue" SG_ 659 c_PCN_Ramp_Fold 0;
+BA_ "GenSigStartValue" SG_ 659 c_PCN_Suspension_Low 0;
+BA_ "GenSigStartValue" SG_ 659 c_PCN_Suspension_Up 0;
+BA_ "GenSigStartValue" SG_ 659 c_PCN_Trambell_On 0;
+BA_ "GenSigStartValue" SG_ 659 s_PCN_Navigator_Ok 0;
+BA_ "GenSigStartValue" SG_ 659 s_PCN_Stop_Station 0;
+BA_ "GenSigStartValue" SG_ 659 c_PCN_Enable_Doors_Button 0;
+BA_ "GenSigStartValue" SG_ 659 c_PCN_Enable_Ramp_Button 0;
+BA_ "GenSigStartValue" SG_ 659 c_PCN_Enable_Suspension_Button 0;
+BA_ "GenSigStartValue" SG_ 659 c_PCN_Rearm 0;
+BA_ "GenSigStartValue" SG_ 659 c_PCN_Disable_Obst_Detect_Auto 0;
+BA_ "GenSigStartValue" SG_ 659 c_PCN_Estop_NotRequired 0;
+BA_ "GenSigStartValue" SG_ 659 c_PCN_StopWithoutELB 0;
+BA_ "GenSigStartValue" SG_ 915 c_PCN_ID_Parameter 0;
+BA_ "GenSigStartValue" SG_ 915 p_PCN_Parameter_value 0;
+BA_ "GenSigStartValue" SG_ 1171 c_PCN_Curtis_Diag_Mode_On 0;
+BA_ "GenSigStartValue" SG_ 1171 c_PCN_PLC_Diag_Mode_On 0;
+BA_ "GenSigStartValue" SG_ 1171 c_PCN_Diag_Stop_Lights_On 0;
+BA_ "GenSigStartValue" SG_ 1171 c_PCN_Diag_Vehicle_Reverse 0;
+BA_ "GenSigStartValue" SG_ 1171 c_PCN_Diag_EL_Brks_Release 0;
+BA_ "GenSigStartValue" SG_ 1171 c_PCN_Diag_FS_Brks_Release 0;
+BA_ "GenSigStartValue" SG_ 1171 c_PCN_Diag_Force_FTC_Error 0;
+BA_ "GenSigStartValue" SG_ 1171 c_PCN_Diag_Force_RTC_Error 0;
+BA_ "GenSigStartValue" SG_ 1171 c_PCN_Diag_LMS_Bit0 0;
+BA_ "GenSigStartValue" SG_ 1171 c_PCN_Diag_LMS_Bit1 0;
+BA_ "GenSigStartValue" SG_ 1171 c_PCN_Diag_LMS_Bit2 0;
+BA_ "GenSigStartValue" SG_ 1171 c_PCN_Diag_LMS_Bit3 0;
+BA_ "GenSigStartValue" SG_ 1171 c_PCN_Diag_Buttons_Disable 0;
+BA_ "GenSigStartValue" SG_ 1171 c_PCN_Diag_Pedestrian_Alert 0;
+BA_ "GenSigStartValue" SG_ 1171 c_PCN_Diag_MECU_NOk 0;
+BA_ "GenSigStartValue" SG_ 1171 c_PCN_Diag_Hyd_Brk_Init 0;
+BA_ "GenSigStartValue" SG_ 1300 s_PCS_Heartbeat 0;
+BA_ "GenSigStartValue" SG_ 1300 s_PCS_EStop_Not_Required 0;
+BA_ "GenSigStartValue" SG_ 1300 s_PCS_SStop_Not_Required 0;
+BA_ "GenSigStartValue" SG_ 1300 s_PCS_SCES_Ready 0;
+BA_ "GenSigStartValue" SG_ 1300 s_PCS_Obstacle_Detected 0;
+BA_ "GenSigStartValue" SG_ 1300 s_PCS_Dirty_Lidar 0;
+BA_ "GenSigStartValue" SG_ 1300 s_PCS_LiDAR_Monitoring_Error 0;
+BA_ "GenSigStartValue" SG_ 1300 s_PCS_Odometry_Monitoring_Error 0;
+BA_ "GenSigStartValue" SG_ 1300 s_PCS_Internal_Assertion_Error 0;
+BA_ "GenSigStartValue" SG_ 1300 s_PCS_CRC_8 0;
+BA_ "GenSigStartValue" SG_ 133 e_FSC_Emcy_ErrorCode 0;
+BA_ "GenSigStartValue" SG_ 133 e_FSC_Emcy_ErrorRegister 0;
+BA_ "GenSigStartValue" SG_ 133 e_FSC_Emcy_SubCode 0;
+BA_ "GenSigStartValue" SG_ 133 e_FSC_Emcy_FlashCode 0;
+BA_ "GenSigStartValue" SG_ 133 e_FSC_Emcy_Traction_Fault_Action 0;
+BA_ "GenSigStartValue" SG_ 389 s_FSC_Front_Steering_Angle 0;
+BA_ "GenSigStartValue" SG_ 389 s_FSC_Traction_Cutback 0;
+BA_ "GenSigStartValue" SG_ 389 s_FSC_Traction_Fault_Action 0;
+BA_ "GenSigStartValue" SG_ 389 s_FSC_Enable_Traction 0;
+BA_ "GenSigStartValue" SG_ 645 s_FSC_Traction_Enable_Inverted 0;
+BA_ "GenSigStartValue" SG_ 645 s_FSC_Traction_Cutback_Inverted 0;
+BA_ "GenSigStartValue" SG_ 645 s_FSC_Interlock_Input_1 0;
+BA_ "GenSigStartValue" SG_ 645 s_FSC_Home_Input_2 0;
+BA_ "GenSigStartValue" SG_ 645 s_FSC_Interlock_Input_3 0;
+BA_ "GenSigStartValue" SG_ 645 s_FSC_Home_Input_4 0;
+BA_ "GenSigStartValue" SG_ 1797 s_FSC_Heartbeat_State 0;
+BA_ "GenSigStartValue" SG_ 132 e_RSC_Emcy_ErrorCode 0;
+BA_ "GenSigStartValue" SG_ 132 e_RSC_Emcy_ErrorRegister 0;
+BA_ "GenSigStartValue" SG_ 132 e_RSC_Emcy_SubCode 0;
+BA_ "GenSigStartValue" SG_ 132 e_RSC_Emcy_FlashCode 0;
+BA_ "GenSigStartValue" SG_ 132 e_RSC_Emcy_Traction_Fault_Action 0;
+BA_ "GenSigStartValue" SG_ 388 s_RSC_Rear_Steering_Angle 0;
+BA_ "GenSigStartValue" SG_ 388 s_RSC_Traction_Cutback 0;
+BA_ "GenSigStartValue" SG_ 388 s_RSC_Traction_Fault_Action 0;
+BA_ "GenSigStartValue" SG_ 388 s_RSC_Enable_Traction 0;
+BA_ "GenSigStartValue" SG_ 644 s_RSC_Traction_Enable_Inverted 0;
+BA_ "GenSigStartValue" SG_ 644 s_RSC_Traction_Cutback_Inverted 0;
+BA_ "GenSigStartValue" SG_ 644 s_RSC_Interlock_Input_1 0;
+BA_ "GenSigStartValue" SG_ 644 s_RSC_Home_Input_2 0;
+BA_ "GenSigStartValue" SG_ 644 s_RSC_Interlock_Input_3 0;
+BA_ "GenSigStartValue" SG_ 644 s_RSC_Home_Input_4 0;
+BA_ "GenSigStartValue" SG_ 1796 s_RSC_Heartbeat_State 0;
+BA_ "GenSigStartValue" SG_ 138 s_DCU_door_system_type 0;
+BA_ "GenSigStartValue" SG_ 138 s_DCU_exterior_ramp_button_press 0;
+BA_ "GenSigStartValue" SG_ 138 s_DCU_exterior_door_button_press 0;
+BA_ "GenSigStartValue" SG_ 138 s_DCU_workshop_button_pressed 0;
+BA_ "GenSigStartValue" SG_ 138 s_DCU_plc_open_request 0;
+BA_ "GenSigStartValue" SG_ 138 s_DCU_plc_close_request 0;
+BA_ "GenSigStartValue" SG_ 138 s_DCU_passenger_halt_button_pres 0;
+BA_ "GenSigStartValue" SG_ 138 s_DCU_wheelchair_halt_button_pre 0;
+BA_ "GenSigStartValue" SG_ 138 s_DCU_doors_sensitive_edge_trigg 0;
+BA_ "GenSigStartValue" SG_ 138 s_DCU_light_barrier_activated_1 0;
+BA_ "GenSigStartValue" SG_ 138 s_DCU_light_barrier_activated_2 0;
+BA_ "GenSigStartValue" SG_ 138 s_DCU_doors_closed 0;
+BA_ "GenSigStartValue" SG_ 138 s_DCU_Emergency_pressure_switch_ 0;
+BA_ "GenSigStartValue" SG_ 138 e_DCU_sensitive_edge_failed 0;
+BA_ "GenSigStartValue" SG_ 138 e_DCU_buzzer_short_circuit 0;
+BA_ "GenSigStartValue" SG_ 138 e_DCU_entrance_light_short_circu 0;
+BA_ "GenSigStartValue" SG_ 138 e_DCU_sensitive_edge_short_circu 0;
+BA_ "GenSigStartValue" SG_ 138 e_DCU_electric_motor_open_load 0;
+BA_ "GenSigStartValue" SG_ 138 e_DCU_electric_motor_short_circu 0;
+BA_ "GenSigStartValue" SG_ 138 e_DCU_electric_Brk_open_load 0;
+BA_ "GenSigStartValue" SG_ 138 e_DCU_electric_Brk_open_circuit 0;
+BA_ "GenSigStartValue" SG_ 138 e_DCU_power_vbat_missing 0;
+BA_ "GenSigStartValue" SG_ 138 e_DCU_power_v1_missing 0;
+BA_ "GenSigStartValue" SG_ 138 e_DCU_position_sensor_power_supp 0;
+BA_ "GenSigStartValue" SG_ 138 e_DCU_sensor_power_supply_short_ 0;
+BA_ "GenSigStartValue" SG_ 138 e_DCU_position_input_missing_or_ 0;
+BA_ "GenSigStartValue" SG_ 138 e_DCU_right_sensitive_edge_faile 0;
+BA_ "GenSigStartValue" SG_ 138 e_DCU_right_electric_motor_open_ 0;
+BA_ "GenSigStartValue" SG_ 138 e_DCU_right_electric_motor_short 0;
+BA_ "GenSigStartValue" SG_ 138 e_DCU_right_electric_Brk_open_lo 0;
+BA_ "GenSigStartValue" SG_ 138 e_DCU_right_electric_Brk_open_ci 0;
+BA_ "GenSigStartValue" SG_ 394 s_DCU_door_lock_status 0;
+BA_ "GenSigStartValue" SG_ 394 s_DCU_door_actuation_status1 0;
+BA_ "GenSigStartValue" SG_ 394 s_DCU_door_actuation_status2 0;
+BA_ "GenSigStartValue" SG_ 394 s_DCU_door_obstruction_sts1 0;
+BA_ "GenSigStartValue" SG_ 394 s_DCU_door_obstruction_sts2 0;
+BA_ "GenSigStartValue" SG_ 394 s_DCU_door_mode 0;
+BA_ "GenSigStartValue" SG_ 394 s_DCU_right_door_mode 0;
+BA_ "GenSigStartValue" SG_ 650 s_DCU_right_door_lock_status 0;
+BA_ "GenSigStartValue" SG_ 650 s_DCU_door_position 0;
+BA_ "GenSigStartValue" SG_ 650 s_DCU_right_door_position 0;
+BA_ "GenSigStartValue" SG_ 650 s_DCU_Door_Encoder_Pulse_Count 0;
+BA_ "GenSigStartValue" SG_ 1953 s_MECU_Vehicle_Type 0;
+BA_ "GenSigStartValue" SG_ 1953 s_MECU_Vehicle_Version 0;
+BA_ "GenSigStartValue" SG_ 1953 s_MECU_Low_Level_Config 0;
+BA_ "GenSigStartValue" SG_ 1953 s_MECU_Low_Level_Config_RC 0;
+BA_ "GenSigStartValue" SG_ 1954 s_MECU_MECU_Software_Version 0;
+BA_ "GenSigStartValue" SG_ 1954 s_MECU_FTC_Software_Version 0;
+BA_ "GenSigStartValue" SG_ 1954 s_MECU_RTC_Software_Version 0;
+BA_ "GenSigStartValue" SG_ 1954 s_MECU_PLC_Software_Version 0;
+BA_ "GenSigStartValue" SG_ 1955 s_MECU_MECU_Total_Time 0;
+BA_ "GenSigStartValue" SG_ 1955 s_MECU_MECU_Time_Since_Last_Rese 0;
+BA_ "GenSigStartValue" SG_ 1955 s_MECU_FTC_Total_Time 0;
+BA_ "GenSigStartValue" SG_ 1955 s_MECU_FTC_Time_Since_Last_Reset 0;
+BA_ "GenSigStartValue" SG_ 1956 s_MECU_RTC_Total_Time 0;
+BA_ "GenSigStartValue" SG_ 1956 s_MECU_RTC_Time_Since_Last_Reset 0;
+BA_ "GenSigStartValue" SG_ 1956 s_MECU_48V_Total_Time 0;
+BA_ "GenSigStartValue" SG_ 1957 s_MECU_Charge_Total_Time 0;
+BA_ "GenSigStartValue" SG_ 1957 s_MECU_Auto_Mode_Total_Time 0;
+BA_ "GenSigStartValue" SG_ 1957 s_MECU_Auto_Mode_Running_Time 0;
+BA_ "GenSigStartValue" SG_ 1958 s_MECU_Doors_Cycle_Count 0;
+BA_ "GenSigStartValue" SG_ 1958 S_MECU_Doors_Minor_Error 0;
+BA_ "GenSigStartValue" SG_ 1958 s_MECU_Ramp_Cycle_Count 0;
+BA_ "GenSigStartValue" SG_ 1958 s_MECU_Eeprom_Parameters_Count 0;
+BA_ "GenSigStartValue" SG_ 1958 s_MECU_Eeprom_Monitoring_percent 0;
+BA_ "GenSigStartValue" SG_ 1959 s_MECU_Suspension_Comp_Cycle_Cou 0;
+BA_ "GenSigStartValue" SG_ 1959 s_MECU_Suspension_Cycle_Count 0;
+BA_ "GenSigStartValue" SG_ 1959 s_MECU_12V_Power_On_Count 0;
+BA_ "GenSigStartValue" SG_ 1959 s_MECU_48V_Power_On_Count 0;
+BA_ "GenSigStartValue" SG_ 1960 s_MECU_Traction_Power_On_Count 0;
+BA_ "GenSigStartValue" SG_ 1960 s_MECU_AirCon_Power_On_Count 0;
+BA_ "GenSigStartValue" SG_ 1960 s_MECU_Battery_Full_Charge_Count 0;
+BA_ "GenSigStartValue" SG_ 1960 s_MECU_Battery_Partial_Charge_Co 0;
+BA_ "GenSigStartValue" SG_ 1961 s_MECU_AirCon_On 0;
+BA_ "GenSigStartValue" SG_ 1961 s_MECU_AirCon_Heating_Mode 0;
+BA_ "GenSigStartValue" SG_ 1961 s_MECU_Low_Beam_Lights_On 0;
+BA_ "GenSigStartValue" SG_ 1961 s_MECU_Deicing_On 0;
+BA_ "GenSigStartValue" SG_ 1961 s_MECU_Deicing_Mode 0;
+BA_ "GenSigStartValue" SG_ 1961 s_MECU_Heating_On 0;
+BA_ "GenSigStartValue" SG_ 1961 s_MECU_Suspension_Comp_On 0;
+BA_ "GenSigStartValue" SG_ 1961 s_MECU_DayTime_Light_On 0;
+BA_ "GenSigStartValue" SG_ 1961 s_MECU_Position_Light_On 0;
+BA_ "GenSigStartValue" SG_ 1961 s_MECU_High_Beam_Light_On 0;
+BA_ "GenSigStartValue" SG_ 1961 s_MECU_Reversing_Light_On 0;
+BA_ "GenSigStartValue" SG_ 1961 s_MECU_Braking_Light_On 0;
+BA_ "GenSigStartValue" SG_ 1961 s_MECU_Cabin_Temperature 0;
+BA_ "GenSigStartValue" SG_ 1961 s_MECU_Ext_Temperature 0;
+BA_ "GenSigStartValue" SG_ 1961 s_MECU_Weight_Estimate 0;
+BA_ "GenSigStartValue" SG_ 1961 s_MECU_Left_Blinker_On 0;
+BA_ "GenSigStartValue" SG_ 1961 s_MECU_Right_Blinker_On 0;
+BA_ "GenSigStartValue" SG_ 1961 s_MECU_Warning_Lights_On 0;
+BA_ "GenSigStartValue" SG_ 1961 s_MECU_System_Power_State 0;
+BA_ "GenSigStartValue" SG_ 1961 s_MECU_Charge_State 0;
+BA_ "GenSigStartValue" SG_ 1961 s_MECU_Wipers_On 0;
+BA_ "GenSigStartValue" SG_ 1961 s_MECU_Wipers_Idle_Time 0;
+BA_ "GenSigStartValue" SG_ 1968 s_MECU_FTC_Traction_Current 0;
+BA_ "GenSigStartValue" SG_ 1968 s_MECU_FTC_Traction_Torque 0;
+BA_ "GenSigStartValue" SG_ 1968 s_MECU_FTC_Traction_Torque_Min 0;
+BA_ "GenSigStartValue" SG_ 1968 s_MECU_FTC_Traction_Torque_Max 0;
+BA_ "GenSigStartValue" SG_ 1969 s_MECU_RTC_Traction_Current 0;
+BA_ "GenSigStartValue" SG_ 1969 s_MECU_RTC_Traction_Torque 0;
+BA_ "GenSigStartValue" SG_ 1969 s_MECU_RTC_Traction_Torque_Min 0;
+BA_ "GenSigStartValue" SG_ 1969 s_MECU_RTC_Traction_Torque_Max 0;
+BA_ "GenSigStartValue" SG_ 1967 s_MECU_Battery_Current 0;
+BA_ "GenSigStartValue" SG_ 1967 s_MECU_Battery_Current_Max 0;
+BA_ "GenSigStartValue" SG_ 1967 s_MECU_Battery_Current_Min 0;
+BA_ "GenSigStartValue" SG_ 1967 s_MECU_Battery_Voltage 0;
+BA_ "GenSigStartValue" SG_ 1962 s_MECU_Battery_State_Of_Charge 0;
+BA_ "GenSigStartValue" SG_ 1962 s_MECU_Battery_Pack_Capacity 0;
+BA_ "GenSigStartValue" SG_ 1962 s_MECU_Battery_Int_Temperature 0;
+BA_ "GenSigStartValue" SG_ 1962 s_MECU_Battery_Status 0;
+BA_ "GenSigStartValue" SG_ 1962 s_MECU_Battery_Pack_Count 0;
+BA_ "GenSigStartValue" SG_ 1962 s_MECU_Battery_Low 0;
+BA_ "GenSigStartValue" SG_ 1962 s_MECU_Battery_Energy_Delivered 0;
+BA_ "GenSigStartValue" SG_ 1963 s_MECU_IO_Input_01 0;
+BA_ "GenSigStartValue" SG_ 1963 s_MECU_IO_Input_02 0;
+BA_ "GenSigStartValue" SG_ 1963 s_MECU_IO_Input_03 0;
+BA_ "GenSigStartValue" SG_ 1963 s_MECU_IO_Input_04 0;
+BA_ "GenSigStartValue" SG_ 1963 s_MECU_IO_Input_05 0;
+BA_ "GenSigStartValue" SG_ 1963 s_MECU_IO_Input_06 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Input_07 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Input_08 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Input_09 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Input_10 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Input_11 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Input_13 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Input_14 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Input_15 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Input_12 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_Supply_Voltage 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Output_01 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Output_02 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Output_03 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Output_04 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Output_05 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Output_06 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Output_07 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Output_08 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Output_09 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Output_10 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Output_11 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Output_12 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Output_13 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Output_14 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Output_15 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Output_16 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Output_17 0;
+BA_ "GenSigStartValue" SG_ 1964 s_MECU_IO_Output_18 0;
+BA_ "GenSigStartValue" SG_ 1800 s_RCU_Heartbeat_State 0;
+BA_ "GenSigStartValue" SG_ 776 s_MECU_RCU_Battery_Level 0;
+BA_ "GenSigStartValue" SG_ 776 s_MECU_RCU_Battery_Temp 0;
+BA_ "GenSigStartValue" SG_ 776 s_MECU_RCU_12V_Voltage 0;
+BA_ "GenSigStartValue" SG_ 776 s_MECU_RCU_Battery_Status 0;
+BA_ "GenSigStartValue" SG_ 1970 S_Mecu_Prog_State 0;
+BA_ "GenSigStartValue" SG_ 1970 S_Mecu_Power_State 0;
+BA_ "GenSigStartValue" SG_ 1970 S_Mecu_System_State 0;
+BA_ "GenSigStartValue" SG_ 1970 S_Mecu_Running_Mode 0;
+BA_ "GenSigStartValue" SG_ 1970 s_MECU_SStop_by_Towing_Auto 0;
+BA_ "GenSigStartValue" SG_ 1970 S_Mecu_Pkg_Brk_State 0;
+BA_ "GenSigStartValue" SG_ 1970 S_Mecu_Blinkers_On_Off 0;
+BA_ "GenSigStartValue" SG_ 1970 S_Mecu_Blinkers_State 0;
+BA_ "GenSigStartValue" SG_ 1970 s_MECU_Front_GearBox_Error_Copy 0;
+BA_ "GenSigStartValue" SG_ 1970 s_MECU_Rear_GearBox_Error_Copy 0;
+BA_ "GenSigStartValue" SG_ 1970 s_MECU_Warning_SW_inconsistency 0;
+BA_ "GenSigStartValue" SG_ 1970 S_Mecu_Deicing_On_Off 0;
+BA_ "GenSigStartValue" SG_ 1970 S_Mecu_Deicing_State 0;
+BA_ "GenSigStartValue" SG_ 1970 S_Mecu_Wipers_State 0;
+BA_ "GenSigStartValue" SG_ 1970 s_MECU_EStop_by_battery_mode 0;
+BA_ "GenSigStartValue" SG_ 1970 s_reading_param_eeprom_status 0;
+BA_ "GenSigStartValue" SG_ 1970 s_reading_info_eeprom_status 0;
+BA_ "GenSigStartValue" SG_ 1970 s_MECU_EStop_by_emergency_frame 0;
+BA_ "GenSigStartValue" SG_ 1970 s_MECU_EStop_by_heartbeat_timeou 0;
+BA_ "GenSigStartValue" SG_ 1970 s_MECU_SStop_by_ELB_fuse 0;
+BA_ "GenSigStartValue" SG_ 1970 s_MECU_SStop_by_Loading_Auto 0;
+BA_ "GenSigStartValue" SG_ 1970 s_reading_param_eeprom_comp 0;
+BA_ "GenSigStartValue" SG_ 1970 S_Mecu_Init_Plc_Failed_Nr 0;
+BA_ "GenSigStartValue" SG_ 1970 S_Execution_Duration 0;
+BA_ "GenSigStartValue" SG_ 1970 S_Mecu_Can_A_State 0;
+BA_ "GenSigStartValue" SG_ 1970 S_Mecu_Can_B_State 0;
+BA_ "GenSigStartValue" SG_ 1971 s_MECU_Last_EStop_Max_Regen_Curr 0;
+BA_ "GenSigStartValue" SG_ 1971 s_MECU_Last_EStop_Max_Regen_Torq 0;
+BA_ "GenSigStartValue" SG_ 1971 s_MECU_Last_EStop_Speed_FSB 0;
+BA_ "GenSigStartValue" SG_ 1971 s_MECU_Last_EStop_Speed_ELB 0;
+BA_ "GenSigStartValue" SG_ 1972 s_MECU_Last_EStop_Braking_Distan 0;
+BA_ "GenSigStartValue" SG_ 1972 s_MECU_Last_EStop_Weight_Estimat 0;
+BA_ "GenSigStartValue" SG_ 1972 s_MECU_Last_EStop_Max_Decelerati 0;
+BA_ "GenSigStartValue" SG_ 1670 c_PCN_Wipers_On 0;
+BA_ "GenSigStartValue" SG_ 1670 c_PCN_Wipers_Idle_Time 0;
+BA_ "GenSigStartValue" SG_ 1670 c_PCN_Deicing_On 0;
+BA_ "GenSigStartValue" SG_ 1670 c_PCN_Deicing_Mode 0;
+BA_ "GenSigStartValue" SG_ 1670 c_PCN_Deicing_Time_On 0;
+BA_ "GenSigStartValue" SG_ 1670 c_PCN_Deicing_Time_Off 0;
+BA_ "GenSigStartValue" SG_ 1670 c_PCN_AirCon_On 0;
+BA_ "GenSigStartValue" SG_ 1670 c_PCN_Heating_On 0;
+BA_ "GenSigStartValue" SG_ 1670 c_PCN_AirCon_Heating_Mode 0;
+BA_ "GenSigStartValue" SG_ 1670 c_PCN_AirCon_Heating_Temperature 0;
+BA_ "GenSigStartValue" SG_ 380 ACLNZ 32750;
+BA_ "GenSigStartValue" SG_ 376 ACLNX 32750;
+BA_ "GenSigStartValue" SG_ 372 ACLNY 32750;
+BA_ "GenSigStartValue" SG_ 257 s_MECU_AVAS_Cur_Gear_Shift_Pos 0;
+BA_ "GenSigStartValue" SG_ 513 s_MECU_AVAS_Vhc_Speed_1 0;
+BA_ "GenSigStartValue" SG_ 513 s_MECU_AVAS_Vhc_Speed_2 0;
+BA_ "GenSigStartValue" SG_ 769 c_MECU_AVAS_Close_Cmd 0;
+BA_ "GenSigStartValue" SG_ 397 s_GEN2CHARGE_FSM_State 0;
+BA_ "GenSigStartValue" SG_ 397 s_GEN2CHARGE_battery_gauge 0;
+BA_ "GenSigStartValue" SG_ 397 s_GEN2CHARGE_bms_mode 0;
+BA_ "GenSigStartValue" SG_ 397 s_GEN2CHARGE_bms_submode 0;
+BA_ "GenSigStartValue" SG_ 397 s_GEN2CHARGE_E4V_timeout 0;
+BA_ "GenSigStartValue" SG_ 397 s_GEN2CHARGE_Cycle_Duration 0;
+BA_ "GenSigStartValue" SG_ 397 s_GEN2CHARGE_RELAIS_state 0;
+BA_ "GenSigStartValue" SG_ 653 s_GEN2CHARGE_Debug_0 0;
+BA_ "GenSigStartValue" SG_ 653 s_GEN2CHARGE_Debug_1 0;
+BA_ "GenSigStartValue" SG_ 653 s_GEN2CHARGE_Debug_2 0;
+BA_ "GenSigStartValue" SG_ 653 s_GEN2CHARGE_Debug_3 0;
+BA_ "GenSigStartValue" SG_ 653 s_GEN2CHARGE_Debug_4 0;
+BA_ "GenSigStartValue" SG_ 653 s_GEN2CHARGE_Debug_5 0;
+BA_ "GenSigStartValue" SG_ 653 s_GEN2CHARGE_Debug_6 0;
+BA_ "GenSigStartValue" SG_ 653 s_GEN2CHARGE_Debug_7 0;
+BA_ "GenSigStartValue" SG_ 1974 s_MECU_Doors_State 0;
+BA_ "GenSigStartValue" SG_ 1974 s_MECU_Doors_Operational_State 0;
+BA_ "GenSigStartValue" SG_ 1974 s_MECU_Ramp_State 0;
+BA_ "GenSigStartValue" SG_ 1974 s_MECU_Ramp_Operational_state 0;
+BA_ "GenSigStartValue" SG_ 1974 s_MECU_Suspensions_State 0;
+BA_ "GenSigStartValue" SG_ 1974 s_MECU_Doors_Almost_Opened 0;
+BA_ "GenSigStartValue" SG_ 1974 s_MECU_Aircon_State 0;
+BA_ "GenSigStartValue" SG_ 1939 c_PCN_ID_Protected_Parameter 0;
+BA_ "GenSigStartValue" SG_ 1939 p_PCN_Protected_Parameter_value 0;
+BA_ "GenSigStartValue" SG_ 2034 p_MECU_Echo_Status 0;
+BA_ "GenSigStartValue" SG_ 2034 p_MECU_Echo_Parameter_Id 0;
+BA_ "GenSigStartValue" SG_ 2034 p_MECU_Echo_Parameter_value 0;
+BA_ "GenSigStartValue" SG_ 2032 s_MECU_Error_Code 0;
+BA_ "GenSigStartValue" SG_ 2032 s_MECU_Error_Data_1 0;
+BA_ "GenSigStartValue" SG_ 2032 s_MECU_Error_Data_2 0;
+BA_ "GenSigStartValue" SG_ 2032 s_MECU_Error_Data_3 0;
+BA_ "GenSigStartValue" SG_ 2033 s_MECU_Slave_Error_Code 0;
+BA_ "GenSigStartValue" SG_ 2033 s_MECU_Slave_Error_Data_1 0;
+BA_ "GenSigStartValue" SG_ 2033 s_MECU_Slave_Error_Data_2 0;
+BA_ "GenSigStartValue" SG_ 2033 s_MECU_Slave_Error_Data_3 0;
+BA_ "GenSigStartValue" SG_ 1973 p_MECU_Hyd_Brk_Mode 0;
+BA_ "GenSigStartValue" SG_ 1973 p_MECU_Tilt_Enabled 0;
+BA_ "GenSigStartValue" SG_ 1973 p_MECU_Rearm_Auto_Mode 0;
+BA_ "GenSigStartValue" SG_ 770 c_MECU_AVAS_Back_Up_Beeper 0;
+BA_ "GenSigStartValue" SG_ 770 c_MECU_AVAS_Gong 0;
+BA_ "GenSigStartValue" SG_ 648 c_RCU_Steering_Mode 0;
+BA_ "GenSigStartValue" SG_ 648 s_RCU_Receive_Radio_Copy 0;
+BA_ "GenSigStartValue" SG_ 392 c_RCU_Trambell_Enable 0;
+BA_ "GenSigStartValue" SG_ 392 c_RCU_Wipers_Enable 0;
+BA_ "GenSigStartValue" SG_ 392 c_RCU_Air_Conditioning_Enable 0;
+BA_ "GenSigStartValue" SG_ 392 c_RCU_Deicing_Enable 0;
+BA_ "GenSigStartValue" SG_ 392 c_RCU_Heating_Enable 0;
+BA_ "GenSigStartValue" SG_ 392 c_RCU_Loading_Enable 0;
+BA_ "GenSigStartValue" SG_ 392 c_RCU_Hibernation_Enable 0;
+BA_ "GenSigStartValue" SG_ 392 c_RCU_Shunt_Brakes_Enable 0;
+BA_ "GenSigStartValue" SG_ 392 c_RCU_Safety_Disable 0;
+BA_ "GenSigStartValue" SG_ 392 c_RCU_Programming_Enable 0;
+BA_ "GenSigStartValue" SG_ 392 c_RCU_Bleeding_Enable 0;
+BA_ "GenSigStartValue" SG_ 392 c_RCU_Towing_Enable 0;
+BA_ "GenSigStartValue" SG_ 392 c_RCU_Switch_Ramp_Enable 0;
+BA_ "GenSigStartValue" SG_ 392 c_RCU_Failsoft_Enable 0;
+BA_ "GenSigStartValue" SG_ 392 c_RCU_Gearbox_Reset 0;
+BA_ "GenSigStartValue" SG_ 392 c_RCU_Rearming_Enable 0;
+BA_ "GenSigStartValue" SG_ 392 c_RCU_Auto_Mode_Enable 0;
+BA_ "GenSigStartValue" SG_ 392 c_RCU_Left_Blinker_Enable 0;
+BA_ "GenSigStartValue" SG_ 392 c_RCU_Right_Blinker_Enable 0;
+BA_ "GenSigStartValue" SG_ 392 c_RCU_Light_Enable 0;
+BA_ "GenSigStartValue" SG_ 392 c_RCU_Warning_Enable 0;
+BA_ "GenSigStartValue" SG_ 392 s_RCU_Receive_Radio 0;
+BA_ "GenSigStartValue" SG_ 806 Discharge_current_limit 0;
+BA_ "GenSigStartValue" SG_ 806 Regen_current_limit 0;
+BA_ "GenSigStartValue" SG_ 550 CAN_Drive_curr_reduction 0;
+BA_ "GenSigStartValue" SG_ 550 CAN_Regen_curr_reduction 0;
+BA_ "GenSigStartValue" SG_ 550 CAN_BMS_in_fault_bit 0;
+BA_ "GenSigStartValue" SG_ 550 CAN_BMS_BDI_Percentage 0;
+BA_ "GenSigStartValue" SG_ 1414 Maximum_Charge_Current 0;
+BA_ "GenSigStartValue" SG_ 1415 Maximum_Charge_Voltage 0;
+BA_ "GenSigStartValue" SG_ 642 s_FTC_FTC_Master_Vcl_Version 0;
+BA_ "GenSigStartValue" SG_ 642 s_FTC_Total_Time 0;
+BA_ "GenSigStartValue" SG_ 642 s_FTC_Time_Since_Last_Reset 0;
+BA_ "GenSigStartValue" SG_ 642 s_FTC_Serial_Number 0;
+BA_ "GenSigStartValue" SG_ 898 s_FTC_Working_Mode 0;
+BA_ "GenSigStartValue" SG_ 898 s_FTC_Working_Mode_Runtime 0;
+BA_ "GenSigStartValue" SG_ 898 s_FTC_FSB_Command 0;
+BA_ "GenSigStartValue" SG_ 898 s_FTC_Auto_Mode_Enable 0;
+BA_ "GenSigStartValue" SG_ 898 s_FTC_WM_Initialized 0;
+BA_ "GenSigStartValue" SG_ 898 s_FTC_Traction_Limitation_Active 0;
+BA_ "GenSigStartValue" SG_ 898 s_FTC_Steering_Limitation_Active 0;
+BA_ "GenSigStartValue" SG_ 898 s_FTC_VCL_Throttle 0;
+BA_ "GenSigStartValue" SG_ 130 e_FTC_Emcy_ErrorCode 0;
+BA_ "GenSigStartValue" SG_ 130 e_FTC_Emcy_ErrorRegister 0;
+BA_ "GenSigStartValue" SG_ 130 e_FTC_Emcy_Byte4 0;
+BA_ "GenSigStartValue" SG_ 130 e_FTC_Emcy_Byte5 0;
+BA_ "GenSigStartValue" SG_ 130 e_FTC_Emcy_Byte6 0;
+BA_ "GenSigStartValue" SG_ 130 e_FTC_Emcy_Byte7 0;
+BA_ "GenSigStartValue" SG_ 130 e_FTC_Emcy_Byte8 0;
+BA_ "GenSigStartValue" SG_ 1603 s_RTC_RTC_Master_Vcl_Version 0;
+BA_ "GenSigStartValue" SG_ 1603 s_RTC_Total_Time 0;
+BA_ "GenSigStartValue" SG_ 1603 s_RTC_Time_Since_Last_Reset 0;
+BA_ "GenSigStartValue" SG_ 1603 s_RTC_Serial_Number 0;
+BA_ "GenSigStartValue" SG_ 1428 s_MECU_PLs_init_byte_0 0;
+BA_ "GenSigStartValue" SG_ 1428 s_MECU_PLs_init_byte_1 0;
+BA_ "GenSigStartValue" SG_ 1428 s_MECU_PLs_init_byte_2 0;
+BA_ "GenSigStartValue" SG_ 1428 s_MECU_PLs_init_byte_3 0;
+BA_ "GenSigStartValue" SG_ 1428 s_MECU_PLs_init_byte_4 0;
+BA_ "GenSigStartValue" SG_ 1428 s_MECU_PLs_init_byte_5 0;
+BA_ "GenSigStartValue" SG_ 1428 s_MECU_PLs_init_byte_6 0;
+BA_ "GenSigStartValue" SG_ 1428 s_MECU_PLs_init_byte_7 0;
+BA_ "GenSigStartValue" SG_ 1556 c_MECU_PLC_init_byte_0 0;
+BA_ "GenSigStartValue" SG_ 1556 c_MECU_PLC_init_byte_1 0;
+BA_ "GenSigStartValue" SG_ 1556 c_MECU_PLC_init_byte_2 0;
+BA_ "GenSigStartValue" SG_ 1556 c_MECU_PLC_init_byte_3 0;
+BA_ "GenSigStartValue" SG_ 1556 c_MECU_PLC_init_byte_4 0;
+BA_ "GenSigStartValue" SG_ 1556 c_MECU_PLC_init_byte_5 0;
+BA_ "GenSigStartValue" SG_ 1556 c_MECU_PLC_init_byte_6 0;
+BA_ "GenSigStartValue" SG_ 1556 c_MECU_PLC_init_byte_7 0;
+BA_ "GenSigStartValue" SG_ 1409 AmbienteTemperature 0;
+BA_ "GenSigStartValue" SG_ 1409 TotalOdometer 0;
+BA_ "GenSigStartValue" SG_ 1409 VehicleSpeed 0;
+BA_ "GenSigStartValue" SG_ 1412 Data_1 0;
+BA_ "GenSigStartValue" SG_ 1412 Data_2 0;
+BA_ "GenSigStartValue" SG_ 1412 ID_Pack_Info 0;
+BA_ "GenSigStartValue" SG_ 1412 ID_Info 0;
+BA_ "GenSigStartValue" SG_ 1413 ID_Error 0;
+BA_ "GenSigStartValue" SG_ 1413 ID_Pack_Error 0;
+BA_ "GenSigStartValue" SG_ 1413 Timeout_before_Open_Power_Relay 0;
+BA_ "GenSigStartValue" SG_ 1416 Maximum_Discharge_Current 0;
+BA_ "GenSigStartValue" SG_ 553 s_BMS_Battery_Discharge_Indicato 0;
+BA_ "GenSigStartValue" SG_ 553 s_BMS_Id_Error 0;
+BA_ "GenSigStartValue" SG_ 553 s_BMS_End_Of_Charge_Complete 0;
+BA_ "GenSigStartValue" SG_ 553 s_BMS_End_Of_Charge_Forced 0;
+BA_ "GenSigStartValue" SG_ 553 s_BMS_Wintering_Mode_On 0;
+BA_ "GenSigStartValue" SG_ 553 s_BMS_Complete_Charge_Requested 0;
+BA_ "GenSigStartValue" SG_ 681 Wintering_Mode_Activation_Enable 0;
+BA_ "GenSigStartValue" SG_ 50 Date_time_BMS_1 0;
+BA_ "GenSigStartValue" SG_ 50 Date_time_BMS_2 0;
+BA_ "GenSigStartValue" SG_ 50 Date_time_BMS_3 0;
+BA_ "GenSigStartValue" SG_ 50 Date_time_BMS_4 0;
+BA_ "GenSigStartValue" SG_ 50 Date_time_BMS_5 0;
+BA_ "GenSigStartValue" SG_ 50 Date_time_BMS_6 0;
+BA_ "GenSigStartValue" SG_ 50 Date_time_BMS_7 0;
+BA_ "GenSigStartValue" SG_ 50 Date_time_BMS_8 0;
+BA_ "GenSigStartValue" SG_ 1410 CHARGE_RemainingTime 0;
+BA_ "GenSigStartValue" SG_ 1410 GAUGE_RemainingEnergy 0;
+BA_ "GenSigStartValue" SG_ 1410 Remaining_Autonomy 0;
+BA_ "GenSigStartValue" SG_ 1410 FrameVersion 0;
+BA_ "GenSigStartValue" SG_ 1568 Command 0;
+BA_ "GenSigStartValue" SG_ 1568 Index_LO 0;
+BA_ "GenSigStartValue" SG_ 1568 Index_HI 0;
+BA_ "GenSigStartValue" SG_ 1568 Subindex 0;
+BA_ "GenSigStartValue" SG_ 1568 Data 0;
+BA_ "GenSigStartValue" SG_ 1440 Command 0;
+BA_ "GenSigStartValue" SG_ 1440 Index_LO 0;
+BA_ "GenSigStartValue" SG_ 1440 Index_HI 0;
+BA_ "GenSigStartValue" SG_ 1440 Subindex 0;
+BA_ "GenSigStartValue" SG_ 1440 Data 0;
+BA_ "GenSigStartValue" SG_ 808 Total_output_current_setpoint 0;
+BA_ "GenSigStartValue" SG_ 808 Maximum_voltage_setpoint 0;
+BA_ "GenSigStartValue" SG_ 808 BMS_protocol 0;
+BA_ "GenSigStartValue" SG_ 808 Battery_detection_threshold 0;
+BA_ "GenSigStartValue" SG_ 808 Command_type 0;
+BA_ "GenSigStartValue" SG_ 424 Max_programmed_current 0;
+BA_ "GenSigStartValue" SG_ 424 Max_programmend_voltage 0;
+BA_ "GenSigStartValue" SG_ 424 End_of_pre_charge 0;
+BA_ "GenSigStartValue" SG_ 424 OK_als__ASCII_Zeichen 0;
+BA_ "GenSigStartValue" SG_ 424 Charger_code 0;
+BA_ "GenSigStartValue" SG_ 928 Charger_Current 0;
+BA_ "GenSigStartValue" SG_ 928 reserved 0;
+BA_ "GenSigStartValue" SG_ 928 Charger_Voltage 0;
+BA_ "GenSigStartValue" SG_ 928 Charger_Ampere_Hours 0;
+BA_ "GenSigStartValue" SG_ 936 reserved 0;
+BA_ "GenSigStartValue" SG_ 936 Charger_Current 0;
+BA_ "GenSigStartValue" SG_ 936 Charger_Voltage 0;
+BA_ "GenSigStartValue" SG_ 936 Charger_Ampere_Hours 0;
+BA_ "GenSigStartValue" SG_ 672 Zivan_alarm_flag 0;
+BA_ "GenSigStartValue" SG_ 672 Protocol_identification_flag 0;
+BA_ "GenSigStartValue" SG_ 672 Display_alarm_code 0;
+BA_ "GenSigStartValue" SG_ 672 Hardware_start_stop_status 0;
+BA_ "GenSigStartValue" SG_ 672 Node_in_alarm 0;
+BA_ "GenSigStartValue" SG_ 680 Zivan_alarm_code 0;
+BA_ "GenSigStartValue" SG_ 680 Protocol_identification_flag 0;
+BA_ "GenSigStartValue" SG_ 680 Display_alarm_code 0;
+BA_ "GenSigStartValue" SG_ 680 Hardware_start_stop_status 0;
+BA_ "GenSigStartValue" SG_ 680 Node_in_alarm 0;
+BA_ "GenSigStartValue" SG_ 1456 Battery_Current_5B0 0;
+BA_ "GenSigStartValue" SG_ 1456 Battery_Voltage_5B0 0;
+BA_ "GenSigStartValue" SG_ 1456 Battery_gauge_5B0 0;
+BA_ "GenSigStartValue" SG_ 1456 Actual_pack_SubMode_5B0 0;
+BA_ "GenSigStartValue" SG_ 1457 Battery_Current_5B1 0;
+BA_ "GenSigStartValue" SG_ 1457 Battery_Voltage_5B1 0;
+BA_ "GenSigStartValue" SG_ 1457 Battery_gauge_5B1 0;
+BA_ "GenSigStartValue" SG_ 1457 Actual_pack_SubMode_5B1 0;
+BA_ "GenSigStartValue" SG_ 1458 Battery_Voltage_5B2 0;
+BA_ "GenSigStartValue" SG_ 1458 Battery_Current_5B2 0;
+BA_ "GenSigStartValue" SG_ 1458 Battery_gauge_5B2 0;
+BA_ "GenSigStartValue" SG_ 1458 Actual_pack_SubMode_5B2 0;
+BA_ "GenSigStartValue" SG_ 1459 Battery_Voltage_5B3 0;
+BA_ "GenSigStartValue" SG_ 1459 Battery_Current_5B3 0;
+BA_ "GenSigStartValue" SG_ 1459 Battery_gauge_5B3 0;
+BA_ "GenSigStartValue" SG_ 1459 Actual_pack_SubMode_5B3 0;
+
+VAL_ 1456 BMS_5B0_Mux 32 "0x20" 192 "0xC0" ;
+VAL_ 1457 BMS_5B1_Mux 32 "0x20" 192 "0xC0" ;
+VAL_ 1458 BMS_5B2_Mux 32 "0x20" 192 "0xC0" ;
+VAL_ 1459 BMS_5B3_Mux 0 "0x20" 192 "0xC0" ;
+

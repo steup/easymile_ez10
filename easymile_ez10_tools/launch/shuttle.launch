@@ -33,6 +33,9 @@
       <!-- <param name="use_tf_static" value="false"/> -->
     </node>
 
+    <!-- Battery State -->
+    <include file="$(find easymile_ez10_battery_state)/launch/easymile_ez10_battery_state.launch" />
+
     <!-- Motion -->
     <include file="$(dirname)/sensor/odometry.launch" if="$(arg enable_odometry)">
       <arg name="vehicle_id" value="$(arg vehicle_id)" />

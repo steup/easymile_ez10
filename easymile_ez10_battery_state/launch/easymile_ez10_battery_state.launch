@@ -1,0 +1,4 @@
+<launch>
+    <node pkg="easymile_ez10_battery_state" type="battery_state_publisher.py"
+        name="ez10_battery_state_publisher" />
+</launch>

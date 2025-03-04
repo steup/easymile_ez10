@@ -1,0 +1,106 @@
+VERSION ""
+
+
+NS_ :
+    NS_DESC_
+    CM_
+    BA_DEF_
+    BA_
+    VAL_
+    CAT_DEF_
+    CAT_
+    FILTER
+    BA_DEF_DEF_
+    EV_DATA_
+    ENVVAR_DATA_
+    SGTYPE_
+    SGTYPE_VAL_
+    BA_DEF_SGTYPE_
+    BA_SGTYPE_
+    SIG_TYPE_REF_
+    VAL_TABLE_
+    SIG_GROUP_
+    SIG_VALTYPE_
+    SIGTYPE_VALTYPE_
+    BO_TX_BU_
+    BA_DEF_REL_
+    BA_REL_
+    BA_DEF_DEF_REL_
+    BU_SG_REL_
+    BU_EV_REL_
+    BU_BO_REL_
+    SG_MUL_VAL_
+
+BS_: 
+BU_: Veh BMS 
+BO_ 1408 BMS_Status_0: 8 Veh
+   SG_ BMS_Strom : 0|16@1- (0.1,0) [-3276.8|3276.8] "V" Vector__XXX
+   SG_ BMS_Spanung : 16|16@1+ (0.01,0) [0|655.35] "A" Vector__XXX
+   SG_ BMS_Temperatur : 32|8@1- (1,0) [-128|127] "Celsius" Vector__XXX
+   SG_ BMS_SoC : 40|8@1- (1,0) [0|255] "%" Vector__XXX
+   SG_ BMS_SubMode : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+   SG_ BMS_Renerationsstrom : 56|1@0+ (5,0) [0|1275] "A" Vector__XXX
+
+BO_ 1456 Batt_0: 8 BMS
+   SG_ Batt_0_MUX M : 56|8@1+ (1,0) [0|0] "" Vector__XXX
+   SG_ Batt_0_Current m32 : 16|16@1- (0.1,0) [-3276.8|3276.7] "A" Vector__XXX
+   SG_ Batt_0_Voltage m32 : 0|16@1+ (0.01,0) [0|655.35] "V" Vector__XXX
+   SG_ Batt_0_Gauge m32 : 32|8@1+ (1,0) [0|0] "%" Vector__XXX
+   SG_ Batt_0_SubMode m192 : 48|8@1+ (1,0) [0|0] "" Vector__XXX
+
+BO_ 1457 Batt_1: 8 BMS
+   SG_ Batt_1_MUX M : 56|8@1+ (1,0) [0|0] "" Vector__XXX
+   SG_ Batt_1_Current m32 : 16|16@1- (0.1,0) [-3276.8|3276.7] "A" Vector__XXX
+   SG_ Batt_1_Voltage m32 : 0|16@1+ (0.01,0) [0|655.35] "V" Vector__XXX
+   SG_ Batt_1_Gauge m32 : 32|8@1+ (1,0) [0|255] "%" Vector__XXX
+   SG_ Batt_1_SubMode m192 : 48|8@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 1458 Batt_2: 8 BMS
+   SG_ Batt_2_MUX M : 56|8@1+ (1,0) [0|1] "" Vector__XXX
+   SG_ Batt_2_Current m32 : 16|16@1- (0.1,0) [-3276.8|3276.8] "A" Vector__XXX
+   SG_ Batt_2_Voltage m32 : 0|16@1+ (0.01,0) [0|655.35] "V" Vector__XXX
+   SG_ Batt_2_Gauge m32 : 32|8@1+ (1,0) [0|255] "%" Vector__XXX
+   SG_ Batt_2_SubMode m192 : 48|8@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 1459 Batt_3: 8 BMS
+   SG_ Batt_3_MUX M : 56|8@1+ (1,0) [0|0] "" Vector__XXX
+   SG_ Batt_3_Current m32 : 16|16@1- (0.1,0) [-3278.8|3276.7] "A" Vector__XXX
+   SG_ Batt_3_Voltage m32 : 0|16@1- (0.01,0) [0|655.35] "V" Vector__XXX
+   SG_ Batt_3_Gauge m32 : 32|8@1+ (1,0) [0|1] "%" Vector__XXX
+   SG_ Batt_3_SubMode m192 : 48|8@1+ (1,0) [0|1] "%" Vector__XXX
+
+BA_DEF_ BO_ "GenMsgBackgroundColor" STRING ;
+BA_DEF_ BO_ "GenMsgForegroundColor" STRING ;
+BA_DEF_ BO_ "matchingcriteria" INT 0 0;
+BA_DEF_ BO_ "filterlabeling" INT 0 0;
+BA_DEF_ BO_ "matchingcriteria" INT 0 0;
+BA_DEF_ BO_ "filterlabeling" INT 0 0;
+BA_DEF_ BO_ "matchingcriteria" INT 0 0;
+BA_DEF_ BO_ "filterlabeling" INT 0 0;
+BA_DEF_ BO_ "matchingcriteria" INT 0 0;
+BA_DEF_ BO_ "filterlabeling" INT 0 0;
+SG_MUL_VAL_ 1456 Batt_0_Current Batt_0 32-32;
+SG_MUL_VAL_ 1456 Batt_0_Voltage Batt_0 32-32;
+SG_MUL_VAL_ 1456 Batt_0_Gauge Batt_0 32-32;
+SG_MUL_VAL_ 1456 Batt_0_SubMode Batt_0 192-192;
+SG_MUL_VAL_ 1457 Batt_1_Current Batt_1 32-32;
+SG_MUL_VAL_ 1457 Batt_1_Voltage Batt_1 32-32;
+SG_MUL_VAL_ 1457 Batt_1_Gauge Batt_1 32-32;
+SG_MUL_VAL_ 1457 Batt_1_SubMode Batt_1 192-0;
+SG_MUL_VAL_ 2147485106 Batt_2_Current Batt_2 32-32;
+SG_MUL_VAL_ 2147485106 Batt_2_Voltage Batt_2 32-32;
+SG_MUL_VAL_ 2147485106 Batt_2_Gauge Batt_2 32-32;
+SG_MUL_VAL_ 2147485106 Batt_2_SubMode Batt_2 192-0;
+SG_MUL_VAL_ 2147485107 Batt_3_Current Batt_3 32-32;
+SG_MUL_VAL_ 2147485107 Batt_3_Voltage Batt_3 32-32;
+SG_MUL_VAL_ 2147485107 Batt_3_Gauge Batt_3 32-32;
+SG_MUL_VAL_ 2147485107 Batt_3_SubMode Batt_3 192-192;
+BA_ "GenMsgForegroundColor" BO_ 1457 "#000000";
+BA_ "GenMsgForegroundColor" BO_ 1458 "#000000";
+BA_ "GenMsgForegroundColor" BO_ 1459 "#000000";
+BA_DEF_DEF_ "GenMsgBackgroundColor" "#ffffff";
+BA_DEF_DEF_ "GenMsgForegroundColor" "#000000";
+BA_DEF_DEF_ "matchingcriteria" 0;
+BA_DEF_DEF_ "filterlabeling" 0;
+CM_ BU_ Veh "Easymile Vehicle Bus";
+CM_ BU_ BMS "E4V Battery Bus";
