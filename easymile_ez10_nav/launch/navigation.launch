@@ -20,6 +20,7 @@
     <arg name="tf_broadcast" value="$(arg tf_broadcast)"/>
     <arg name="ekf" value="$(arg ekf)"/>
   </include>
+
   <group ns="$(arg vehicle_id)">
     <node name="move_base_sequence" pkg="move_base_sequence" type="server.py">
       <param name="is_repeating" value="False"/>

@@ -14,15 +14,16 @@
   <arg name="fake_imu" default="false"/>
   <arg name="loc_type" default="hector"/>
   <arg name="map" default=""/>
+  <arg name="enable_odometry" default="true" />
 
-  <include file="$(find easymile_ez10_description)/launch/easymile_ez10.launch">
+  <!-- Shuttle Description -->
+  <include file="$(find easymile_ez10_description)/launch/easymile_ez10_description.launch">
     <arg name="vehicle_id" value="$(arg vehicle_id)"/>
     <arg name="gpu" value="$(arg gpu)"/>
     <arg name="velodyne_front" value="$(arg velodyne_front)"/>
     <arg name="velodyne_rear" value="$(arg velodyne_rear)"/>
     <arg name="sensor_viz" value="$(arg sensor_viz)"/>
   </include>
-
 
   <group ns="$(arg vehicle_id)">
     <node name="spawn_vehicle" pkg="gazebo_ros" type="spawn_model"

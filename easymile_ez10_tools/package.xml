@@ -17,5 +17,6 @@
   <depend>easymile_ez10_description</depend>
   <depend>easymile_ez10_canbus_msgs</depend>
   <depend>move_base_sequence</depend>
+  <exec_depend>rviz_imu_plugin</exec_depend>
 
 </package>

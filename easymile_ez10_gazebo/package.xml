@@ -35,6 +35,7 @@
   <buildtool_depend>catkin</buildtool_depend>
 
   <run_depend>ackermann_msgs</run_depend>
+  <run_depend>hector_mapping</run_depend>
   <run_depend>easymile_ez10_description</run_depend>
   <run_depend>gazebo_plugins</run_depend>
   <run_depend>controller_manager</run_depend>
