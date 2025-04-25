@@ -14,9 +14,7 @@
   <arg name="fake_imu" default="false"/>
   <arg name="loc_type" default="hector"/>
   <arg name="map" default=""/>
-  <arg name="enable_odometry" default="true" />
 
-  <!-- Shuttle Description -->
   <include file="$(find easymile_ez10_description)/launch/easymile_ez10_description.launch">
     <arg name="vehicle_id" value="$(arg vehicle_id)"/>
     <arg name="gpu" value="$(arg gpu)"/>
@@ -25,10 +23,11 @@
     <arg name="sensor_viz" value="$(arg sensor_viz)"/>
   </include>
 
+
   <group ns="$(arg vehicle_id)">
     <node name="spawn_vehicle" pkg="gazebo_ros" type="spawn_model"
       args="-urdf -param /$(arg vehicle_id)/robot_description -model $(arg vehicle_id)/easymile_ez10
-                -gazebo_namespace /gazebo -x $(arg x) -y $(arg y) -z 2 -R 0 -P 0 -Y $(arg yaw)"/>
+                -gazebo_namespace /gazebo -x $(arg x) -y $(arg y) -z 0.5 -R 0 -P 0 -Y $(arg yaw)"/>
 
     <node name="odom_fixer" type="fix_odom.py" pkg="easymile_ez10_gazebo">
       <param name="vehicle_id" value="$(arg vehicle_id)"/>
@@ -71,19 +70,19 @@
     
     <node name="odom_to_tf" pkg="easymile_ez10_gazebo" type="odom_to_tf.py">
       <param name="frame_id" value="$(arg vehicle_id)/odom"/>
-      <param name="footprint_id" value="$(arg vehicle_id)/base_footprint"/>
+      <param name="footprint_id" value="$(arg vehicle_id)/base_link"/>
       <param name="t_offset" value="false"/>
       <param name="tf_prefix" value="$(arg vehicle_id)"/>
     </node>
-  </group>
-
-  <include file="$(find easymile_nav)/launch/navigation.launch">
-    <arg name="vehicle_id" value="$(arg vehicle_id)"/>
-    <arg name="fake_loc" default="$(arg fake_loc)"/>
-    <arg name="fake_imu" value="$(arg fake_imu)"/>
-    <arg name="loc_type" default="$(arg loc_type)"/>
-    <arg name="map" default="$(arg map)"/>
-  </include>
+    </group>
+    <include file="$(find easymile_ez10_nav)/launch/navigation.launch">
+      <arg name="vehicle_id" value="$(arg vehicle_id)"/>
+      <arg name="fake_loc" default="$(arg fake_loc)"/>
+      <arg name="fake_imu" value="$(arg fake_imu)"/>
+      <arg name="loc_type" default="$(arg loc_type)"/>
+      <arg name="map" default="$(arg map)"/>
+    </include>
 
 
 </launch>
+

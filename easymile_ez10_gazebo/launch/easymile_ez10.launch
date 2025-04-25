@@ -36,7 +36,7 @@ limitations under the License.
 -->
 
 <launch>
-  <include file="$(find easymile_tools)/launch/rviz.launch"/>
+  <include file="$(find easymile_ez10_tools)/launch/ui/rviz.launch"/>
 
-  <include file="$(find easymile_ez10_gazebo)/launch/single_shuttle_slam.launch"/>
+  <include file="$(find easymile_ez10_gazebo)/launch/multi_shuttle.launch"/>
 </launch>
