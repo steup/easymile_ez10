@@ -1,4 +1,7 @@
-<launch>
+<?xml version="1.0"?>
+
+
+ <launch>
   <!-- Type of robot (shuttle) to launch. One of easy{mile, inch, sim} -->
   <arg name="vehicle_type" default="easymile" />
   <!-- Name and Namespace to load shuttle description under -->
@@ -10,14 +13,23 @@
   <arg name="sensor_viz" default="false" />
   <arg name="gpu" default="false" />
 
-  <param name="robot_description"
-    command="xacro $(find easymile_ez10_description)/shuttle/$(arg vehicle_type).urdf.xacro
-                  vehicle_type:=$(arg vehicle_type)
-                  vehicle_id:=$(arg vehicle_id)
-                  velodyne_front:=$(arg velodyne_front)
-                  velodyne_rear:=$(arg velodyne_rear)
-                  viz:=$(arg sensor_viz)
-                  gpu:=$(arg gpu)" />
+  <group ns="$(arg vehicle_id)">
+    <param name="robot_description"
+      command="xacro $(find easymile_ez10_description)/shuttle/$(arg vehicle_type).urdf.xacro
+       vehicle_type:=$(arg vehicle_type)
+       vehicle_id:=$(arg vehicle_id)
+       velodyne_front:=$(arg velodyne_front)
+       velodyne_rear:=$(arg velodyne_rear)
+       viz:=$(arg sensor_viz)
+       gpu:=$(arg gpu)" />
 
-
+    <!-- Read joint positions from joint_states, then publish the vehicle's
+         state to tf. -->
+    <node name="vehicle_state_publisher" pkg="robot_state_publisher"
+      type="robot_state_publisher">
+      <param name="publish_frequency" value="30.0"/>
+      <param name="tf_prefix" value="$(arg vehicle_id)"/>
+    </node>
+  </group>
 </launch>
+
