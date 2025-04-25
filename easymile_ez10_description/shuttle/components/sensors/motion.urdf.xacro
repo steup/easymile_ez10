@@ -28,7 +28,7 @@
     <xacro:property name="name" value="imu" />
 
     <xacro:mti_10 name="mti_10" parent="${calib[name]['parent']}" topic="mti_10" update_rate="100"
-      noise="0.000">
+      noise="0.000" vehicle_id="${vehicle_id}">
       <xacro:calibration_origin />
     </xacro:mti_10>
   </xacro:macro>

@@ -5,7 +5,7 @@
 
   <!-- Velodyne VLP16 -->
   <xacro:macro name="velodyne"
-    params="suffix hz:=10 samples:=10 min_angle=-1.0 max_angle=1.0 organize_cloud:=true lasers:=16 collision_range:=0.3">
+    params="suffix hz:=10 samples:=890 min_angle=-1.0 max_angle=1.0 organize_cloud:=true lasers:=16 collision_range:=0.3">
     <xacro:include filename="$(find velodyne_description)/urdf/VLP-16.urdf.xacro" />
     <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/utils.xacro" />
     <xacro:property name="name" value="velodyne_${suffix}" />

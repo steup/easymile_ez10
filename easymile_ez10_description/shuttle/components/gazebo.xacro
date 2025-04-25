@@ -5,7 +5,7 @@
     <plugin name="p3d_base_controller" filename="libgazebo_ros_p3d.so">
       <alwaysOn>true</alwaysOn>
       <frameName>map</frameName>
-      <bodyName>base_true_footprint</bodyName>
+      <bodyName>base_link</bodyName>
       <topicName>odom_temp</topicName>
       <updateRate>30.0</updateRate>
       <gaussianNoise>0.00</gaussianNoise>
