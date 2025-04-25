@@ -5,9 +5,10 @@ from nav_msgs.msg import Odometry
 
 vehicle_id = None
 
+
 def fix_odom(msg):
-    msg.header.frame_id = vehicle_id+"/odom"
-    msg.child_frame_id = vehicle_id+"/base_footprint"
+    msg.header.frame_id = vehicle_id + "/odom"
+    msg.child_frame_id = vehicle_id + "/base_footprint"
     pub.publish(msg)
 
 

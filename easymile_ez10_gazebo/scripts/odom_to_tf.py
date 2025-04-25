@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 import rospy
-
-from tf2_ros import TransformBroadcaster
-from nav_msgs.msg import Odometry
 from geometry_msgs.msg import TransformStamped
+from nav_msgs.msg import Odometry
+from tf2_ros import TransformBroadcaster
 
 
 class OdomConverter:
@@ -19,9 +18,10 @@ class OdomConverter:
         transform.header.frame_id = rospy.get_namespace() + "odom"
         transform.header.stamp = msg.header.stamp
         transform.child_frame_id = rospy.get_namespace() + "base_footprint"
-        self.tf_broadcaster.sendTransform( transform )
+        self.tf_broadcaster.sendTransform(transform)
 
-if __name__=="__main__":
+
+if __name__ == "__main__":
     rospy.init_node("odom_to_tf")
     converter = OdomConverter()
     rospy.spin()
