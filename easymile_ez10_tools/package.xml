@@ -3,7 +3,7 @@
   <name>easymile_ez10_tools</name>
   <version>0.0.1</version>
   <description>
-    easymile_tools contains helpful tools and configurations to work with the easymile shuttle under ROS
+    easymile_ez10_tools contains helpful tools and configurations to work with the easymile shuttle under ROS
   </description>
   <maintainer email="steup@ovgu.de">Christoph Steup</maintainer>
   <license>MIT</license>
@@ -18,5 +18,6 @@
   <depend>easymile_ez10_canbus_msgs</depend>
   <depend>move_base_sequence</depend>
   <exec_depend>rviz_imu_plugin</exec_depend>
+  <exec_depend>pointcloud_to_laserscan</exec_depend>
 
 </package>

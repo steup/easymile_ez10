@@ -14,10 +14,10 @@ if [ "$?" -eq 1 ] ; then
 	tmux send-keys -t 0 "roscore" C-m
   tmux send-keys -t 1 ". devel/setup.bash" C-m
   tmux send-keys -t 1 "sleep 5" C-m
-	tmux send-keys -t 1 "roslaunch easymile_tools rqt.launch" C-m
+	tmux send-keys -t 1 "roslaunch easymile_ez10_tools rqt.launch" C-m
   tmux send-keys -t 2 ". devel/setup.bash" C-m
   tmux send-keys -t 2 "sleep 5" C-m
-	tmux send-keys -t 2 "roslaunch easymile_tools rviz.launch" C-m
+	tmux send-keys -t 2 "roslaunch easymile_ez10_tools rviz.launch" C-m
 
 	# Setup the operator pane
 	tmux new-window -t $SESSION:2 -n 'operator'
