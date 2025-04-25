@@ -1,30 +1,56 @@
 <?xml version="1.0"?>
 
 <launch>
-  <arg name="scan" default="safety_concat/scan" />
-  <arg name="fake_loc" default="false" />
-  <arg name="fake_imu" default="false" />
-  <arg name="vehicle_id" default="vehicle_1" />
-  <arg name="map" default="" />
-  <arg name="tf_broadcast" default="true" />
-  <arg name="ekf" default="false" />
+  <arg name="fake_loc" default="false"/>
+  <arg name="fake_imu" default="false"/>
+  <arg name="vehicle_id" default=""/>
+  <arg name="map" default=""/>
+  <arg name="tf_broadcast" default="true"/>
+  <arg name="ekf" default="false"/>
 
   <group ns="$(arg vehicle_id)">
+    <node name="points_to_laser" pkg="pointcloud_to_laserscan" type="pointcloud_to_laserscan_node">
+      <param name="target_frame" value="$(arg vehicle_id)/base_footprint"/>
+      <remap from="cloud_in" to="velo_clouds"/>
+      <param name="scan_time" value="1.0/10"/>
+      <param name="min_height" value="0.0"/>
+    </node>
 
+    <node pkg="pointcloud_concatenate" type="pointcloud_concatenate_node" name="pc_concat">
+      <param name="target_frame" value="$(arg vehicle_id)/base_footprint" />    
+      <param name="clouds" value="2" />
+      <param name="hz" value="5" />
+      <remap from="cloud_in1" to="velodyne_points_front" />
+      <remap from="cloud_in2" to="velodyne_points_rear" />
+      <remap from="cloud_out" to="velo_clouds" />
+    </node>
 
-    <node name="hector_slam" pkg="hector_mapping" type="hector_mapping" output="screen">
-      <remap from="scan" to="$(arg scan)" />
-      <param name="base_frame" value="$(arg vehicle_id)/base_footprint" />
-      <param name="map_frame" value="$(arg vehicle_id)/map" />
-      <param name="map_resolution" value="0.2" />
-      <param name="map_size" value="2048" />
-      <param name="output_timing" value="false" />
-      <param name="pub_map_scanmatch_transform" value="true" />
-      <param name="pub_map_odom_transform" value="$(eval not arg('fake_loc'))" />
-      <param name="odom_frame" value="$(arg vehicle_id)/odom" />
-      <param name="laser_max_dist" value="60" />
-      <param name="tf_map_scanmatch_transform_frame_name"
-        value="$(arg vehicle_id)/scanmatcher_frame" />
+    <node name="imu_to_tf" pkg="hector_imu_attitude_to_tf" type="imu_attitude_to_tf_node" unless="$(arg fake_imu)">
+      <remap from="imu_topic" to="/$(arg vehicle_id)/mti_10"/>
+      <param name="base_stabilized_frame" value="$(arg vehicle_id)/base_stabilized"/>
+      <param name="base_frame" value="$(arg vehicle_id)/base_link"/>
+    </node>
+
+    <node name="base_footprint_provider" type="static_transform_publisher" pkg="tf2_ros"
+          args="0 0 0 1.673 0 0 $(arg vehicle_id)/base_footprint $(arg vehicle_id)/base_stabilized" />
+    <node name="fake_imu" type="static_transform_publisher" pkg="tf2_ros" 
+          args="0 0 0 0 0 0 $(arg vehicle_id)/base_stabilized $(arg vehicle_id)/base_link" if="$(arg fake_imu)" />
+    <node name="fake_loc" type="static_transform_publisher" pkg="tf2_ros" 
+          args="0 0 0 0 0 0 $(arg vehicle_id)/map $(arg vehicle_id)/odom" if="$(arg fake_loc)" />
+
+    <node name="hector_slam" pkg="hector_mapping" type="hector_mapping">
+      <param name="base_frame" value="$(arg vehicle_id)/base_link"/>
+      <param name="map_frame" value="$(arg vehicle_id)/map"/>
+      <param name="map_resolution" value="0.1"/>
+      <param name="map_size" value="1024"/>
+      <param name="output_timing" value="false"/>
+      <param name="pub_map_scanmatch_transform" value="true"/>
+      <param name="pub_map_odom_transform" value="$(eval not arg('fake_loc'))"/>
+      <param name="odom_frame" value="$(arg vehicle_id)/odom"/>
+      <param name="laser_max_dist" value="60"/>
+      <param name="tf_map_scanmatch_transform_frame_name" value="$(arg vehicle_id)/scanmatcher_frame"/>
+      
     </node>
   </group>
 </launch>
+

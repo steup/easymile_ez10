@@ -26,7 +26,7 @@
   </node>
 
 
-  <node name="map_server" type="map_server" pkg="map_server" args="$(find easymile_nav)/maps/$(arg map).yaml">
+  <node name="map_server" type="map_server" pkg="map_server" args="$(find easymile_ez10_nav)/maps/$(arg map).yaml">
     <param name="frame_id" value="$(arg vehicle_id)/map"/> 
   </node>
 

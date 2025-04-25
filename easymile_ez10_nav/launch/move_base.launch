@@ -5,13 +5,13 @@
   <group ns="$(arg vehicle_id)">
     <node pkg="move_base" type="move_base" respawn="true" name="move_base">
       
-      <rosparam command="load" file="$(find easymile_nav)/config/base_local_planner_params.yaml"                      />
-      <rosparam command="load" file="$(find easymile_nav)/config/base_global_planner_params.yaml"                     />
-      <rosparam command="load" file="$(find easymile_nav)/config/costmap_converter_params.yaml"                       />
-      <rosparam command="load" file="$(find easymile_nav)/config/local_costmap.yaml"              ns="local_costmap"  />
-      <rosparam command="load" file="$(find easymile_nav)/config/global_costmap.yaml"             ns="global_costmap" />
-      <rosparam command="load" file="$(find easymile_nav)/config/common_costmap.yaml"             ns="local_costmap"  />	
-      <rosparam command="load" file="$(find easymile_nav)/config/common_costmap.yaml"             ns="global_costmap" />
+      <rosparam command="load" file="$(find easymile_ez10_nav)/config/base_local_planner_params.yaml"                      />
+      <rosparam command="load" file="$(find easymile_ez10_nav)/config/base_global_planner_params.yaml"                     />
+      <rosparam command="load" file="$(find easymile_ez10_nav)/config/costmap_converter_params.yaml"                       />
+      <rosparam command="load" file="$(find easymile_ez10_nav)/config/local_costmap.yaml"              ns="local_costmap"  />
+      <rosparam command="load" file="$(find easymile_ez10_nav)/config/global_costmap.yaml"             ns="global_costmap" />
+      <rosparam command="load" file="$(find easymile_ez10_nav)/config/common_costmap.yaml"             ns="local_costmap"  />	
+      <rosparam command="load" file="$(find easymile_ez10_nav)/config/common_costmap.yaml"             ns="global_costmap" />
 
       <param name="recovery_behavior_enabled" value="false" />
       <param name="use_sim_time" value="true" />

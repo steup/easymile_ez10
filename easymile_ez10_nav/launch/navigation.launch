@@ -8,11 +8,11 @@
   <arg name="tf_broadcast" default="true"/>
   <arg name="ekf" default="false"/>
  
-  <include file="$(find easymile_nav)/launch/move_base.launch">
+  <include file="$(find easymile_ez10_nav)/launch/move_base.launch">
     <arg name="vehicle_id" value="$(arg vehicle_id)"/>
   </include>
 
-  <include file="$(find easymile_nav)/launch/$(arg loc_type).launch">
+  <include file="$(find easymile_ez10_nav)/launch/$(arg loc_type).launch">
     <arg name="fake_loc" value="$(arg fake_loc)"/>
     <arg name="fake_imu" value="$(arg fake_imu)"/>
     <arg name="vehicle_id" value="$(arg vehicle_id)"/>
