@@ -12,9 +12,6 @@
     <param name="base_frame" value="$(arg vehicle_id)/base_footprint" />
   </node>
 
-  <node pkg="tf2_ros" type="static_transform_publisher" name="base_stabilized_standin"
-    args="0 0 0 0 0 0 1 $(arg vehicle_id)/base_footprint $(arg vehicle_id)/base_link" />
-
   <!-- Kiss ICP Odometry -->
   <!-- <node pkg="kiss_icp" type="odometry_node" name="kiss_icp_odometry">
     <param name="publish_odom_tf" value="true" />

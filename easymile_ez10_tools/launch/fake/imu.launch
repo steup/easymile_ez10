@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<launch>
+    <arg name="vehicle_id" />
+
+    <!-- Imu provides base footprint -> basestabilized -> base link -->
+    <!-- Instead publish static sub-tree -->
+    <node name="base_stabilized_to_base_link" pkg="tf2_ros" type="static_transform_publisher"
+        args="0 0 0 0 0 0 1 $(arg vehicle_id)/base_stabilized $(arg vehicle_id)/base_link" />
+
+    <node name="base_footprint_to_base_stabilized" pkg="tf2_ros" type="static_transform_publisher"
+        args="0 0 0 0 0 0 1 $(arg vehicle_id)/base_footprint $(arg vehicle_id)/base_stabilized" />
+</launch>

@@ -31,9 +31,12 @@ Gazebo Requirements:
     filename="$(find easymile_ez10_description)/shuttle/components/sensors/camera.urdf.xacro" />
   <xacro:include
     filename="$(find easymile_ez10_description)/shuttle/components/sensors/motion.urdf.xacro" />
-
   <xacro:include
-    filename="$(find easymile_ez10_description)/shuttle/components/gazebo.xacro" />
+    filename="$(find easymile_ez10_description)/shuttle/components/sensors/motion.urdf.xacro" />
+
+  <!-- xSense IMU -->
+  <xacro:include
+    filename="$(find xsens_mti_driver)/urdf/MTi_10.urdf.xacro" />
 
   <!-- Global config derived from calibration -->
   <xacro:arg
@@ -65,5 +68,10 @@ Gazebo Requirements:
 
   <!-- <xacro:gps suffix="front" />
   <xacro:gps suffix="rear" /> -->
-  <!-- <xacro:imu /> -->
+
+  <!-- IMU -->
+  <xacro:mti_10 parent="base_plate" name="mti_10">
+    <orign xyz="0 0 0" rpy="0 0 0" />
+  </xacro:mti_10>
+
 </robot>
