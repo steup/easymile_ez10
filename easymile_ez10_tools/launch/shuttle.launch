@@ -43,7 +43,7 @@
     <include file="$(dirname)/sensor/imu.launch" if="$(arg enable_imu)">
       <arg name="vehicle_id" value="$(arg vehicle_id)" />
     </include>
-    <include file="$(dirname)/fake/imu.launch" unless="$(arg enable_imu)">
+    <include file="$(dirname)/fake/base_stabilized.launch" unless="$(arg enable_imu)">
       <arg name="vehicle_id" value="$(arg vehicle_id)" />
     </include>
     <include file="$(dirname)/sensor/gps.launch" if="$(arg enable_gps)" />

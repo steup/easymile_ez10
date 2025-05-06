@@ -2,7 +2,9 @@
 <launch>
     <arg name="vehicle_id" />
 
-    <!-- Imu provides base footprint -> basestabilized -> base link -->
+    <!-- Imu provides base footprint -> base_stabilized -> base link -->
+    <!-- Where base_stabilized rotates base_link to match the actual robot orientation in the world,
+    because base_footprint can only be a translation within the map coordinate frame -->
     <!-- Instead publish static sub-tree -->
     <node name="base_stabilized_to_base_link" pkg="tf2_ros" type="static_transform_publisher"
         args="0 0 0 0 0 0 1 $(arg vehicle_id)/base_stabilized $(arg vehicle_id)/base_link" />
