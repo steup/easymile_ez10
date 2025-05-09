@@ -12,6 +12,7 @@
   <arg name="velodyne_rear" default="true" />
   <arg name="sensor_viz" default="false" />
   <arg name="gpu" default="false" />
+  <arg name="scan_frequency" default="30"/>
 
   <group ns="$(arg vehicle_id)">
     <param name="robot_description"
@@ -20,6 +21,7 @@
        vehicle_id:=$(arg vehicle_id)
        velodyne_front:=$(arg velodyne_front)
        velodyne_rear:=$(arg velodyne_rear)
+       scan_frequency:=$(arg scan_frequency)
        viz:=$(arg sensor_viz)
        gpu:=$(arg gpu)" />
 

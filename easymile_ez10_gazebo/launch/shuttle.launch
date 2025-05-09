@@ -14,6 +14,7 @@
   <arg name="fake_imu" default="false"/>
   <arg name="loc_type" default="hector"/>
   <arg name="map" default=""/>
+  <arg name="scan_frequency" default="60"/>
 
   <include file="$(find easymile_ez10_description)/launch/easymile_ez10_description.launch">
     <arg name="vehicle_id" value="$(arg vehicle_id)"/>
@@ -21,13 +22,14 @@
     <arg name="velodyne_front" value="$(arg velodyne_front)"/>
     <arg name="velodyne_rear" value="$(arg velodyne_rear)"/>
     <arg name="sensor_viz" value="$(arg sensor_viz)"/>
+    <arg name="scan_frequency" value="$(arg scan_frequency)"/>
   </include>
 
 
   <group ns="$(arg vehicle_id)">
     <node name="spawn_vehicle" pkg="gazebo_ros" type="spawn_model"
       args="-urdf -param /$(arg vehicle_id)/robot_description -model $(arg vehicle_id)/easymile_ez10
-                -gazebo_namespace /gazebo -x $(arg x) -y $(arg y) -z 0.5 -R 0 -P 0 -Y $(arg yaw)"/>
+                -gazebo_namespace /gazebo -x $(arg x) -y $(arg y) -z 0.1 -R 0 -P 0 -Y $(arg yaw)"/>
 
     <node name="odom_fixer" type="fix_odom.py" pkg="easymile_ez10_gazebo">
       <param name="vehicle_id" value="$(arg vehicle_id)"/>
@@ -81,6 +83,7 @@
       <arg name="fake_imu" value="$(arg fake_imu)"/>
       <arg name="loc_type" default="$(arg loc_type)"/>
       <arg name="map" default="$(arg map)"/>
+      <arg name="scan_frequency" default="$(arg scan_frequency)"/>
     </include>
 
 

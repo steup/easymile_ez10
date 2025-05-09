@@ -2,10 +2,10 @@ global_frame: map
 robot_base_frame: base_footprint
 track_unknown_space: false
 transform_tolerance: 0.3
-width: 70.0
-height: 70.0
-origin_x: -35.0
-origin_y: -35.0
+width: 100.0
+height: 100.0
+origin_x: -50.0
+origin_y: -50.0
 resolution: 0.1
 update_frequency: 5.0
 publish_frequency: 1.0

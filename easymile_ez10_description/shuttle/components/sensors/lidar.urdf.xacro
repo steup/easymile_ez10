@@ -1,11 +1,13 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:arg name="gpu" default="true" />
+  <xacro:arg name="scan_frequency" default="30" />
   <xacro:property name="gpu" value="$(arg gpu)" />
+  <xacro:property name="scan_frequency" value="$(arg scan_frequency)" />
 
   <!-- Velodyne VLP16 -->
   <xacro:macro name="velodyne"
-    params="suffix hz:=10 samples:=890 min_angle=-1.0 max_angle=1.0 organize_cloud:=true lasers:=16 collision_range:=0.3">
+    params="suffix hz:=${scan_frequency} samples:=1024 min_angle=-0.7 max_angle=0.7 organize_cloud:=true lasers:=16 collision_range:=0.3">
     <xacro:include filename="$(find velodyne_description)/urdf/VLP-16.urdf.xacro" />
     <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/utils.xacro" />
     <xacro:property name="name" value="velodyne_${suffix}" />

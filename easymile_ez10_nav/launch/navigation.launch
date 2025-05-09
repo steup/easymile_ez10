@@ -7,6 +7,7 @@
   <arg name="map" default=""/>
   <arg name="tf_broadcast" default="true"/>
   <arg name="ekf" default="false"/>
+  <arg name="scan_frequency" default="30"/>
  
   <include file="$(find easymile_ez10_nav)/launch/move_base.launch">
     <arg name="vehicle_id" value="$(arg vehicle_id)"/>
@@ -19,12 +20,14 @@
     <arg name="map" value="$(arg map)"/>
     <arg name="tf_broadcast" value="$(arg tf_broadcast)"/>
     <arg name="ekf" value="$(arg ekf)"/>
+    <arg name="scan_frequency" default="$(arg scan_frequency)"/>
   </include>
 
   <group ns="$(arg vehicle_id)">
     <node name="move_base_sequence" pkg="move_base_sequence" type="server.py">
       <param name="is_repeating" value="False"/>
       <param name="abortion_behaviour" value="stop"/>
+      <param name="controller_frequency" value="30"/>
     </node>
   </group>
 

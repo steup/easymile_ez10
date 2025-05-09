@@ -7,18 +7,19 @@ TebLocalPlannerROS:
   
  teb_autosize: True
  dt_ref: 0.3
- dt_hysteresis: 0.03
+ dt_hysteresis: 0.1
  global_plan_overwrite_orientation: False
- max_global_plan_lookahead_dist: 15.0
+ max_global_plan_lookahead_dist: 20.0
  feasibility_check_no_poses: 10
  allow_init_with_backwards_motion: False   
  # Robot
          
  transform_tolerance: 0.5
- max_vel_x: 0.5
- max_vel_x_backwards: 0.2
+ max_vel_x: 1.5
+ max_vel_x_backwards: 1
  max_vel_theta: 0.5
  acc_lim_x: 2
+ acc_lim_backwards: 0.4
  acc_lim_theta: 1.0
  min_turning_radius: 4.7
  footprint_model: # types: "point", "circular", "two_circles", "line", "polygon"
@@ -62,7 +63,7 @@ TebLocalPlannerROS:
  weight_acc_lim_x: 1
  weight_acc_lim_theta: 200
  weight_kinematics_nh: 1000
- weight_kinematics_forward_drive: 200
+ weight_kinematics_forward_drive: 10
  weight_kinematics_turning_radius: 200
  weight_optimaltime: 100
  weight_obstacle: 50
@@ -84,7 +85,7 @@ TebLocalPlannerROS:
  visualize_hc_graph: True
 
   # Via Points
- global_plan_viapoint_sep: 6.0
+ global_plan_viapoint_sep: 8.0
  weight_viapoint: 4.0
 
 
