@@ -112,18 +112,16 @@ limitations under the License.
 """
 
 import math
-import numpy
 import threading
 import time
-
 from math import pi
 
+import numpy
 import rospy
 import tf
-
 from ackermann_msgs.msg import AckermannDrive
-from std_msgs.msg import Float64
 from controller_manager_msgs.srv import ListControllers
+from std_msgs.msg import Float64
 
 
 class _AckermannCtrlr(object):
@@ -138,37 +136,45 @@ class _AckermannCtrlr(object):
 
         rospy.init_node("ackermann_controller")
 
-
         # Parameters
 
         self.ns = rospy.get_namespace()
         rospy.loginfo("Starting Ackermann Controller in namespace %s", self.ns)
 
         # Wheels
-        (left_front_steer_link_name, left_front_steer_ctrlr_name,
-         left_front_axle_ctrlr_name, self._left_front_inv_circ) = \
-                self._get_front_wheel_params("left")
+        (
+            left_front_steer_link_name,
+            left_front_steer_ctrlr_name,
+            left_front_axle_ctrlr_name,
+            self._left_front_inv_circ,
+        ) = self._get_front_wheel_params("left")
 
+        (
+            right_front_steer_link_name,
+            right_front_steer_ctrlr_name,
+            right_front_axle_ctrlr_name,
+            self._right_front_inv_circ,
+        ) = self._get_front_wheel_params("right")
 
+        (
+            left_rear_steer_link_name,
+            left_rear_steer_ctrlr_name,
+            left_rear_axle_ctrlr_name,
+            self._left_rear_inv_circ,
+        ) = self._get_rear_wheel_params("left")
 
-        (right_front_steer_link_name, right_front_steer_ctrlr_name,
-         right_front_axle_ctrlr_name, self._right_front_inv_circ) = \
-                self._get_front_wheel_params("right")
-
-        (left_rear_steer_link_name, left_rear_steer_ctrlr_name, 
-        left_rear_axle_ctrlr_name, self._left_rear_inv_circ) = \
-                self._get_rear_wheel_params("left")
-
-        (self._right_rear_steer_link_name, right_rear_steer_ctrlr_name, 
-        right_rear_axle_ctrlr_name, self._right_rear_inv_circ) = \
-                self._get_rear_wheel_params("right")
-        
-
+        (
+            self._right_rear_steer_link_name,
+            right_rear_steer_ctrlr_name,
+            right_rear_axle_ctrlr_name,
+            self._right_rear_inv_circ,
+        ) = self._get_rear_wheel_params("right")
 
         rospy.loginfo("Getting controllers from controller manager")
 
-        list_ctrlrs = rospy.ServiceProxy("controller_manager/list_controllers",
-                                         ListControllers)
+        list_ctrlrs = rospy.ServiceProxy(
+            "controller_manager/list_controllers", ListControllers
+        )
         list_ctrlrs.wait_for_service()
 
         rospy.loginfo("Configuring schock absorber controllers")
@@ -185,38 +191,49 @@ class _AckermannCtrlr(object):
                         eq_pos = self._DEF_EQ_POS
                     eq_pos = float(eq_pos)
                 except:
-                    rospy.logwarn("An invalid parameter was specified for a "
-                                  "shock absorber. The shock absorber will "
-                                  "not be used.")
+                    rospy.logwarn(
+                        "An invalid parameter was specified for a "
+                        "shock absorber. The shock absorber will "
+                        "not be used."
+                    )
                     continue
 
-                pub = rospy.Publisher(ctrlr_name + "/command", Float64,
-                                      latch=True, queue_size=1)
+                pub = rospy.Publisher(
+                    ctrlr_name + "/command", Float64, latch=True, queue_size=1
+                )
                 _wait_for_ctrlr(list_ctrlrs, ctrlr_name)
                 pub.publish(eq_pos)
                 self._shock_pubs.append(pub)
         except:
-            rospy.logwarn("The specified list of shock absorbers is invalid. "
-                          "No shock absorbers will be used.")
+            rospy.logwarn(
+                "The specified list of shock absorbers is invalid. "
+                "No shock absorbers will be used."
+            )
 
         # Command timeout
         try:
-            self._cmd_timeout = float(rospy.get_param("~cmd_timeout",
-                                                      self._DEF_CMD_TIMEOUT))
+            self._cmd_timeout = float(
+                rospy.get_param("~cmd_timeout", self._DEF_CMD_TIMEOUT)
+            )
         except:
-            rospy.logwarn("The specified command timeout value is invalid. "
-                          "The default timeout value will be used instead.")
+            rospy.logwarn(
+                "The specified command timeout value is invalid. "
+                "The default timeout value will be used instead."
+            )
             self._cmd_timeout = self._DEF_CMD_TIMEOUT
 
         # Publishing frequency
         try:
-            pub_freq = float(rospy.get_param("~publishing_frequency",
-                                             self._DEF_PUB_FREQ))
+            pub_freq = float(
+                rospy.get_param("~publishing_frequency", self._DEF_PUB_FREQ)
+            )
             if pub_freq <= 0.0:
                 raise ValueError()
         except:
-            rospy.logwarn("The specified publishing frequency is invalid. "
-                          "The default frequency will be used instead.")
+            rospy.logwarn(
+                "The specified publishing frequency is invalid. "
+                "The default frequency will be used instead."
+            )
             pub_freq = self._DEF_PUB_FREQ
         self._sleep_timer = rospy.Rate(pub_freq)
 
@@ -227,16 +244,16 @@ class _AckermannCtrlr(object):
         # _ackermann_cmd_lock is used to control access to _steer_ang,
         # _steer_ang_vel, _speed, and _accel.
         self._ackermann_cmd_lock = threading.Lock()
-        self._steer_ang = 0.0      # Steering angle
+        self._steer_ang = 0.0  # Steering angle
         self._steer_ang_vel = 0.0  # Steering angle velocity
         self._speed = 0.0
-        self._accel = 0.0          # Acceleration
+        self._accel = 0.0  # Acceleration
 
         self._last_steer_ang = 0.0  # Last steering angle
-        self._theta_left_front = 0.0      # Left steering joint angle front
-        self._theta_right_front = 0.0     # Right steering joint angle front
-        self._theta_left_rear = 0.0      # Left steering joint angle rear
-        self._theta_right_rear = 0.0     # Right steering joint angle rear
+        self._theta_left_front = 0.0  # Left steering joint angle front
+        self._theta_right_front = 0.0  # Right steering joint angle front
+        self._theta_left_rear = 0.0  # Left steering joint angle rear
+        self._theta_right_rear = 0.0  # Right steering joint angle rear
 
         self._last_speed = 0.0
         self._last_accel_limit = 0.0  # Last acceleration limit
@@ -250,46 +267,62 @@ class _AckermannCtrlr(object):
         # _joint_dist_div_2 is the distance between the steering joints,
         # divided by two.
         tfl = tf.TransformListener()
-        rospy.loginfo("Link names: %s, %s, %s, %s", self._right_rear_steer_link_name, right_front_steer_link_name, left_rear_steer_link_name, left_front_steer_link_name)
-        rospy.loginfo("Getting ackermann parameters from tf frames in namespace: %s", self.ns)
+        rospy.loginfo(
+            "Link names: %s, %s, %s, %s",
+            self._right_rear_steer_link_name,
+            right_front_steer_link_name,
+            left_rear_steer_link_name,
+            left_front_steer_link_name,
+        )
+        rospy.loginfo(
+            "Getting ackermann parameters from tf frames in namespace: %s", self.ns
+        )
         ls_pos = self._get_link_pos(tfl, left_front_steer_link_name)
         rs_pos = self._get_link_pos(tfl, right_front_steer_link_name)
         self._joint_dist_div_2 = numpy.linalg.norm(ls_pos - rs_pos) / 2
         lrw_pos = self._get_link_pos(tfl, left_rear_steer_link_name)
         rrw_pos = numpy.array([0.0] * 3)
-        front_cent_pos = (ls_pos + rs_pos) / 2     # Front center position
-        rear_cent_pos = (lrw_pos + rrw_pos) / 2    # Rear center position
+        front_cent_pos = (ls_pos + rs_pos) / 2  # Front center position
+        rear_cent_pos = (lrw_pos + rrw_pos) / 2  # Rear center position
         self._wheelbase = numpy.linalg.norm(front_cent_pos - rear_cent_pos)
         self._inv_wheelbase = 1 / self._wheelbase  # Inverse of _wheelbase
-        self._wheelbase_sqr = self._wheelbase ** 2
+        self._wheelbase_sqr = self._wheelbase**2
 
         # Publishers and subscribers
 
         rospy.loginfo("Creating publishers for axle and steering commands")
 
-        self._left_front_steer_cmd_pub = \
-            _create_cmd_pub(list_ctrlrs, left_front_steer_ctrlr_name)
-        self._right_front_steer_cmd_pub = \
-            _create_cmd_pub(list_ctrlrs, right_front_steer_ctrlr_name)
-        self._left_rear_steer_cmd_pub = \
-            _create_cmd_pub(list_ctrlrs, left_rear_steer_ctrlr_name)
-        self._right_rear_steer_cmd_pub = \
-            _create_cmd_pub(list_ctrlrs, right_rear_steer_ctrlr_name)
+        self._left_front_steer_cmd_pub = _create_cmd_pub(
+            list_ctrlrs, left_front_steer_ctrlr_name
+        )
+        self._right_front_steer_cmd_pub = _create_cmd_pub(
+            list_ctrlrs, right_front_steer_ctrlr_name
+        )
+        self._left_rear_steer_cmd_pub = _create_cmd_pub(
+            list_ctrlrs, left_rear_steer_ctrlr_name
+        )
+        self._right_rear_steer_cmd_pub = _create_cmd_pub(
+            list_ctrlrs, right_rear_steer_ctrlr_name
+        )
 
-        self._left_front_axle_cmd_pub = \
-            _create_axle_cmd_pub(list_ctrlrs, left_front_axle_ctrlr_name)
-        self._right_front_axle_cmd_pub = \
-            _create_axle_cmd_pub(list_ctrlrs, right_front_axle_ctrlr_name)
-        self._left_rear_axle_cmd_pub = \
-            _create_axle_cmd_pub(list_ctrlrs, left_rear_axle_ctrlr_name)
-        self._right_rear_axle_cmd_pub = \
-            _create_axle_cmd_pub(list_ctrlrs, right_rear_axle_ctrlr_name)
+        self._left_front_axle_cmd_pub = _create_axle_cmd_pub(
+            list_ctrlrs, left_front_axle_ctrlr_name
+        )
+        self._right_front_axle_cmd_pub = _create_axle_cmd_pub(
+            list_ctrlrs, right_front_axle_ctrlr_name
+        )
+        self._left_rear_axle_cmd_pub = _create_axle_cmd_pub(
+            list_ctrlrs, left_rear_axle_ctrlr_name
+        )
+        self._right_rear_axle_cmd_pub = _create_axle_cmd_pub(
+            list_ctrlrs, right_rear_axle_ctrlr_name
+        )
 
         rospy.loginfo("Creating command subscriber")
 
-        self._ackermann_cmd_sub = \
-            rospy.Subscriber("ackermann_cmd", AckermannDrive,
-                             self.ackermann_cmd_cb, queue_size=1)
+        self._ackermann_cmd_sub = rospy.Subscriber(
+            "ackermann_cmd", AckermannDrive, self.ackermann_cmd_cb, queue_size=1
+        )
 
     def spin(self):
         """Control the vehicle."""
@@ -301,12 +334,12 @@ class _AckermannCtrlr(object):
             delta_t = t - last_time
             last_time = t
 
-            if (self._cmd_timeout > 0.0 and
-                t - self._last_cmd_time > self._cmd_timeout):
+            if self._cmd_timeout > 0.0 and t - self._last_cmd_time > self._cmd_timeout:
                 # Too much time has elapsed since the last command. Stop the
                 # vehicle.
-                steer_ang_changed, center_y = \
-                    self._ctrl_steering(self._last_steer_ang, 0.0, 0.001)
+                steer_ang_changed, center_y = self._ctrl_steering(
+                    self._last_steer_ang, 0.0, 0.001
+                )
                 self._ctrl_axles(0.0, 0.0, 0.0, steer_ang_changed, center_y)
             elif delta_t > 0.0:
                 with self._ackermann_cmd_lock:
@@ -314,10 +347,10 @@ class _AckermannCtrlr(object):
                     steer_ang_vel = self._steer_ang_vel
                     speed = self._speed
                     accel = self._accel
-                steer_ang_changed, center_y = \
-                    self._ctrl_steering(steer_ang, steer_ang_vel, delta_t)
-                self._ctrl_axles(speed, accel, delta_t, steer_ang_changed,
-                                 center_y)
+                steer_ang_changed, center_y = self._ctrl_steering(
+                    steer_ang, steer_ang_vel, delta_t
+                )
+                self._ctrl_axles(speed, accel, delta_t, steer_ang_changed, center_y)
 
             # Publish the steering and axle joint commands.
             self._left_front_steer_cmd_pub.publish(self._theta_left_front)
@@ -355,11 +388,13 @@ class _AckermannCtrlr(object):
         # and inverse of the circumference.
 
         prefix = "~" + side + "_front_wheel/"
-        steer_link_name = rospy.get_param(prefix + "steering_link_name",
-                                          side + "_steering_link")
-        steer_ctrlr_name = rospy.get_param(prefix + "steering_controller_name",
-                                           side + "_steering_controller")
-        steer_link_name = self.ns  + steer_link_name
+        steer_link_name = rospy.get_param(
+            prefix + "steering_link_name", side + "_steering_link"
+        )
+        steer_ctrlr_name = rospy.get_param(
+            prefix + "steering_controller_name", side + "_steering_controller"
+        )
+        steer_link_name = self.ns + steer_link_name
         axle_ctrlr_name, inv_circ = self._get_common_wheel_params(prefix)
         return steer_link_name, steer_ctrlr_name, axle_ctrlr_name, inv_circ
 
@@ -368,12 +403,15 @@ class _AckermannCtrlr(object):
         # axle controller name, and inverse of the circumference.
 
         prefix = "~" + side + "_rear_wheel/"
-        steer_link_name = rospy.get_param(prefix + "steering_link_name",
-                                          self.ns + "/" + side + "_steering_link")
-        steer_ctrlr_name = rospy.get_param(prefix + "steering_controller_name",
-                                           self.ns + "/" + side + "_steering_controller")
+        steer_link_name = rospy.get_param(
+            prefix + "steering_link_name", self.ns + "/" + side + "_steering_link"
+        )
+        steer_ctrlr_name = rospy.get_param(
+            prefix + "steering_controller_name",
+            self.ns + "/" + side + "_steering_controller",
+        )
         axle_ctrlr_name, inv_circ = self._get_common_wheel_params(prefix)
-        steer_link_name = self.ns  + steer_link_name
+        steer_link_name = self.ns + steer_link_name
         return steer_link_name, steer_ctrlr_name, axle_ctrlr_name, inv_circ
 
     def _get_common_wheel_params(self, prefix):
@@ -381,17 +419,17 @@ class _AckermannCtrlr(object):
         # containing the axle controller name (or None) and the inverse of the
         # circumference.
 
-        axle_ctrlr_name = rospy.get_param(prefix + "axle_controller_name",
-                                          None)
+        axle_ctrlr_name = rospy.get_param(prefix + "axle_controller_name", None)
 
         try:
-            dia = float(rospy.get_param(prefix + "diameter",
-                                        self._DEF_WHEEL_DIA))
+            dia = float(rospy.get_param(prefix + "diameter", self._DEF_WHEEL_DIA))
             if dia <= 0.0:
                 raise ValueError()
         except:
-            rospy.logwarn("The specified wheel diameter is invalid. "
-                          "The default diameter will be used instead.")
+            rospy.logwarn(
+                "The specified wheel diameter is invalid. "
+                "The default diameter will be used instead."
+            )
             dia = self._DEF_WHEEL_DIA
 
         return axle_ctrlr_name, 1 / (pi * dia)
@@ -402,14 +440,22 @@ class _AckermannCtrlr(object):
 
         while True:
             try:
-                tfl.waitForTransform(self._right_rear_steer_link_name, link,
-                                        rospy.Time(0), rospy.Duration(60))
-                trans, not_used = \
-                    tfl.lookupTransform(self._right_rear_steer_link_name, link,
-                                        rospy.Time(0))
+                tfl.waitForTransform(
+                    self._right_rear_steer_link_name,
+                    link,
+                    rospy.Time(0),
+                    rospy.Duration(60),
+                )
+                trans, not_used = tfl.lookupTransform(
+                    self._right_rear_steer_link_name, link, rospy.Time(0)
+                )
                 return numpy.array(trans)
             except:
-                rospy.logerr("Waiting of for transformation of tf frame %s to %s", self._right_rear_steer_link_name, link)
+                rospy.logerr(
+                    "Waiting of for transformation of tf frame %s to %s",
+                    self._right_rear_steer_link_name,
+                    link,
+                )
                 rospy.Rate(1).sleep()
                 pass
 
@@ -420,8 +466,7 @@ class _AckermannCtrlr(object):
         if steer_ang_vel_limit > 0.0:
             # Limit the steering velocity.
             ang_vel = (steer_ang - self._last_steer_ang) / delta_t
-            ang_vel = max(-steer_ang_vel_limit,
-                           min(ang_vel, steer_ang_vel_limit))
+            ang_vel = max(-steer_ang_vel_limit, min(ang_vel, steer_ang_vel_limit))
             theta = self._last_steer_ang + ang_vel * delta_t
         else:
             theta = steer_ang
@@ -430,25 +475,33 @@ class _AckermannCtrlr(object):
         # wheels.
         center_y = self._wheelbase * math.tan((pi / 2) - theta)
         steer_ang_changed = theta != self._last_steer_ang
+        # if steer_ang_changed:
+        #     self._last_steer_ang = theta
+        #     self._theta_left_front = _get_steer_ang(
+        #         math.atan(self._inv_wheelbase * (center_y - self._joint_dist_div_2))
+        #     )
+        #     self._theta_left_rear = _get_steer_ang(
+        #         math.atan(self._inv_wheelbase * (center_y - self._joint_dist_div_2))
+        #     )
+        #     self._theta_right_front = _get_steer_ang(
+        #         math.atan(self._inv_wheelbase * (center_y + self._joint_dist_div_2))
+        #     )
+        #     self._theta_right_rear = _get_steer_ang(
+        #         math.atan(self._inv_wheelbase * (center_y + self._joint_dist_div_2))
+        #     )
         if steer_ang_changed:
             self._last_steer_ang = theta
-            self._theta_left_front = \
-                _get_steer_ang(math.atan(self._inv_wheelbase *
-                                         (center_y - self._joint_dist_div_2)))
-            self._theta_left_rear = \
-                _get_steer_ang(math.atan(self._inv_wheelbase * (-1) *
-                                         (center_y - self._joint_dist_div_2)))
-            self._theta_right_front = \
-                _get_steer_ang(math.atan(self._inv_wheelbase *
-                                         (center_y + self._joint_dist_div_2)))
-            self._theta_right_rear = \
-                _get_steer_ang(math.atan(self._inv_wheelbase * (-1) *
-                                         (center_y + self._joint_dist_div_2)))
+            self._theta_left_front = _get_steer_ang(
+                math.atan(self._inv_wheelbase * (center_y - self._joint_dist_div_2))
+            )
+            self._theta_right_front = self._theta_left_front
+
+            self._theta_left_rear = -self._theta_left_front
+            self._theta_right_rear = self._theta_left_rear
 
         return steer_ang_changed, center_y
 
-    def _ctrl_axles(self, speed, accel_limit, delta_t, steer_ang_changed,
-                    center_y):
+    def _ctrl_axles(self, speed, accel_limit, delta_t, steer_ang_changed, center_y):
         # Control the axle joints.
 
         # Compute veh_speed, the vehicle's desired speed.
@@ -470,21 +523,23 @@ class _AckermannCtrlr(object):
 
             # Front
             gain = (2 * pi) * veh_speed / abs(center_y)
-            r = math.sqrt(left_dist ** 2 + self._wheelbase_sqr)
+            r = math.sqrt(left_dist**2 + self._wheelbase_sqr)
             self._left_front_ang_vel = gain * r * self._left_front_inv_circ
-            r = math.sqrt(right_dist ** 2 + self._wheelbase_sqr)
+            r = math.sqrt(right_dist**2 + self._wheelbase_sqr)
             self._right_front_ang_vel = gain * r * self._right_front_inv_circ
             # Rear
             gain = (2 * pi) * veh_speed / abs(center_y)
-            r = math.sqrt(left_dist ** 2 + self._wheelbase_sqr)
+            r = math.sqrt(left_dist**2 + self._wheelbase_sqr)
             self._left_rear_ang_vel = gain * r * self._left_rear_inv_circ
-            r = math.sqrt(right_dist ** 2 + self._wheelbase_sqr)
+            r = math.sqrt(right_dist**2 + self._wheelbase_sqr)
             self._right_rear_ang_vel = gain * r * self._right_rear_inv_circ
 
-    _DEF_WHEEL_DIA = 1.0    # Default wheel diameter. Unit: meter.
-    _DEF_EQ_POS = 0.0       # Default equilibrium position. Unit: meter.
+    _DEF_WHEEL_DIA = 1.0  # Default wheel diameter. Unit: meter.
+    _DEF_EQ_POS = 0.0  # Default equilibrium position. Unit: meter.
     _DEF_CMD_TIMEOUT = 0.5  # Default command timeout. Unit: second.
-    _DEF_PUB_FREQ = 30.0    # Default publishing frequency. Unit: hertz.
+    _DEF_PUB_FREQ = 30.0  # Default publishing frequency. Unit: hertz.
+
+
 # end _AckermannCtrlr
 
 
