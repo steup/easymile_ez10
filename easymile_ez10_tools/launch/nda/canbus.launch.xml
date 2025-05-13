@@ -6,6 +6,14 @@
   <node machine="ez10" pkg="easymile_ez10_canbus_comm" type="canbus_reader.py"
     name="easymile_ez10_canbus_reader" />
 
+  <!-- Canbus reader forwards messages received, but canbus isnt always active: fill in gaps -->
+  <node machine="ez10" pkg="easymile_ez10_canbus_filler" type="easymile_ez10_kinematics_filler"
+    name="easymile_ez10_kinematics_filler">
+    <remap from="kinematics" to="canbus/kinematics" />
+    <param name="frequency" value="50" />
+    <param name="timeout" value="1.0" />
+  </node>
+
   <!-- <node machine="ez10" pkg="easymile_ez10_canbus_comm" type="canbus_writer.py"
     name="easymile_ez10_canbus_writer" /> -->
 

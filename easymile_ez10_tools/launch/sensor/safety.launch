@@ -11,44 +11,46 @@
   </include>
 
   <!-- Front Right -->
-  <include file="$(dirname)/individual/safety.launch.xml">
+  <include
+    file="$(dirname)/individual/safety.launch.xml">
     <arg name="suffix" value="front_right" />
     <arg name="hostname" value="192.168.5.22" />
     <arg name="vehicle_id" value="$(arg vehicle_id)" />
   </include>
 
   <!-- Rear Left -->
-  <include file="$(dirname)/individual/safety.launch.xml">
+  <include
+    file="$(dirname)/individual/safety.launch.xml">
     <arg name="suffix" value="rear_left" />
     <arg name="hostname" value="192.168.5.24" />
     <arg name="vehicle_id" value="$(arg vehicle_id)" />
   </include>
 
   <!-- Rear Right -->
-  <include file="$(dirname)/individual/safety.launch.xml">
+  <include
+    file="$(dirname)/individual/safety.launch.xml">
     <arg name="suffix" value="rear_right" />
     <arg name="hostname" value="192.168.5.23" />
     <arg name="vehicle_id" value="$(arg vehicle_id)" />
   </include>
 
-  <include file="$(find pointcloud_concatenate)/launch/concatenate_four_clouds.launch">
+  <!-- <include
+    file="$(find pointcloud_concatenate)/launch/concatenate_four_clouds.launch">
     <arg name="cloud_in1" value="safety_front_left/cloud" />
     <arg name="cloud_in2" value="safety_front_left/cloud" />
     <arg name="cloud_in3" value="safety_front_left/cloud" />
     <arg name="cloud_in4" value="safety_front_left/cloud" />
-    <!-- <arg name="cloud_in2" value="safety_front_right/cloud"/> -->
-    <!-- <arg name="cloud_in3" value="safety_rear_left/cloud"/> -->
-    <!-- <arg name="cloud_in4" value="safety_rear_right/cloud"/> -->
     <arg name="cloud_out" value="safety_concat/cloud" />
     <arg name="target_frame" value="$(arg vehicle_id)/base_link" />
-  </include>
+  </include> -->
 
-  <node pkg="pointcloud_to_laserscan" type="pointcloud_to_laserscan_node"
+  <!-- <node pkg="pointcloud_to_laserscan" type="pointcloud_to_laserscan_node"
     name="safety_concat_laserscan">
     <remap from="cloud_in" to="safety_concat/cloud" />
     <remap from="scan" to="safety_concat/scan" />
-    <!-- <param name="angle_increment" value="0.001" /> -->
-    <param name="range_max" value="100.0" />
-    <param name="use_inf" value="false" />
+    <param
+    name="range_max" value="100.0" />
+    <param name="use_inf" value="false" /> 
   </node>
+  -->
 </launch>
