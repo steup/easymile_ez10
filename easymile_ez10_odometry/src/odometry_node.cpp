@@ -43,6 +43,8 @@ struct Odometry {
     last_time_ = ros::Time(0);
 
     pose_ = Pose::Zero();
+    // TODO: I'm implementing this naiively - ideally, we would propagate the
+    // uncertainty with simple linear algebra and avoid costly sampling
     poses_ = Poses::Zero(num_hypothesis_, 6);
     linear_ = std::normal_distribution<double>(0, std::sqrt(linear_var_));
     angular_ = std::normal_distribution<double>(0, std::sqrt(angular_var_));
@@ -110,6 +112,7 @@ protected:
     pose_(theta) += angular_velocity * dt;
 
     // NOTE: fancy c++ iteration only with Eigen3.4 (currently on 3.3)
+    // fancy iteration aka: for (const auto& pose : poses_) ...
     for (Eigen::Index r = 0; r < poses_.rows(); ++r) {
       double velx = linear_velocity + linear_(gen_);
       double omega = angular_velocity + angular_(gen_);

@@ -1,8 +1,8 @@
 #include <math.h>
 
+#include "easymile_ez10_canbus_msgs/Kinematics.h"
 #include <ros/ros.h>
 #include <sensor_msgs/JointState.h>
-#include "easymile_ez10_canbus_msgs/Kinematics.h" 
 
 struct WheelStatePublisher {
   WheelStatePublisher() {
@@ -12,14 +12,18 @@ struct WheelStatePublisher {
     // Read Ros Parameters
     pnh.param("wheel_radius", wheel_radius_, wheel_radius_);
 
-    joint_state_pub_ = nh.advertise<sensor_msgs::JointState>("joint_states", 1);
-    can_sub_ = nh.subscribe("canbus/kinematics", 1, &WheelStatePublisher::msgCallback, this);
+    // NOTE: latch topic s.t. nodes starting later dont miss constructor message
+    joint_state_pub_ = nh.advertise<sensor_msgs::JointState>("joint_states", 1,
+                                                             /*latch=*/true);
+    can_sub_ = nh.subscribe("canbus/kinematics", 1,
+                            &WheelStatePublisher::msgCallback, this);
     ROS_INFO_STREAM("Wheel State Startup");
   }
 
   ~WheelStatePublisher() = default;
 
-  void msgCallback(const easymile_ez10_canbus_msgs::Kinematics::ConstPtr& kinemantics_msg) {
+  void msgCallback(
+      const easymile_ez10_canbus_msgs::Kinematics::ConstPtr &kinemantics_msg) {
     if (last_msg_stamp_.isZero()) {
       // initializes dt=0 s.t. first iteration doesnt accumulate any rotation
       // (since we dont know the actual duration to accumulate over)
@@ -33,26 +37,20 @@ struct WheelStatePublisher {
     double front_steering = kinemantics_msg->front_steering_angle;
     double rear_steering = kinemantics_msg->rear_steering_angle;
 
-    double dt = (kinemantics_msg->header.stamp - last_msg_stamp_).toSec(); 
+    double dt = (kinemantics_msg->header.stamp - last_msg_stamp_).toSec();
     accumulated_rotation_ += angular_velocity(kinemantics_msg->velocity) * dt;
-    
-    wheel_state.name = {"left_front_shock", 
-                        "left_front_steering_joint", 
-                        "left_front_axle", 
-                        "right_front_shock", 
-                        "right_front_steering_joint", 
-                        "right_front_axle", 
-                        "left_rear_shock", 
-                        "left_rear_steering_joint", 
-                        "left_rear_axle", 
-                        "right_rear_shock", 
-                        "right_rear_steering_joint", 
-                        "right_rear_axle"};
-                            /*     shock absorber,       steering, rotation around axle */
-    wheel_state.position = {/*front left  =*/ 0.0, front_steering, accumulated_rotation_, 
-                            /*front right =*/ 0.0, front_steering, accumulated_rotation_, 
-                            /*rear  left  =*/ 0.0,  rear_steering, accumulated_rotation_, 
-                            /*rear  right =*/ 0.0,  rear_steering, accumulated_rotation_};
+
+    wheel_state.name = joint_names_;
+    // clang-format off
+    /*        shock absorber,        steering, rotation around axle */
+    wheel_state.position = {
+        /*front left  =*/0.0,  front_steering, accumulated_rotation_,
+        /*front right =*/0.0,  front_steering, accumulated_rotation_,
+        /*rear  left  =*/0.0,  rear_steering,  accumulated_rotation_,
+        /*rear  right =*/0.0,  rear_steering,  accumulated_rotation_
+    };
+    // clang-format on
+
     joint_state_pub_.publish(wheel_state);
 
     last_msg_stamp_ = kinemantics_msg->header.stamp;
@@ -71,12 +69,16 @@ private:
   double accumulated_rotation_ = 0.0;
   ros::Time last_msg_stamp_;
 
+  const std::vector<std::string> joint_names_ = {
+      "left_front_shock",  "left_front_steering_joint",  "left_front_axle",
+      "right_front_shock", "right_front_steering_joint", "right_front_axle",
+      "left_rear_shock",   "left_rear_steering_joint",   "left_rear_axle",
+      "right_rear_shock",  "right_rear_steering_joint",  "right_rear_axle"};
   // Ros Parameters
   double wheel_radius_{0.317};
 };
 
-
-int main(int argc, char** argv) {
+int main(int argc, char **argv) {
   ros::init(argc, argv, "easymile_ez10_wheel_state_publisher");
 
   WheelStatePublisher node;
