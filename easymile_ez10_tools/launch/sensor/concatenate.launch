@@ -1,0 +1,23 @@
+<launch>
+    <arg name="vehicle_id" default="vehicle_1" />
+
+    <!-- Concatenate Pointclouds -->
+    <!-- TODO concatenate four clouds -->
+    <!-- Right now: incompatible field types (6) vs (7) -->
+    <include file="$(find pointcloud_concatenate)/launch/concatenate_two_clouds.launch">
+        <arg name="name" value="concat_velodyne" />
+        <arg name="cloud_in1" value="velodyne_front/cloud" />
+        <arg name="cloud_in2" value="velodyne_rear/cloud" />
+        <arg name="cloud_out" value="velodyne/cloud" />
+        <arg name="target_frame" value="$(arg vehicle_id)/base_link" />
+    </include>
+
+    <include file="$(find pointcloud_concatenate)/launch/concatenate_two_clouds.launch">
+        <arg name="name" value="concat_longrange" />
+        <arg name="cloud_in1" value="sick_longrange_front/cloud" />
+        <arg name="cloud_in2" value="sick_longrange_rear/cloud" />
+        <arg name="cloud_out" value="longrange/cloud" />
+        <arg name="target_frame" value="$(arg vehicle_id)/base_link" />
+    </include>
+
+</launch>

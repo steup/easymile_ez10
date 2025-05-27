@@ -64,58 +64,12 @@
       <arg name="vehicle_id" value="$(arg vehicle_id)" />
     </include>
 
-    <!-- Concatenate Pointclouds -->
-    <!-- TODO concatenate four clouds -->
-    <!-- Right now: incompatible field types (6) vs (7) -->
-    <include file="$(find pointcloud_concatenate)/launch/concatenate_two_clouds.launch">
-      <arg name="name" value="concat_velodyne" />
-      <arg name="cloud_in1" value="velodyne_front/cloud" />
-      <arg name="cloud_in2" value="velodyne_rear/cloud" />
-      <arg name="cloud_out" value="velodyne/cloud" />
-      <arg name="target_frame" value="$(arg vehicle_id)/base_link" />
-    </include>
+    <!-- Cosmetic Code - makes for good visualizations: -->
+    <include file="$(dirname)/sensor/colorize.launch" />
 
-    <include file="$(find pointcloud_concatenate)/launch/concatenate_two_clouds.launch">
-      <arg name="name" value="concat_longrange" />
-      <arg name="cloud_in1" value="sick_longrange_front/cloud" />
-      <arg name="cloud_in2" value="sick_longrange_rear/cloud" />
-      <arg name="cloud_out" value="longrange/cloud" />
-      <arg name="target_frame" value="$(arg vehicle_id)/base_link" />
-    </include>
-
-    <!-- Colorize Pointclouds -->
-    <include file="$(find colorize_pointcloud)/launch/colorize_pointcloud.launch">
-      <arg name="name" value="colorize_velodyne_front" />
-      <arg name="cloud" value="velodyne_front/cloud" />
-      <arg name="camera" value="pylon_camera_node_front/camera_info" />
-      <arg name="image" value="pylon_camera_node_front/image_raw" />
-      <arg name="colorized" value="velodyne_front/color" />
-      <arg name="nodelet_manager" value="velodyne_front/nodelet_manager" />
-    </include>
-    <include file="$(find colorize_pointcloud)/launch/colorize_pointcloud.launch">
-      <arg name="name" value="colorize_velodyne_rear" />
-      <arg name="cloud" value="velodyne_rear/cloud" />
-      <arg name="camera" value="pylon_camera_node_rear/camera_info" />
-      <arg name="image" value="pylon_camera_node_rear/image_raw" />
-      <arg name="colorized" value="velodyne_rear/color" />
-      <arg name="nodelet_manager" value="velodyne_front/nodelet_manager" />
-    </include>
-
-    <include file="$(find colorize_pointcloud)/launch/colorize_pointcloud.launch">
-      <arg name="name" value="colorize_longrange_front" />
-      <arg name="cloud" value="sick_longrange_front/cloud" />
-      <arg name="camera" value="pylon_camera_node_front/camera_info" />
-      <arg name="image" value="pylon_camera_node_front/image_raw" />
-      <arg name="colorized" value="sick_longrange_front/color" />
-      <arg name="nodelet_manager" value="velodyne_front/nodelet_manager" />
-    </include>
-    <include file="$(find colorize_pointcloud)/launch/colorize_pointcloud.launch">
-      <arg name="name" value="colorize_longrange_rear" />
-      <arg name="cloud" value="sick_longrange_rear/cloud" />
-      <arg name="camera" value="pylon_camera_node_rear/camera_info" />
-      <arg name="image" value="pylon_camera_node_rear/image_raw" />
-      <arg name="colorized" value="sick_longrange_rear/color" />
-      <arg name="nodelet_manager" value="velodyne_front/nodelet_manager" />
+    <!-- Concatenate all pointclouds into one used for localization -->
+    <include file="$(dirname)/sensor/concatenate.launch">
+      <arg name="vehicle_id" value="$(arg vehicle_id)" />
     </include>
 
     <!-- TODO: add localization, .... -->
