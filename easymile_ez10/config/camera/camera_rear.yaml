@@ -1,16 +1,16 @@
 #  The tf frame under which the images were published
-camera_frame: vehicle_1/camera_front_optical_link
+camera_frame: vehicle_1/camera_rear_optical_link
 
 #  The DeviceUserID of the camera. If empty, the first camera found in the
 #  device list will be used
-device_user_id: "camera_front"
+device_user_id: "camera_rear"
 
 #  The CameraInfo URL (Uniform Resource Locator) where the optional intrinsic
 #  camera calibration parameters are stored. This URL string will be parsed
 #  from the ROS-CameraInfoManager:
 #  http://docs.ros.org/api/camera_info_manager/html/classcamera__info__manager_
 #  1_1CameraInfoManager.html#details
-camera_info_url: "package://easymile_ez10_tools/config/camera/intrinsics_front.yaml"
+camera_info_url: "package://easymile_ez10/config/camera/intrinsics_rear.yaml"
 
 #  The encoding of the pixels -- channel meaning, ordering, size
 #  taken from the list of strings in include/sensor_msgs/image_encodings.h

@@ -2,7 +2,7 @@
 <launch>
   <arg name="vehicle_id" />
 
-  <include file="$(find easymile_ez10_tools)/launch/nda/ez10.launch.xml" />
+  <include file="$(find easymile_ez10)/launch/nda/ez10.launch.xml" />
 
   <node machine="ez10" name="xsens_mti_node" pkg="xsens_mti_driver" type="xsens_mti_node"
     output="screen">

@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+
+<launch>
+  <arg name="sim_id" default="" />
+  <arg name="shuttle_id" default="" />
+  <node name="rviz" pkg="rviz" type="rviz" respawn="true"
+    args="-d $(find easymile_ez10)/config/ui/rviz/multi_shuttle.rviz"
+    if="$(eval arg('sim_id')=='' and arg('shuttle_id')=='')" />
+</launch>

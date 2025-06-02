@@ -3,7 +3,7 @@
   <arg name="vehicle_id" />
 
   <!-- Odometry is received via canbus from nda-pc - remotely start it here -->
-  <include file="$(find easymile_ez10_tools)/launch/nda/canbus.launch.xml" />
+  <include file="$(find easymile_ez10)/launch/nda/canbus.launch.xml" />
 
 
   <!-- New and (slightly) improved Odometry (uses higher refresh-rate can reader) -->

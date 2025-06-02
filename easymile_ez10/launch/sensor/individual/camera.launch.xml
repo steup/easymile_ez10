@@ -13,6 +13,6 @@
     <arg name="enable_status_publisher" default="false" />
     <arg name="enable_current_params_publisher" default="false" />
     <arg name="config_file"
-      default="$(find easymile_ez10_tools)/config/camera/camera_$(arg suffix).yaml" />
+      default="$(find easymile_ez10)/config/camera/camera_$(arg suffix).yaml" />
   </include>
 </launch>
