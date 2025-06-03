@@ -1,0 +1,6 @@
+<launch>
+    <arg name="config" default="$(find easymile_ez10_vis)/rviz/colorized.rviz" />
+
+    <include file="$(find easymile_ez10)/launch/shuttle.launch" />
+    <node pkg="rviz" type="rviz" name="rviz" args="-d $(arg config)" required="true" />
+</launch>
