@@ -12,14 +12,6 @@
     <param name="base_frame" value="$(arg vehicle_id)/base_footprint" />
   </node>
 
-  <!-- Kiss ICP Odometry -->
-  <!-- <node pkg="kiss_icp" type="odometry_node" name="kiss_icp_odometry">
-    <param name="publish_odom_tf" value="true" />
-    <param name="odom_frame" value="$(arg vehicle_id)/odom" />
-    <param name="base_frame" value="$(arg vehicle_id)/base_footprint" />
-    <remap from="pointcloud_topic" to="velodyne_front/cloud" />
-  </node> -->
-
   <!-- Read and publish wheel steering and rotation from canbus -->
   <node pkg="easymile_ez10_wheel_state_publisher"
     type="easymile_ez10_wheel_state_publisher_node"

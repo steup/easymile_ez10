@@ -19,12 +19,6 @@
       <arg name="vehicle_id" value="$(arg vehicle_id)" />
     </include>
 
-    <!-- Stand-In when we dont have an actual publisher reading from hardware / canbus. -->
-    <!-- Joint State Publisher: Publishes joint angles for movable joints. -->
-    <!-- Mostly wheels in our case {steering, dampening} joints). -->
-    <node pkg="joint_state_publisher" type="joint_state_publisher" name="joint_state_publisher"
-      unless="$(arg enable_odometry)" />
-
     <!-- Robot State Publisher (reads description + joint states) -> publishes tf tfree -->
     <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher">
       <param name="publish_frequency" value="50.0" />
@@ -40,6 +34,10 @@
     <include file="$(dirname)/sensor/odometry.launch" if="$(arg enable_odometry)">
       <arg name="vehicle_id" value="$(arg vehicle_id)" />
     </include>
+    <include file="$(dirname)/fake/faketry.launch" unless="$(arg enable_odometry)">
+      <arg name="vehicle_id" value="$(arg vehicle_id)" />
+    </include>
+
     <include file="$(dirname)/sensor/imu.launch" if="$(arg enable_imu)">
       <arg name="vehicle_id" value="$(arg vehicle_id)" />
     </include>

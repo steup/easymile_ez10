@@ -1,0 +1,27 @@
+<!-- Odometry creates a couple of crucial parts of the tf-tree and wheel state -->
+<!-- Hence, when we dont want to launch it, we need to replace these functions -->
+<launch>
+    <arg name="vehicle_id" default="" />
+    <!-- Since the usual odometry transform isnt static, using a tf2_ros static -->
+    <!-- transform here causes trouble when switching between the two. -->
+    <!-- Restart everything including the roscore for things to work as expected -->
+    <node pkg="tf2_ros" type="static_transform_publisher"
+        name="easymile_ez10_faketry"
+        args="0 0 0  0 0 0 1 $(arg vehicle_id)/odom $(arg vehicle_id)/base_footprint" />
+
+
+    <!-- Kiss ICP Odometry -->
+    <!-- <node pkg="kiss_icp" type=" odometry_node" name=" kiss_icp_odometry">
+        <param name=" publish_odom_tf" value=" true" />
+        <param name=" odom_frame" value=" $(arg vehicle_id)/ odom" />
+        <param name=" base_frame" value=" $(arg vehicle_id)/ base_footprint" />
+        <remap from=" pointcloud_topic" to=" velodyne_front/ cloud" />
+    </node> -->
+
+    <!-- Stand-In when we dont have an actual publisher reading from hardware / canbus. -->
+    <!-- Joint State Publisher: Publishes joint angles for movable joints. -->
+    <!-- Mostly wheels in our case {steering, dampening} joints). -->
+    <node
+        pkg="joint_state_publisher" type="joint_state_publisher" name="joint_state_publisher" />
+
+</launch>

@@ -9,7 +9,7 @@
         <arg name="cloud_in1" value="velodyne_front/cloud" />
         <arg name="cloud_in2" value="velodyne_rear/cloud" />
         <arg name="cloud_out" value="velodyne/cloud" />
-        <arg name="target_frame" value="$(arg vehicle_id)/base_link" />
+        <arg name="target_frame" value="$(arg vehicle_id)/odom" />
     </include>
 
     <include file="$(find pointcloud_concatenate)/launch/concatenate_two_clouds.launch">
@@ -17,7 +17,7 @@
         <arg name="cloud_in1" value="sick_longrange_front/cloud" />
         <arg name="cloud_in2" value="sick_longrange_rear/cloud" />
         <arg name="cloud_out" value="longrange/cloud" />
-        <arg name="target_frame" value="$(arg vehicle_id)/base_link" />
+        <arg name="target_frame" value="$(arg vehicle_id)/odom" />
     </include>
 
 </launch>
