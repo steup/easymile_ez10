@@ -335,14 +335,8 @@ Visualization Manager:
             TF: true
             Value: true
             Velodyne:
-              FrontCloud: true
-              FrontColor: true
-              FrontVelodyne: true
-              RearCloud: true
-              RearColor: true
-              RearVelodyne: true
+              "": true
               Value: true
-              VeloyneConcat: true
           Zoom Factor: 0.949999988079071
       Enabled: true
       Name: Camera
@@ -902,17 +896,17 @@ Visualization Manager:
         Value: false
       Field of View: 0.7853981852531433
       Focal Point:
-        X: 3.85367488861084
-        Y: 1.2297999858856201
-        Z: -3.6960318088531494
+        X: -0.8583559393882751
+        Y: -1.0647135972976685
+        Z: -2.260317325592041
       Focal Shape Fixed Size: true
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.5797972679138184
+      Pitch: 0.7497971057891846
       Target Frame: vehicle_1/base_link
-      Yaw: 3.7301878929138184
+      Yaw: 5.495194435119629
     Saved: ~
 Window Geometry:
   Displays:

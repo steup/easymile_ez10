@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.0.2)
-project(easymile_ez10_vis)
+project(easymile_ez10_demo)
 
 find_package(catkin REQUIRED)
 
@@ -15,7 +15,7 @@ find_package(catkin REQUIRED)
 catkin_package(
 
     # INCLUDE_DIRS include
-    # LIBRARIES easymile_ez10_visualization
+    # LIBRARIES easymile_ez10_demo
     # CATKIN_DEPENDS other_catkin_pkg
     # DEPENDS system_lib
 )
