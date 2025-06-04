@@ -1,30 +1,36 @@
-<?xml version="1.0"?>
+<!-- Main entry point into shuttle navigation -->
+<!-- Here we select one localization variant (featuring map-server and actual localization) -->
+<!-- And launch the move base to drive the shuttle around -->
 <launch>
-  <arg name="fake_loc" default="false"/>
-  <arg name="fake_imu" default="false"/>
-  <arg name="vehicle_id" default=""/>
-  <arg name="loc_type" default="hector"/>
-  <arg name="map" default=""/>
-  <arg name="tf_broadcast" default="true"/>
-  <arg name="ekf" default="false"/>
- 
-  <include file="$(find easymile_nav)/launch/move_base.launch">
-    <arg name="vehicle_id" value="$(arg vehicle_id)"/>
+  <arg name="vehicle_id" default="vehicle_1" />
+  <arg name="localization" default="pointcloud" />
+  <!-- NOTE: Provide commandline argument or switch comments -->
+  <!-- <arg name="localization" default="ros_localization" /> -->
+  <arg name="map_dir" default="$(find easymile_ez10_nav)/maps" />
+  <arg name="map_name" default="speicher/static-2-fused-0-1.pcd" />
+  <arg name="map_topic" default="/map/cloud" />
+  <arg name="grid_topic" default="/map/grid" />
+  <arg name="cloud_topic" default="velodyne/cloud" />
+  <arg name="nodelet_manager" default="velodyne_front/nodelet_manager" />
+
+  <!-- Start one (of potentially many) shuttles -->
+  <include file="$(find easymile_ez10)/launch/shuttle.launch">
+    <arg name="vehicle_id" value="$(arg vehicle_id)" />
   </include>
 
-  <include file="$(find easymile_nav)/launch/$(arg loc_type).launch">
-    <arg name="fake_loc" value="$(arg fake_loc)"/>
-    <arg name="fake_imu" value="$(arg fake_imu)"/>
-    <arg name="vehicle_id" value="$(arg vehicle_id)"/>
-    <arg name="map" value="$(arg map)"/>
-    <arg name="tf_broadcast" value="$(arg tf_broadcast)"/>
-    <arg name="ekf" value="$(arg ekf)"/>
+  <!-- Start one (of the available) localization variant -->
+  <include file="$(dirname)/$(arg localization).launch">
+    <arg name="vehicle_id" value="$(arg vehicle_id)" />
+    <arg name="map_dir" value="$(arg map_dir)" />
+    <arg name="map_name" value="$(arg map_name)" />
+    <arg name="map_topic" value="$(arg map_topic)" />
+    <arg name="grid_topic" value="$(arg grid_topic)" />
+    <arg name="cloud_topic" value="$(arg cloud_topic)" />
+    <arg name="nodelet_manager" value="$(arg nodelet_manager)" />
   </include>
-  <group ns="$(arg vehicle_id)">
-    <node name="move_base_sequence" pkg="move_base_sequence" type="server.py">
-      <param name="is_repeating" value="False"/>
-      <param name="abortion_behaviour" value="stop"/>
-    </node>
-  </group>
 
+  <!-- Start the move-base to drive the shuttle -->
+  <include file="$(dirname)/move_base.launch">
+    <arg name="vehicle_id" value="$(arg vehicle_id)" />
+  </include>
 </launch>

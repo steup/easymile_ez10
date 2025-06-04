@@ -4,8 +4,9 @@
   <version>0.0.0</version>
   <description>The easymile_ez10_nav package</description>
 
-  <maintainer email="konrad@todo.todo">konrad</maintainer>
-  <license>TODO</license>
+  <author email="konrad@todo.todo">konrad</author>
+  <maintainer email="adrian.koering@ovgu.de">Adrian Köring</maintainer>
+  <license>MIT</license>
 
   <buildtool_depend>catkin</buildtool_depend>
 </package>

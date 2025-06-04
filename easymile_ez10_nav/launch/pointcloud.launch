@@ -1,0 +1,31 @@
+<!-- This launchfile orchestrates and the 3d-localization stack -->
+<!-- Specifically, it launches a 5d map-server (3d pointcloud + 2d occupancy) -->
+<!-- And a ICP-based localization algorithm running with open3d on the GPU -->
+<launch>
+    <arg name="vehicle_id" default="" />
+    <arg name="map_dir" default="" />
+    <arg name="map_name" default="" />
+    <arg name="map_topic" default="/map/cloud" />
+    <arg name="grid_topic" default="/map/grid" />
+    <arg name="cloud_topic" default="" />
+    <arg name="nodelet_manager" default="" />
+
+    <!-- Start global map server  -->
+    <!-- 3d-Point-Cloud-Map as well as 2d-Map derived for navigation -->
+    <include file="$(find pointcloud_localization)/launch/map_server.launch">
+        <arg name="map_dir" value="$(arg map_dir)" />
+        <arg name="map_name" value="$(arg map_name)" />
+        <arg name="map_topic" value="$(arg map_topic)" />
+        <arg name="grid_topic" value="$(arg grid_topic)" />
+    </include>
+
+    <group ns="$(arg vehicle_id)">
+        <include file="$(find pointcloud_localization)/launch/pointcloud_localization.launch">
+            <!-- <arg name="vehicle_id" value="$(arg vehicle_id)" /> -->
+            <arg name="map_topic" value="$(arg map_topic)" />
+            <arg name="cloud_topic" value="$(arg cloud_topic)" />
+            <arg name="nodelet_manager" value="$(arg nodelet_manager)" />
+        </include>
+    </group>
+
+</launch>
