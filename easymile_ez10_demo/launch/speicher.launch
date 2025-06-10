@@ -1,11 +1,9 @@
 <launch>
-    <arg name="config" default="$(find easymile_ez10_vis)/rviz/speicher.rviz" />
+    <arg name="config" default="$(find easymile_ez10_demo)/rviz/speicher.rviz" />
 
-    <include file="$(find easymile_ez10)/launch/shuttle.launch" />
+    <include file="$(find easymile_ez10_nav)/launch/navigation.launch">
+        <arg name="enable_move_base" value="false" />
+    </include>
 
-    <!-- <include file="$(find easymile_ez10_nav)/launch/localization/open3d.launch" /> -->
-    <include file="$(find pointcloud_localization)/launch/map_server.launch" />
-    <node pkg="tf2_ros" type="static_transform_publisher" name="map_to_odom"
-        args="12.5 6 0 3.1 0 0 map vehicle_1/odom" />
     <node pkg="rviz" type="rviz" name="rviz" args="-d $(arg config)" required="true" />
 </launch>

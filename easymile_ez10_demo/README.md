@@ -5,7 +5,7 @@ This package containts rviz configs and launchfiles that start (components of) t
 ### Usage
 
 ```bash
-$ roslaunch easymile_ez10_vis colorized.launch
-$ roslaunch easymile_ez10_vis alllidar.launch
+$ roslaunch easymile_ez10_demo colorized.launch
+$ roslaunch easymile_ez10_demo alllidar.launch
 $ tbc
 ```
