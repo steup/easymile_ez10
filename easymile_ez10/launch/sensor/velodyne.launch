@@ -2,26 +2,30 @@
 <launch>
   <!-- Launch both of the shuttle's velodynes -->
   <arg name="vehicle_id" />
+  <arg name="manager" />
 
   <arg name="enable_velodyne_front" default="true" />
   <arg name="enable_velodyne_rear" default="true" />
   <arg name="egomotion_compensation_front" default="false" />
   <arg name="egomotion_compensation_rear" default="false" />
 
+  <group ns="velodyne">
+    <include file="$(dirname)/individual/velodyne.launch.xml" if="$(arg enable_velodyne_front)">
+      <arg name="vehicle_id" value="$(arg vehicle_id)" />
+      <arg name="manager" value="$(arg manager)" />
+      <arg name="suffix" value="front" />
+      <arg name="device_ip" value="192.168.5.27" />
+      <arg name="port" default="15000" />
+      <arg name="egomotion_compensation" value="$(arg egomotion_compensation_front)" />
+    </include>
 
-  <include file="$(dirname)/individual/velodyne.launch.xml" if="$(arg enable_velodyne_front)">
-    <arg name="suffix" value="front" />
-    <arg name="device_ip" value="192.168.5.27" />
-    <arg name="port" default="15000" />
-    <arg name="vehicle_id" value="$(arg vehicle_id)" />
-    <arg name="egomotion_compensation" value="$(arg egomotion_compensation_front)" />
-  </include>
-
-  <include file="$(dirname)/individual/velodyne.launch.xml" if="$(arg enable_velodyne_rear)">
-    <arg name="suffix" value="rear" />
-    <arg name="device_ip" value="192.168.5.28" />
-    <arg name="port" default="16000" />
-    <arg name="vehicle_id" value="$(arg vehicle_id)" />
-    <arg name="egomotion_compensation" value="$(arg egomotion_compensation_rear)" />
-  </include>
+    <include file="$(dirname)/individual/velodyne.launch.xml" if="$(arg enable_velodyne_rear)">
+      <arg name="vehicle_id" value="$(arg vehicle_id)" />
+      <arg name="manager" value="$(arg manager)" />
+      <arg name="suffix" value="rear" />
+      <arg name="device_ip" value="192.168.5.28" />
+      <arg name="port" default="16000" />
+      <arg name="egomotion_compensation" value="$(arg egomotion_compensation_rear)" />
+    </include>
+  </group>
 </launch>
