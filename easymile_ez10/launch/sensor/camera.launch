@@ -4,13 +4,15 @@
   <arg name="enable_front_camera" default="true" />
   <arg name="enable_rear_camera" default="true" />
 
-  <!-- Front Camera -->
-  <include file="$(dirname)/individual/camera.launch.xml" if="$(arg enable_front_camera)">
-    <arg name="suffix" value="front" />
-  </include>
+  <group ns="front" if="$(arg enable_front_camera)">
+    <include file="$(dirname)/individual/camera.launch.xml">
+      <arg name="suffix" value="front" />
+    </include>
+  </group>
 
-  <!-- Rear Camera -->
-  <include file="$(dirname)/individual/camera.launch.xml" if="$(arg enable_front_camera)">
-    <arg name="suffix" value="rear" />
-  </include>
+  <group ns="rear" if="$(arg enable_rear_camera)">
+    <include file="$(dirname)/individual/camera.launch.xml">
+      <arg name="suffix" value="rear" />
+    </include>
+  </group>
 </launch>

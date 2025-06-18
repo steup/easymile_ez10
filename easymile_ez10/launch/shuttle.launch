@@ -6,10 +6,10 @@
   <arg name="enable_odometry" default="true" />
   <arg name="enable_imu" default="false" />
   <arg name="enable_gps" default="false" />
-  <arg name="enable_camera" default="false" />
+  <arg name="enable_camera" default="true" />
   <arg name="enable_velodyne" default="true" />
-  <arg name="enable_safety" default="false" />
-  <arg name="enable_longrange" default="false" />
+  <arg name="enable_safety" default="true" />
+  <arg name="enable_longrange" default="true" />
 
   <group ns="$(arg vehicle_id)">
 
@@ -60,12 +60,10 @@
 
     <include file="$(dirname)/sensor/safety.launch" if="$(arg enable_safety)">
       <arg name="vehicle_id" value="$(arg vehicle_id)" />
-      <arg name="manager" value="/$(arg vehicle_id)/sensor_manager" />
     </include>
 
     <include file="$(dirname)/sensor/longrange.launch" if="$(arg enable_longrange)">
       <arg name="vehicle_id" value="$(arg vehicle_id)" />
-      <arg name="manager" value="/$(arg vehicle_id)/sensor_manager" />
     </include>
 
     <!-- Cosmetic Code - makes for good visualizations: -->

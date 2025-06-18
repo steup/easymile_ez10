@@ -9,8 +9,8 @@
   <arg name="egomotion_compensation_front" default="false" />
   <arg name="egomotion_compensation_rear" default="false" />
 
-  <group ns="velodyne">
-    <include file="$(dirname)/individual/velodyne.launch.xml" if="$(arg enable_velodyne_front)">
+  <group ns="front" if="$(arg enable_velodyne_front)">
+    <include file="$(dirname)/individual/velodyne.launch.xml">
       <arg name="vehicle_id" value="$(arg vehicle_id)" />
       <arg name="manager" value="$(arg manager)" />
       <arg name="suffix" value="front" />
@@ -18,8 +18,10 @@
       <arg name="port" default="15000" />
       <arg name="egomotion_compensation" value="$(arg egomotion_compensation_front)" />
     </include>
+  </group>
 
-    <include file="$(dirname)/individual/velodyne.launch.xml" if="$(arg enable_velodyne_rear)">
+  <group ns="rear" if="$(arg enable_velodyne_rear)">
+    <include file="$(dirname)/individual/velodyne.launch.xml">
       <arg name="vehicle_id" value="$(arg vehicle_id)" />
       <arg name="manager" value="$(arg manager)" />
       <arg name="suffix" value="rear" />

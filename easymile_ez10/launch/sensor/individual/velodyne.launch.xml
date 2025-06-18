@@ -23,9 +23,9 @@
   <arg name="timestamp_first_packet" default="false" />
   <arg name="organize_cloud" default="false" />
 
-  <group ns="$(arg suffix)">
+  <group ns="velodyne">
     <!-- Velodyne Driver connects to the Device and publishes Packets -->
-    <node pkg="nodelet" type="nodelet" name="velodyne_$(arg suffix)_driver"
+    <node pkg="nodelet" type="nodelet" name="driver"
       args="load velodyne_driver/DriverNodelet $(arg manager)">
       <param name="device_ip" value="$(arg device_ip)" />
       <param name="frame_id" value="$(arg vehicle_id)/$(arg frame_id)" />
@@ -45,7 +45,7 @@
     <!-- Additionally, we can transform this cloud into a fixed frame to remove egomotion -->
     <!-- Start this node directly s.t. we can remap the velodyne points topic -->
     <!-- (for improved consistency with sick laser scanners) -->
-    <node pkg="nodelet" type="nodelet" name="velodyne_$(arg suffix)_transform"
+    <node pkg="nodelet" type="nodelet" name="transform"
       args="load velodyne_pointcloud/TransformNodelet $(arg manager)">
       <param name="model" value="$(arg model)" />
       <param name="calibration" value="$(arg calibration)" />

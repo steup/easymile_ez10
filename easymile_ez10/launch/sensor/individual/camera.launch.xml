@@ -4,11 +4,11 @@
 
   <param name="pylon_camera_node_$(arg suffix)/image_raw/compressed/jpeg_quality" value="95" />
   <include file="$(find pylon_camera)/launch/pylon_camera_node.launch">
-    <arg name="node_name" default="pylon_camera_node_$(arg suffix)" />
+    <arg name="node_name" default="pylon_camera" />
     <arg name="respawn" default="false" />
     <arg name="debug" default="false" />
     <arg name="mtu_size" default="9000" />
-    <!-- startup_user_set not supported by official driver -->
+    <!-- Define a user-set with desired settings: eg auto-exposure -->
     <arg name="startup_user_set" default="UserSet1" />
     <arg name="enable_status_publisher" default="false" />
     <arg name="enable_current_params_publisher" default="false" />

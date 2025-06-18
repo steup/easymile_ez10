@@ -19,7 +19,7 @@
 
   <!-- Sick Safety Lidar -->
   <xacro:macro name="sick_safety" params="suffix">
-    <xacro:include filename="$(find sick_scan_xd)/urdf/sick_lms1xx.urdf.xacro" />
+    <xacro:include filename="$(find sick_scan)/urdf/sick_lms1xx.urdf.xacro" />
     <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/utils.xacro" />
     <xacro:property name="name" value="sick_safety_${suffix}" />
 

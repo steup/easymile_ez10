@@ -1,14 +1,13 @@
 <?xml version="1.0"?>
 <launch>
   <arg name="suffix" />
-  <arg name="hostname" />
+  <arg name="device_ip" />
   <arg name="vehicle_id" />
 
-  <group ns="sick_longrange_$(arg suffix)">
-
-    <node pkg="sick_ldmrs_driver" type="sick_ldmrs_node" name="sick_ldmrs_$(arg suffix)">
-      <param name="hostname" type="str" value="$(arg hostname)" />
-      <param name="frame_id" type="str" value="$(arg vehicle_id)/sick_longrange_$(arg suffix)_laser" />
+  <group ns="longrange">
+    <node pkg="sick_ldmrs_driver" type="sick_ldmrs_node" name="sick_ldmrs">
+      <param name="hostname" type="str" value="$(arg device_ip)" />
+      <param name="frame_id" type="str" value="$(arg vehicle_id)/sick_longrange_$(arg suffix)" />
       <!-- param name="start_angle" type="double" value="0.872664625997" />
       <param name="end_angle" type="double" value="-1.0471975512" />
       <param name="scan_frequency" type="int" value="2" />
