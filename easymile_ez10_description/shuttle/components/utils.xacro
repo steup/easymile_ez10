@@ -6,10 +6,21 @@
      <xacro:macro name="calibration_origin">
           <origin
                xyz="${calib[name]['position']['x']}
-               ${calib[name]['position']['y']}
-               ${calib[name]['position']['z']}"
-               rpy="${calib[name]['orientation']['r']} 
-               ${calib[name]['orientation']['p']}
-               ${calib[name]['orientation']['y']}" />
+                    ${calib[name]['position']['y']}
+                    ${calib[name]['position']['z']}"
+               rpy="${calib[name]['orientation']['r']}
+                    ${calib[name]['orientation']['p']}
+                    ${calib[name]['orientation']['y']}" />
+     </xacro:macro>
+
+     <!-- The macro above only receives a single xacro-expansion pass.
+          This works well enough if all we do is inserting numbers, but
+          when we want to insert easy to use expressions like ${radians(180)},
+          another expansion pass becomes necessary before a number is yielded.
+          This pass is executed - for example - by :insert_block. Hence, we 
+          need this layer of indirection, when the sensor macro doesnt itself
+          take the origin of the mountpoint via :insert_block -->
+     <xacro:macro name="insert_calibration_origin" params="*origin">
+          <xacro:insert_block name="origin" />
      </xacro:macro>
 </robot>

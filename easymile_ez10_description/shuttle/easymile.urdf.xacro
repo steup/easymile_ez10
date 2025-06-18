@@ -31,8 +31,6 @@ Gazebo Requirements:
     filename="$(find easymile_ez10_description)/shuttle/components/sensors/camera.urdf.xacro" />
   <xacro:include
     filename="$(find easymile_ez10_description)/shuttle/components/sensors/motion.urdf.xacro" />
-  <xacro:include
-    filename="$(find easymile_ez10_description)/shuttle/components/sensors/motion.urdf.xacro" />
 
   <!-- xSense IMU -->
   <xacro:include
