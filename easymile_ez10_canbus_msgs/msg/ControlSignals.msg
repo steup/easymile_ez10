@@ -1,8 +1,13 @@
-# Copy of Signals written to Canbus
-int16 acc
-int16 velo
-int16 fsteer
-int16 rsteer
-int8 lights
-int8 eStop
-int8 assc
+# Toggle internal state of vehicle with gamepad buttons
+bool door
+bool brake
+bool blink_left
+bool blink_right
+bool hazard    # warnblinker
+bool highbeam    # lights
+bool flashlight
+bool stop_ack
+bool emergency_stop
+bool rearm
+bool horn    
+bool safety    # toggle safety chain in auto
