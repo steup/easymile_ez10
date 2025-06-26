@@ -118,7 +118,7 @@ sick_longrange_front:
     z:  2.8
   orientation:
     r: 0
-    p: 0
+    p: ${radians(358)}
     y: ${radians(2)}
 
 sick_longrange_rear:
@@ -130,7 +130,7 @@ sick_longrange_rear:
     z:  2.8
   orientation:
     r: 0
-    p: 0
+    p: ${radians(358)}
     y: ${radians(180+2)}
 
 ## Basler Camera

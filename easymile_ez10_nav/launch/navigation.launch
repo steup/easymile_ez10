@@ -3,7 +3,7 @@
   <arg name="fake_loc" default="false"/>
   <arg name="fake_imu" default="false"/>
   <arg name="vehicle_id" default=""/>
-  <arg name="loc_type" default="hector"/>
+  <arg name="loc_type" default="gmapping"/>
   <arg name="map" default=""/>
   <arg name="tf_broadcast" default="true"/>
   <arg name="ekf" default="false"/>

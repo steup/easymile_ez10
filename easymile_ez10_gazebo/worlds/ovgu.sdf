@@ -1,0 +1,3107 @@
+<?xml version='1.0' encoding='ASCII'?>
+<sdf version="1.5">
+  <world name="default">
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <latitude_deg>52.138124</latitude_deg>
+      <longitude_deg>11.638985</longitude_deg>
+      <elevation>0.0</elevation>
+      <heading_deg>0</heading_deg>
+    </spherical_coordinates>
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/sun</uri>
+    </include>
+    <model name="ground_plane">
+      <static>true</static>
+      <pose>197.002197 -317.732755 0 0 0 0</pose>
+      <link name="ground_plane">
+        <collision name="ground_plane">
+          <surface>
+            <friction>
+              <ode>
+                <mu>100</mu>
+                <mu2>50</mu2>
+              </ode>
+            </friction>
+          </surface>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>394.004395 635.465511</size>
+            </plane>
+          </geometry>
+        </collision>
+        <visual name="ground_plane">
+          <cast_shadows>false</cast_shadows>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>394.004395 635.465511</size>
+            </plane>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_25937647">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_25937647">
+        <collision name="office_building_25937647">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>197.842425 -611.659780</point>
+              <point>136.684276 -604.003407</point>
+              <point>137.284146 -599.212527</point>
+              <point>137.761828 -595.431691</point>
+              <point>141.316730 -567.007198</point>
+              <point>147.154548 -567.736751</point>
+              <point>155.494288 -568.786766</point>
+              <point>164.412250 -569.904956</point>
+              <point>197.704492 -574.070850</point>
+              <point>202.474824 -574.670846</point>
+              <point>197.842425 -611.659780</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_25937647">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>197.842425 -611.659780</point>
+              <point>136.684276 -604.003407</point>
+              <point>137.284146 -599.212527</point>
+              <point>137.761828 -595.431691</point>
+              <point>141.316730 -567.007198</point>
+              <point>147.154548 -567.736751</point>
+              <point>155.494288 -568.786766</point>
+              <point>164.412250 -569.904956</point>
+              <point>197.704492 -574.070850</point>
+              <point>202.474824 -574.670846</point>
+              <point>197.842425 -611.659780</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="Vilfredo-Pareto-Geb&#228;ude (G22)">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="Vilfredo-Pareto-Geb&#228;ude (G22)">
+        <collision name="Vilfredo-Pareto-Geb&#228;ude (G22)">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>329.079216 -445.855325</point>
+              <point>327.224353 -468.518823</point>
+              <point>313.758539 -467.373620</point>
+              <point>314.691460 -455.396945</point>
+              <point>313.323550 -453.076819</point>
+              <point>287.415090 -452.615137</point>
+              <point>287.259817 -456.975881</point>
+              <point>264.498215 -456.964333</point>
+              <point>264.475601 -452.883382</point>
+              <point>239.667965 -452.366999</point>
+              <point>232.162962 -459.478688</point>
+              <point>239.302398 -467.182740</point>
+              <point>306.664916 -473.830056</point>
+              <point>326.657953 -475.800352</point>
+              <point>332.351182 -476.311623</point>
+              <point>331.296030 -488.622660</point>
+              <point>233.521351 -478.593646</point>
+              <point>225.614599 -470.323250</point>
+              <point>205.553087 -449.353723</point>
+              <point>207.109693 -447.988698</point>
+              <point>215.081744 -441.027086</point>
+              <point>229.405053 -456.496688</point>
+              <point>231.384150 -454.619801</point>
+              <point>234.619640 -451.541710</point>
+              <point>234.908004 -443.311486</point>
+              <point>269.500830 -444.250147</point>
+              <point>275.883434 -444.420182</point>
+              <point>278.151816 -444.481398</point>
+              <point>288.270578 -444.753462</point>
+              <point>317.070134 -445.528841</point>
+              <point>329.079216 -445.855325</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="Vilfredo-Pareto-Geb&#228;ude (G22)">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>329.079216 -445.855325</point>
+              <point>327.224353 -468.518823</point>
+              <point>313.758539 -467.373620</point>
+              <point>314.691460 -455.396945</point>
+              <point>313.323550 -453.076819</point>
+              <point>287.415090 -452.615137</point>
+              <point>287.259817 -456.975881</point>
+              <point>264.498215 -456.964333</point>
+              <point>264.475601 -452.883382</point>
+              <point>239.667965 -452.366999</point>
+              <point>232.162962 -459.478688</point>
+              <point>239.302398 -467.182740</point>
+              <point>306.664916 -473.830056</point>
+              <point>326.657953 -475.800352</point>
+              <point>332.351182 -476.311623</point>
+              <point>331.296030 -488.622660</point>
+              <point>233.521351 -478.593646</point>
+              <point>225.614599 -470.323250</point>
+              <point>205.553087 -449.353723</point>
+              <point>207.109693 -447.988698</point>
+              <point>215.081744 -441.027086</point>
+              <point>229.405053 -456.496688</point>
+              <point>231.384150 -454.619801</point>
+              <point>234.619640 -451.541710</point>
+              <point>234.908004 -443.311486</point>
+              <point>269.500830 -444.250147</point>
+              <point>275.883434 -444.420182</point>
+              <point>278.151816 -444.481398</point>
+              <point>288.270578 -444.753462</point>
+              <point>317.070134 -445.528841</point>
+              <point>329.079216 -445.855325</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_30838607">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_30838607">
+        <collision name="office_building_30838607">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>107.449033 -116.733961</point>
+              <point>102.779857 -153.730002</point>
+              <point>97.821940 -193.060125</point>
+              <point>99.234131 -193.455895</point>
+              <point>115.268510 -195.256947</point>
+              <point>130.457813 -197.174039</point>
+              <point>131.313747 -190.356310</point>
+              <point>119.593745 -188.875836</point>
+              <point>121.550209 -173.384073</point>
+              <point>123.673471 -156.534235</point>
+              <point>127.997987 -122.158973</point>
+              <point>120.625740 -121.231018</point>
+              <point>117.167567 -120.794332</point>
+              <point>117.512204 -118.009912</point>
+              <point>107.449033 -116.733961</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_30838607">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>107.449033 -116.733961</point>
+              <point>102.779857 -153.730002</point>
+              <point>97.821940 -193.060125</point>
+              <point>99.234131 -193.455895</point>
+              <point>115.268510 -195.256947</point>
+              <point>130.457813 -197.174039</point>
+              <point>131.313747 -190.356310</point>
+              <point>119.593745 -188.875836</point>
+              <point>121.550209 -173.384073</point>
+              <point>123.673471 -156.534235</point>
+              <point>127.997987 -122.158973</point>
+              <point>120.625740 -121.231018</point>
+              <point>117.167567 -120.794332</point>
+              <point>117.512204 -118.009912</point>
+              <point>107.449033 -116.733961</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_30838608">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_30838608">
+        <collision name="office_building_30838608">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>130.457813 -197.174039</point>
+              <point>115.268510 -195.256947</point>
+              <point>98.573686 -322.549377</point>
+              <point>97.095546 -333.898727</point>
+              <point>112.251548 -335.883648</point>
+              <point>114.185363 -321.149329</point>
+              <point>121.254161 -267.296481</point>
+              <point>128.390240 -212.931945</point>
+              <point>130.457813 -197.174039</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_30838608">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>130.457813 -197.174039</point>
+              <point>115.268510 -195.256947</point>
+              <point>98.573686 -322.549377</point>
+              <point>97.095546 -333.898727</point>
+              <point>112.251548 -335.883648</point>
+              <point>114.185363 -321.149329</point>
+              <point>121.254161 -267.296481</point>
+              <point>128.390240 -212.931945</point>
+              <point>130.457813 -197.174039</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_30838610">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_30838610">
+        <collision name="office_building_30838610">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>200.769108 -256.994135</point>
+              <point>188.615418 -255.363724</point>
+              <point>189.404605 -249.542437</point>
+              <point>187.547638 -249.296851</point>
+              <point>192.349587 -213.536570</point>
+              <point>194.728429 -195.868014</point>
+              <point>195.862623 -196.018106</point>
+              <point>209.172727 -197.812400</point>
+              <point>207.549778 -209.891677</point>
+              <point>204.547498 -209.495988</point>
+              <point>203.524834 -217.139381</point>
+              <point>199.901138 -244.157437</point>
+              <point>201.179888 -244.327985</point>
+              <point>202.458638 -244.498532</point>
+              <point>200.769108 -256.994135</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_30838610">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>200.769108 -256.994135</point>
+              <point>188.615418 -255.363724</point>
+              <point>189.404605 -249.542437</point>
+              <point>187.547638 -249.296851</point>
+              <point>192.349587 -213.536570</point>
+              <point>194.728429 -195.868014</point>
+              <point>195.862623 -196.018106</point>
+              <point>209.172727 -197.812400</point>
+              <point>207.549778 -209.891677</point>
+              <point>204.547498 -209.495988</point>
+              <point>203.524834 -217.139381</point>
+              <point>199.901138 -244.157437</point>
+              <point>201.179888 -244.327985</point>
+              <point>202.458638 -244.498532</point>
+              <point>200.769108 -256.994135</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_30838612">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_30838612">
+        <collision name="office_building_30838612">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>78.452966 -398.911046</point>
+              <point>91.629705 -400.643427</point>
+              <point>160.048644 -409.216263</point>
+              <point>161.693261 -396.079008</point>
+              <point>131.926061 -392.082221</point>
+              <point>93.452242 -387.321716</point>
+              <point>94.130132 -382.189586</point>
+              <point>97.930894 -353.867348</point>
+              <point>84.743065 -352.312285</point>
+              <point>78.452966 -398.911046</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_30838612">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>78.452966 -398.911046</point>
+              <point>91.629705 -400.643427</point>
+              <point>160.048644 -409.216263</point>
+              <point>161.693261 -396.079008</point>
+              <point>131.926061 -392.082221</point>
+              <point>93.452242 -387.321716</point>
+              <point>94.130132 -382.189586</point>
+              <point>97.930894 -353.867348</point>
+              <point>84.743065 -352.312285</point>
+              <point>78.452966 -398.911046</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_30838615">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_30838615">
+        <collision name="office_building_30838615">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>256.442029 -390.666548</point>
+              <point>233.113155 -388.402695</point>
+              <point>232.768448 -388.368600</point>
+              <point>230.835109 -406.480661</point>
+              <point>231.313251 -406.521568</point>
+              <point>235.783334 -407.094449</point>
+              <point>240.798278 -407.728703</point>
+              <point>253.997254 -409.413231</point>
+              <point>256.442029 -390.666548</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_30838615">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>256.442029 -390.666548</point>
+              <point>233.113155 -388.402695</point>
+              <point>232.768448 -388.368600</point>
+              <point>230.835109 -406.480661</point>
+              <point>231.313251 -406.521568</point>
+              <point>235.783334 -407.094449</point>
+              <point>240.798278 -407.728703</point>
+              <point>253.997254 -409.413231</point>
+              <point>256.442029 -390.666548</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="G12">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="G12">
+        <collision name="G12">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>254.740343 -196.172736</point>
+              <point>243.187128 -194.596765</point>
+              <point>224.539639 -192.045176</point>
+              <point>223.194572 -201.906475</point>
+              <point>225.551918 -202.227125</point>
+              <point>224.807138 -207.679843</point>
+              <point>224.373613 -210.880501</point>
+              <point>223.995669 -213.658044</point>
+              <point>219.649419 -245.405328</point>
+              <point>219.249262 -248.326190</point>
+              <point>218.949148 -250.550959</point>
+              <point>218.037691 -257.211619</point>
+              <point>215.624744 -256.884173</point>
+              <point>214.268689 -266.772806</point>
+              <point>243.401976 -270.756666</point>
+              <point>244.780252 -260.677007</point>
+              <point>252.338908 -205.440301</point>
+              <point>253.450864 -205.590391</point>
+              <point>253.539793 -204.942074</point>
+              <point>253.884394 -202.444348</point>
+              <point>254.740343 -196.172736</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="G12">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>254.740343 -196.172736</point>
+              <point>243.187128 -194.596765</point>
+              <point>224.539639 -192.045176</point>
+              <point>223.194572 -201.906475</point>
+              <point>225.551918 -202.227125</point>
+              <point>224.807138 -207.679843</point>
+              <point>224.373613 -210.880501</point>
+              <point>223.995669 -213.658044</point>
+              <point>219.649419 -245.405328</point>
+              <point>219.249262 -248.326190</point>
+              <point>218.949148 -250.550959</point>
+              <point>218.037691 -257.211619</point>
+              <point>215.624744 -256.884173</point>
+              <point>214.268689 -266.772806</point>
+              <point>243.401976 -270.756666</point>
+              <point>244.780252 -260.677007</point>
+              <point>252.338908 -205.440301</point>
+              <point>253.450864 -205.590391</point>
+              <point>253.539793 -204.942074</point>
+              <point>253.884394 -202.444348</point>
+              <point>254.740343 -196.172736</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_30838617">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_30838617">
+        <collision name="office_building_30838617">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>215.953236 -124.668184</point>
+              <point>214.130009 -138.583191</point>
+              <point>212.740382 -149.222480</point>
+              <point>211.083615 -150.457748</point>
+              <point>208.092461 -150.109794</point>
+              <point>195.438434 -148.649749</point>
+              <point>193.726026 -148.451892</point>
+              <point>192.480639 -148.308616</point>
+              <point>187.298937 -147.708221</point>
+              <point>182.395224 -147.141938</point>
+              <point>183.884848 -133.452054</point>
+              <point>184.318408 -129.678123</point>
+              <point>188.977489 -130.203483</point>
+              <point>188.377180 -135.533387</point>
+              <point>198.985213 -136.877508</point>
+              <point>200.163923 -138.474391</point>
+              <point>202.265512 -138.651767</point>
+              <point>203.455016 -128.196723</point>
+              <point>203.988740 -127.732649</point>
+              <point>203.176995 -126.879617</point>
+              <point>201.964995 -127.828243</point>
+              <point>193.302885 -126.866221</point>
+              <point>193.847618 -121.986738</point>
+              <point>215.953236 -124.668184</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_30838617">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>215.953236 -124.668184</point>
+              <point>214.130009 -138.583191</point>
+              <point>212.740382 -149.222480</point>
+              <point>211.083615 -150.457748</point>
+              <point>208.092461 -150.109794</point>
+              <point>195.438434 -148.649749</point>
+              <point>193.726026 -148.451892</point>
+              <point>192.480639 -148.308616</point>
+              <point>187.298937 -147.708221</point>
+              <point>182.395224 -147.141938</point>
+              <point>183.884848 -133.452054</point>
+              <point>184.318408 -129.678123</point>
+              <point>188.977489 -130.203483</point>
+              <point>188.377180 -135.533387</point>
+              <point>198.985213 -136.877508</point>
+              <point>200.163923 -138.474391</point>
+              <point>202.265512 -138.651767</point>
+              <point>203.455016 -128.196723</point>
+              <point>203.988740 -127.732649</point>
+              <point>203.176995 -126.879617</point>
+              <point>201.964995 -127.828243</point>
+              <point>193.302885 -126.866221</point>
+              <point>193.847618 -121.986738</point>
+              <point>215.953236 -124.668184</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_30838618">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_30838618">
+        <collision name="office_building_30838618">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>182.395224 -147.141938</point>
+              <point>172.665636 -146.077611</point>
+              <point>171.042185 -145.900223</point>
+              <point>168.918355 -145.668253</point>
+              <point>156.720233 -144.331013</point>
+              <point>158.498902 -127.979503</point>
+              <point>171.408670 -129.391834</point>
+              <point>171.275268 -130.620241</point>
+              <point>174.110747 -130.927267</point>
+              <point>175.534085 -132.537801</point>
+              <point>183.884848 -133.452054</point>
+              <point>182.395224 -147.141938</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_30838618">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>182.395224 -147.141938</point>
+              <point>172.665636 -146.077611</point>
+              <point>171.042185 -145.900223</point>
+              <point>168.918355 -145.668253</point>
+              <point>156.720233 -144.331013</point>
+              <point>158.498902 -127.979503</point>
+              <point>171.408670 -129.391834</point>
+              <point>171.275268 -130.620241</point>
+              <point>174.110747 -130.927267</point>
+              <point>175.534085 -132.537801</point>
+              <point>183.884848 -133.452054</point>
+              <point>182.395224 -147.141938</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_30838619">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_30838619">
+        <collision name="office_building_30838619">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>232.722239 -153.446169</point>
+              <point>234.612102 -138.139034</point>
+              <point>244.141541 -139.319383</point>
+              <point>244.608455 -135.559145</point>
+              <point>247.588489 -135.934404</point>
+              <point>250.735316 -136.316481</point>
+              <point>250.279522 -140.083538</point>
+              <point>269.872137 -142.498796</point>
+              <point>270.294581 -139.107093</point>
+              <point>273.552604 -139.509636</point>
+              <point>276.254650 -139.843952</point>
+              <point>275.821091 -143.385786</point>
+              <point>285.483965 -144.572936</point>
+              <point>283.560770 -160.105120</point>
+              <point>274.353794 -158.972580</point>
+              <point>274.187045 -160.330625</point>
+              <point>271.129173 -159.955386</point>
+              <point>268.071300 -159.573323</point>
+              <point>268.260284 -158.085613</point>
+              <point>248.634302 -155.663592</point>
+              <point>248.478669 -156.926103</point>
+              <point>245.365199 -156.537213</point>
+              <point>242.262848 -156.155147</point>
+              <point>242.451833 -154.646956</point>
+              <point>232.722239 -153.446169</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_30838619">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>232.722239 -153.446169</point>
+              <point>234.612102 -138.139034</point>
+              <point>244.141541 -139.319383</point>
+              <point>244.608455 -135.559145</point>
+              <point>247.588489 -135.934404</point>
+              <point>250.735316 -136.316481</point>
+              <point>250.279522 -140.083538</point>
+              <point>269.872137 -142.498796</point>
+              <point>270.294581 -139.107093</point>
+              <point>273.552604 -139.509636</point>
+              <point>276.254650 -139.843952</point>
+              <point>275.821091 -143.385786</point>
+              <point>285.483965 -144.572936</point>
+              <point>283.560770 -160.105120</point>
+              <point>274.353794 -158.972580</point>
+              <point>274.187045 -160.330625</point>
+              <point>271.129173 -159.955386</point>
+              <point>268.071300 -159.573323</point>
+              <point>268.260284 -158.085613</point>
+              <point>248.634302 -155.663592</point>
+              <point>248.478669 -156.926103</point>
+              <point>245.365199 -156.537213</point>
+              <point>242.262848 -156.155147</point>
+              <point>242.451833 -154.646956</point>
+              <point>232.722239 -153.446169</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_30838882">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_30838882">
+        <collision name="office_building_30838882">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>294.635837 -161.694822</point>
+              <point>295.147159 -156.269492</point>
+              <point>294.168640 -156.160335</point>
+              <point>293.190122 -156.051177</point>
+              <point>293.712631 -152.625364</point>
+              <point>295.480636 -152.823214</point>
+              <point>295.780756 -149.315518</point>
+              <point>311.437045 -150.754967</point>
+              <point>310.303249 -163.134232</point>
+              <point>294.635837 -161.694822</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_30838882">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>294.635837 -161.694822</point>
+              <point>295.147159 -156.269492</point>
+              <point>294.168640 -156.160335</point>
+              <point>293.190122 -156.051177</point>
+              <point>293.712631 -152.625364</point>
+              <point>295.480636 -152.823214</point>
+              <point>295.780756 -149.315518</point>
+              <point>311.437045 -150.754967</point>
+              <point>310.303249 -163.134232</point>
+              <point>294.635837 -161.694822</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_30838883">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_30838883">
+        <collision name="office_building_30838883">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>328.462155 -185.162305</point>
+              <point>343.662563 -186.785902</point>
+              <point>353.745384 -97.695427</point>
+              <point>339.234417 -96.228503</point>
+              <point>338.834180 -99.524616</point>
+              <point>336.977557 -114.858710</point>
+              <point>328.462155 -185.162305</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_30838883">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>328.462155 -185.162305</point>
+              <point>343.662563 -186.785902</point>
+              <point>353.745384 -97.695427</point>
+              <point>339.234417 -96.228503</point>
+              <point>338.834180 -99.524616</point>
+              <point>336.977557 -114.858710</point>
+              <point>328.462155 -185.162305</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_30838885">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_30838885">
+        <collision name="office_building_30838885">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>338.834180 -99.524616</point>
+              <point>292.854981 -94.543803</point>
+              <point>280.979338 -93.261059</point>
+              <point>279.300610 -108.711340</point>
+              <point>290.709236 -109.925815</point>
+              <point>336.977557 -114.858710</point>
+              <point>338.834180 -99.524616</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_30838885">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>338.834180 -99.524616</point>
+              <point>292.854981 -94.543803</point>
+              <point>280.979338 -93.261059</point>
+              <point>279.300610 -108.711340</point>
+              <point>290.709236 -109.925815</point>
+              <point>336.977557 -114.858710</point>
+              <point>338.834180 -99.524616</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_30838889">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_30838889">
+        <collision name="office_building_30838889">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>334.127666 -301.051330</point>
+              <point>332.137262 -300.812602</point>
+              <point>318.827132 -299.202885</point>
+              <point>317.037802 -313.881983</point>
+              <point>307.808552 -312.763387</point>
+              <point>306.329649 -312.586049</point>
+              <point>283.545635 -309.837291</point>
+              <point>281.322923 -328.256249</point>
+              <point>314.815106 -332.307643</point>
+              <point>312.414606 -351.306571</point>
+              <point>278.088427 -346.975564</point>
+              <point>275.788005 -365.230781</point>
+              <point>310.114200 -369.561663</point>
+              <point>309.325143 -375.239518</point>
+              <point>308.069440 -385.646633</point>
+              <point>315.185981 -386.499112</point>
+              <point>322.880743 -387.426610</point>
+              <point>324.136440 -376.992229</point>
+              <point>318.754556 -376.337509</point>
+              <point>326.678197 -310.633029</point>
+              <point>332.882921 -311.383307</point>
+              <point>334.127666 -301.051330</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_30838889">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>334.127666 -301.051330</point>
+              <point>332.137262 -300.812602</point>
+              <point>318.827132 -299.202885</point>
+              <point>317.037802 -313.881983</point>
+              <point>307.808552 -312.763387</point>
+              <point>306.329649 -312.586049</point>
+              <point>283.545635 -309.837291</point>
+              <point>281.322923 -328.256249</point>
+              <point>314.815106 -332.307643</point>
+              <point>312.414606 -351.306571</point>
+              <point>278.088427 -346.975564</point>
+              <point>275.788005 -365.230781</point>
+              <point>310.114200 -369.561663</point>
+              <point>309.325143 -375.239518</point>
+              <point>308.069440 -385.646633</point>
+              <point>315.185981 -386.499112</point>
+              <point>322.880743 -387.426610</point>
+              <point>324.136440 -376.992229</point>
+              <point>318.754556 -376.337509</point>
+              <point>326.678197 -310.633029</point>
+              <point>332.882921 -311.383307</point>
+              <point>334.127666 -301.051330</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_30838891">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_30838891">
+        <collision name="office_building_30838891">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>286.398114 -392.841139</point>
+              <point>280.560369 -392.705115</point>
+              <point>280.482813 -396.219643</point>
+              <point>279.737806 -396.206054</point>
+              <point>279.627020 -401.283353</point>
+              <point>281.050317 -401.310535</point>
+              <point>280.994955 -404.210872</point>
+              <point>264.927260 -403.864143</point>
+              <point>264.805422 -409.664838</point>
+              <point>264.071534 -409.651250</point>
+              <point>263.916450 -416.707626</point>
+              <point>267.752682 -416.789195</point>
+              <point>267.730529 -417.812847</point>
+              <point>272.122737 -417.908017</point>
+              <point>272.144890 -416.884366</point>
+              <point>277.304343 -416.993121</point>
+              <point>277.282216 -418.310216</point>
+              <point>281.329718 -418.398591</point>
+              <point>281.351846 -417.081496</point>
+              <point>285.699590 -417.340454</point>
+              <point>286.398114 -392.841139</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_30838891">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>286.398114 -392.841139</point>
+              <point>280.560369 -392.705115</point>
+              <point>280.482813 -396.219643</point>
+              <point>279.737806 -396.206054</point>
+              <point>279.627020 -401.283353</point>
+              <point>281.050317 -401.310535</point>
+              <point>280.994955 -404.210872</point>
+              <point>264.927260 -403.864143</point>
+              <point>264.805422 -409.664838</point>
+              <point>264.071534 -409.651250</point>
+              <point>263.916450 -416.707626</point>
+              <point>267.752682 -416.789195</point>
+              <point>267.730529 -417.812847</point>
+              <point>272.122737 -417.908017</point>
+              <point>272.144890 -416.884366</point>
+              <point>277.304343 -416.993121</point>
+              <point>277.282216 -418.310216</point>
+              <point>281.329718 -418.398591</point>
+              <point>281.351846 -417.081496</point>
+              <point>285.699590 -417.340454</point>
+              <point>286.398114 -392.841139</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_30885730">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_30885730">
+        <collision name="office_building_30885730">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>327.420011 -533.990649</point>
+              <point>300.855303 -531.761972</point>
+              <point>299.267242 -550.317380</point>
+              <point>307.740367 -550.957921</point>
+              <point>307.496039 -553.653537</point>
+              <point>309.441966 -553.796629</point>
+              <point>311.387894 -553.946546</point>
+              <point>311.632222 -551.250932</point>
+              <point>325.754097 -552.320767</point>
+              <point>327.420011 -533.990649</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_30885730">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>327.420011 -533.990649</point>
+              <point>300.855303 -531.761972</point>
+              <point>299.267242 -550.317380</point>
+              <point>307.740367 -550.957921</point>
+              <point>307.496039 -553.653537</point>
+              <point>309.441966 -553.796629</point>
+              <point>311.387894 -553.946546</point>
+              <point>311.632222 -551.250932</point>
+              <point>325.754097 -552.320767</point>
+              <point>327.420011 -533.990649</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_30885731">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_30885731">
+        <collision name="office_building_30885731">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>297.115883 -500.377460</point>
+              <point>277.434214 -498.727964</point>
+              <point>276.534565 -508.848520</point>
+              <point>275.212885 -523.623310</point>
+              <point>294.583216 -525.265917</point>
+              <point>297.115883 -500.377460</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_30885731">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>297.115883 -500.377460</point>
+              <point>277.434214 -498.727964</point>
+              <point>276.534565 -508.848520</point>
+              <point>275.212885 -523.623310</point>
+              <point>294.583216 -525.265917</point>
+              <point>297.115883 -500.377460</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="Universit&#228;tsbibliothek">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="Universit&#228;tsbibliothek">
+        <collision name="Universit&#228;tsbibliothek">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>141.952616 -481.564330</point>
+              <point>121.016069 -496.327831</point>
+              <point>121.349351 -493.297705</point>
+              <point>96.943832 -510.736903</point>
+              <point>97.622335 -512.811501</point>
+              <point>68.913943 -533.056252</point>
+              <point>51.324256 -545.458497</point>
+              <point>46.409880 -549.437801</point>
+              <point>55.586373 -575.090543</point>
+              <point>57.211277 -587.511165</point>
+              <point>57.456121 -589.319660</point>
+              <point>91.593407 -593.034991</point>
+              <point>119.748331 -596.102661</point>
+              <point>127.873511 -569.165287</point>
+              <point>126.214491 -549.544965</point>
+              <point>124.266067 -526.416853</point>
+              <point>123.286433 -515.777514</point>
+              <point>141.220086 -495.315779</point>
+              <point>141.952616 -481.564330</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="Universit&#228;tsbibliothek">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>141.952616 -481.564330</point>
+              <point>121.016069 -496.327831</point>
+              <point>121.349351 -493.297705</point>
+              <point>96.943832 -510.736903</point>
+              <point>97.622335 -512.811501</point>
+              <point>68.913943 -533.056252</point>
+              <point>51.324256 -545.458497</point>
+              <point>46.409880 -549.437801</point>
+              <point>55.586373 -575.090543</point>
+              <point>57.211277 -587.511165</point>
+              <point>57.456121 -589.319660</point>
+              <point>91.593407 -593.034991</point>
+              <point>119.748331 -596.102661</point>
+              <point>127.873511 -569.165287</point>
+              <point>126.214491 -549.544965</point>
+              <point>124.266067 -526.416853</point>
+              <point>123.286433 -515.777514</point>
+              <point>141.220086 -495.315779</point>
+              <point>141.952616 -481.564330</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_34258614">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_34258614">
+        <collision name="office_building_34258614">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>243.263462 -594.484069</point>
+              <point>230.998473 -592.915933</point>
+              <point>231.876100 -586.084623</point>
+              <point>222.457747 -584.877820</point>
+              <point>228.868027 -534.738309</point>
+              <point>236.084677 -535.658820</point>
+              <point>234.884792 -545.008345</point>
+              <point>237.909337 -545.397002</point>
+              <point>249.362576 -546.862977</point>
+              <point>243.263462 -594.484069</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_34258614">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>243.263462 -594.484069</point>
+              <point>230.998473 -592.915933</point>
+              <point>231.876100 -586.084623</point>
+              <point>222.457747 -584.877820</point>
+              <point>228.868027 -534.738309</point>
+              <point>236.084677 -535.658820</point>
+              <point>234.884792 -545.008345</point>
+              <point>237.909337 -545.397002</point>
+              <point>249.362576 -546.862977</point>
+              <point>243.263462 -594.484069</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="Ada-Lovelace-Geb&#228;ude (G29)">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="Ada-Lovelace-Geb&#228;ude (G29)">
+        <collision name="Ada-Lovelace-Geb&#228;ude (G29)">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>114.018462 -460.656646</point>
+              <point>115.307125 -447.594355</point>
+              <point>116.651370 -433.958803</point>
+              <point>69.693266 -428.373567</point>
+              <point>68.814716 -427.097442</point>
+              <point>65.934968 -429.418058</point>
+              <point>66.769031 -430.584993</point>
+              <point>59.159094 -503.882058</point>
+              <point>68.988824 -504.856976</point>
+              <point>72.043622 -473.859328</point>
+              <point>77.203116 -474.370679</point>
+              <point>77.403080 -472.418826</point>
+              <point>78.780586 -458.469230</point>
+              <point>75.922851 -458.189686</point>
+              <point>77.344839 -443.837434</point>
+              <point>105.188296 -446.592059</point>
+              <point>107.312138 -446.803429</point>
+              <point>106.023473 -459.865742</point>
+              <point>114.018462 -460.656646</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="Ada-Lovelace-Geb&#228;ude (G29)">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>114.018462 -460.656646</point>
+              <point>115.307125 -447.594355</point>
+              <point>116.651370 -433.958803</point>
+              <point>69.693266 -428.373567</point>
+              <point>68.814716 -427.097442</point>
+              <point>65.934968 -429.418058</point>
+              <point>66.769031 -430.584993</point>
+              <point>59.159094 -503.882058</point>
+              <point>68.988824 -504.856976</point>
+              <point>72.043622 -473.859328</point>
+              <point>77.203116 -474.370679</point>
+              <point>77.403080 -472.418826</point>
+              <point>78.780586 -458.469230</point>
+              <point>75.922851 -458.189686</point>
+              <point>77.344839 -443.837434</point>
+              <point>105.188296 -446.592059</point>
+              <point>107.312138 -446.803429</point>
+              <point>106.023473 -459.865742</point>
+              <point>114.018462 -460.656646</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_34286110">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_34286110">
+        <collision name="office_building_34286110">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>73.262350 -633.309146</point>
+              <point>58.439804 -631.256831</point>
+              <point>45.087424 -727.833985</point>
+              <point>59.921129 -729.886015</point>
+              <point>61.876094 -715.731475</point>
+              <point>62.976946 -715.881458</point>
+              <point>63.354620 -713.185681</point>
+              <point>63.721176 -710.489906</point>
+              <point>62.620324 -710.339923</point>
+              <point>70.529522 -653.080370</point>
+              <point>71.352380 -653.196280</point>
+              <point>71.741195 -650.404966</point>
+              <point>72.130011 -647.613654</point>
+              <point>71.296034 -647.497744</point>
+              <point>73.262350 -633.309146</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_34286110">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>73.262350 -633.309146</point>
+              <point>58.439804 -631.256831</point>
+              <point>45.087424 -727.833985</point>
+              <point>59.921129 -729.886015</point>
+              <point>61.876094 -715.731475</point>
+              <point>62.976946 -715.881458</point>
+              <point>63.354620 -713.185681</point>
+              <point>63.721176 -710.489906</point>
+              <point>62.620324 -710.339923</point>
+              <point>70.529522 -653.080370</point>
+              <point>71.352380 -653.196280</point>
+              <point>71.741195 -650.404966</point>
+              <point>72.130011 -647.613654</point>
+              <point>71.296034 -647.497744</point>
+              <point>73.262350 -633.309146</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_34286685">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_34286685">
+        <collision name="office_building_34286685">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>152.934398 -640.178043</point>
+              <point>154.256480 -631.312863</point>
+              <point>154.567596 -629.504334</point>
+              <point>122.932142 -625.584250</point>
+              <point>93.609543 -621.643352</point>
+              <point>91.942992 -632.480984</point>
+              <point>152.934398 -640.178043</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_34286685">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>152.934398 -640.178043</point>
+              <point>154.256480 -631.312863</point>
+              <point>154.567596 -629.504334</point>
+              <point>122.932142 -625.584250</point>
+              <point>93.609543 -621.643352</point>
+              <point>91.942992 -632.480984</point>
+              <point>152.934398 -640.178043</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_35032266">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_35032266">
+        <collision name="office_building_35032266">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>311.620188 -636.363237</point>
+              <point>312.264860 -634.349995</point>
+              <point>319.303640 -635.447799</point>
+              <point>323.117767 -636.546015</point>
+              <point>326.965374 -638.585971</point>
+              <point>330.879797 -641.383406</point>
+              <point>335.072758 -648.384532</point>
+              <point>333.115842 -649.265115</point>
+              <point>328.523764 -651.340288</point>
+              <point>327.967823 -651.592858</point>
+              <point>326.967291 -653.285404</point>
+              <point>324.988160 -654.329776</point>
+              <point>322.775419 -654.623511</point>
+              <point>320.262229 -653.224870</point>
+              <point>318.460664 -651.648703</point>
+              <point>317.637538 -649.492345</point>
+              <point>317.481548 -647.069752</point>
+              <point>316.102671 -646.612706</point>
+              <point>313.545104 -645.971559</point>
+              <point>313.544902 -644.415626</point>
+              <point>311.343230 -644.327197</point>
+              <point>311.620188 -636.363237</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_35032266">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>311.620188 -636.363237</point>
+              <point>312.264860 -634.349995</point>
+              <point>319.303640 -635.447799</point>
+              <point>323.117767 -636.546015</point>
+              <point>326.965374 -638.585971</point>
+              <point>330.879797 -641.383406</point>
+              <point>335.072758 -648.384532</point>
+              <point>333.115842 -649.265115</point>
+              <point>328.523764 -651.340288</point>
+              <point>327.967823 -651.592858</point>
+              <point>326.967291 -653.285404</point>
+              <point>324.988160 -654.329776</point>
+              <point>322.775419 -654.623511</point>
+              <point>320.262229 -653.224870</point>
+              <point>318.460664 -651.648703</point>
+              <point>317.637538 -649.492345</point>
+              <point>317.481548 -647.069752</point>
+              <point>316.102671 -646.612706</point>
+              <point>313.545104 -645.971559</point>
+              <point>313.544902 -644.415626</point>
+              <point>311.343230 -644.327197</point>
+              <point>311.620188 -636.363237</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_103479482">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_103479482">
+        <collision name="office_building_103479482">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>161.121473 -15.436969</point>
+              <point>159.053246 -15.184470</point>
+              <point>141.262052 -12.993858</point>
+              <point>139.349494 -10.714478</point>
+              <point>142.996709 18.248721</point>
+              <point>144.842544 18.009857</point>
+              <point>154.271870 16.897431</point>
+              <point>152.014585 -1.767543</point>
+              <point>162.611462 -3.077839</point>
+              <point>161.243784 -14.440595</point>
+              <point>161.121473 -15.436969</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_103479482">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>161.121473 -15.436969</point>
+              <point>159.053246 -15.184470</point>
+              <point>141.262052 -12.993858</point>
+              <point>139.349494 -10.714478</point>
+              <point>142.996709 18.248721</point>
+              <point>144.842544 18.009857</point>
+              <point>154.271870 16.897431</point>
+              <point>152.014585 -1.767543</point>
+              <point>162.611462 -3.077839</point>
+              <point>161.243784 -14.440595</point>
+              <point>161.121473 -15.436969</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_103479483">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_103479483">
+        <collision name="office_building_103479483">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>161.766453 -27.038578</point>
+              <point>160.042919 -24.588600</point>
+              <point>161.121473 -15.436969</point>
+              <point>161.243784 -14.440595</point>
+              <point>200.339936 -19.067440</point>
+              <point>199.283627 -28.055213</point>
+              <point>199.139080 -29.249488</point>
+              <point>196.403697 -31.133047</point>
+              <point>161.766453 -27.038578</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_103479483">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>161.766453 -27.038578</point>
+              <point>160.042919 -24.588600</point>
+              <point>161.121473 -15.436969</point>
+              <point>161.243784 -14.440595</point>
+              <point>200.339936 -19.067440</point>
+              <point>199.283627 -28.055213</point>
+              <point>199.139080 -29.249488</point>
+              <point>196.403697 -31.133047</point>
+              <point>161.766453 -27.038578</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_103479485">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_103479485">
+        <collision name="office_building_103479485">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>199.283627 -28.055213</point>
+              <point>215.506978 -29.972778</point>
+              <point>217.986615 -28.293961</point>
+              <point>220.466186 -7.233860</point>
+              <point>208.412654 -5.807575</point>
+              <point>206.755886 -19.824926</point>
+              <point>200.339936 -19.067440</point>
+              <point>199.283627 -28.055213</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_103479485">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>199.283627 -28.055213</point>
+              <point>215.506978 -29.972778</point>
+              <point>217.986615 -28.293961</point>
+              <point>220.466186 -7.233860</point>
+              <point>208.412654 -5.807575</point>
+              <point>206.755886 -19.824926</point>
+              <point>200.339936 -19.067440</point>
+              <point>199.283627 -28.055213</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_103483361">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_103483361">
+        <collision name="office_building_103483361">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>270.726310 -14.774668</point>
+              <point>259.339945 -13.321117</point>
+              <point>261.997491 6.947177</point>
+              <point>264.243687 24.977069</point>
+              <point>275.541083 23.291405</point>
+              <point>270.726310 -14.774668</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_103483361">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>270.726310 -14.774668</point>
+              <point>259.339945 -13.321117</point>
+              <point>261.997491 6.947177</point>
+              <point>264.243687 24.977069</point>
+              <point>275.541083 23.291405</point>
+              <point>270.726310 -14.774668</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_103483363">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_103483363">
+        <collision name="office_building_103483363">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>262.108741 -24.458430</point>
+              <point>271.148894 -25.461562</point>
+              <point>288.995690 -27.331329</point>
+              <point>297.513226 -28.163845</point>
+              <point>296.234557 -38.939409</point>
+              <point>260.974617 -35.015691</point>
+              <point>262.108741 -24.458430</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_103483363">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>262.108741 -24.458430</point>
+              <point>271.148894 -25.461562</point>
+              <point>288.995690 -27.331329</point>
+              <point>297.513226 -28.163845</point>
+              <point>296.234557 -38.939409</point>
+              <point>260.974617 -35.015691</point>
+              <point>262.108741 -24.458430</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="Campus Tower">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="Campus Tower">
+        <collision name="Campus Tower">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>128.075785 -120.589331</point>
+              <point>139.350983 -121.933484</point>
+              <point>150.581704 -123.277633</point>
+              <point>151.737891 -113.231953</point>
+              <point>152.471651 -107.526663</point>
+              <point>156.207810 -107.976998</point>
+              <point>157.208388 -99.541914</point>
+              <point>144.187431 -97.979365</point>
+              <point>136.981982 -97.119620</point>
+              <point>137.704636 -91.127685</point>
+              <point>127.330126 -89.892637</point>
+              <point>126.685296 -95.270375</point>
+              <point>125.051012 -108.926286</point>
+              <point>129.409865 -109.444854</point>
+              <point>128.075785 -120.589331</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="Campus Tower">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>128.075785 -120.589331</point>
+              <point>139.350983 -121.933484</point>
+              <point>150.581704 -123.277633</point>
+              <point>151.737891 -113.231953</point>
+              <point>152.471651 -107.526663</point>
+              <point>156.207810 -107.976998</point>
+              <point>157.208388 -99.541914</point>
+              <point>144.187431 -97.979365</point>
+              <point>136.981982 -97.119620</point>
+              <point>137.704636 -91.127685</point>
+              <point>127.330126 -89.892637</point>
+              <point>126.685296 -95.270375</point>
+              <point>125.051012 -108.926286</point>
+              <point>129.409865 -109.444854</point>
+              <point>128.075785 -120.589331</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_103483367">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_103483367">
+        <collision name="office_building_103483367">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>303.130428 -138.553404</point>
+              <point>304.230935 -126.515341</point>
+              <point>313.371179 -127.340844</point>
+              <point>312.281793 -139.385708</point>
+              <point>303.130428 -138.553404</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_103483367">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>303.130428 -138.553404</point>
+              <point>304.230935 -126.515341</point>
+              <point>313.371179 -127.340844</point>
+              <point>312.281793 -139.385708</point>
+              <point>303.130428 -138.553404</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_127386134">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_127386134">
+        <collision name="office_building_127386134">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>260.377659 -605.196230</point>
+              <point>266.654505 -556.892837</point>
+              <point>301.107001 -593.965304</point>
+              <point>298.996273 -610.214187</point>
+              <point>260.377659 -605.196230</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_127386134">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>260.377659 -605.196230</point>
+              <point>266.654505 -556.892837</point>
+              <point>301.107001 -593.965304</point>
+              <point>298.996273 -610.214187</point>
+              <point>260.377659 -605.196230</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="Haus des Handwerks">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="Haus des Handwerks">
+        <collision name="Haus des Handwerks">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>343.603714 -51.816352</point>
+              <point>335.608790 -50.990703</point>
+              <point>314.392776 -48.841277</point>
+              <point>311.990964 -48.595627</point>
+              <point>305.830758 -47.940557</point>
+              <point>306.764718 -39.082636</point>
+              <point>308.043373 -25.843531</point>
+              <point>308.955135 -17.647573</point>
+              <point>326.390507 -19.592422</point>
+              <point>325.489866 -27.631394</point>
+              <point>337.554523 -28.941580</point>
+              <point>338.088233 -24.110019</point>
+              <point>341.390709 -21.216530</point>
+              <point>345.616118 -21.496305</point>
+              <point>347.895631 -25.263265</point>
+              <point>347.228498 -31.637091</point>
+              <point>345.771844 -31.486967</point>
+              <point>345.160312 -37.321683</point>
+              <point>347.195181 -37.533219</point>
+              <point>346.205628 -47.053017</point>
+              <point>344.126280 -46.834662</point>
+              <point>343.603714 -51.816352</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="Haus des Handwerks">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>343.603714 -51.816352</point>
+              <point>335.608790 -50.990703</point>
+              <point>314.392776 -48.841277</point>
+              <point>311.990964 -48.595627</point>
+              <point>305.830758 -47.940557</point>
+              <point>306.764718 -39.082636</point>
+              <point>308.043373 -25.843531</point>
+              <point>308.955135 -17.647573</point>
+              <point>326.390507 -19.592422</point>
+              <point>325.489866 -27.631394</point>
+              <point>337.554523 -28.941580</point>
+              <point>338.088233 -24.110019</point>
+              <point>341.390709 -21.216530</point>
+              <point>345.616118 -21.496305</point>
+              <point>347.895631 -25.263265</point>
+              <point>347.228498 -31.637091</point>
+              <point>345.771844 -31.486967</point>
+              <point>345.160312 -37.321683</point>
+              <point>347.195181 -37.533219</point>
+              <point>346.205628 -47.053017</point>
+              <point>344.126280 -46.834662</point>
+              <point>343.603714 -51.816352</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_165409458">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_165409458">
+        <collision name="office_building_165409458">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>303.488056 -383.674773</point>
+              <point>303.244181 -393.290205</point>
+              <point>294.393047 -393.072530</point>
+              <point>287.743577 -392.902451</point>
+              <point>287.987453 -383.286988</point>
+              <point>303.488056 -383.674773</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_165409458">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>303.488056 -383.674773</point>
+              <point>303.244181 -393.290205</point>
+              <point>294.393047 -393.072530</point>
+              <point>287.743577 -392.902451</point>
+              <point>287.987453 -383.286988</point>
+              <point>303.488056 -383.674773</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_165409459">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_165409459">
+        <collision name="office_building_165409459">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>272.809601 -198.239790</point>
+              <point>266.462442 -244.584089</point>
+              <point>252.818733 -242.714890</point>
+              <point>257.898659 -205.542436</point>
+              <point>253.539793 -204.942074</point>
+              <point>253.884394 -202.444348</point>
+              <point>258.243260 -203.037887</point>
+              <point>259.154789 -196.370467</point>
+              <point>272.809601 -198.239790</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_165409459">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>272.809601 -198.239790</point>
+              <point>266.462442 -244.584089</point>
+              <point>252.818733 -242.714890</point>
+              <point>257.898659 -205.542436</point>
+              <point>253.539793 -204.942074</point>
+              <point>253.884394 -202.444348</point>
+              <point>258.243260 -203.037887</point>
+              <point>259.154789 -196.370467</point>
+              <point>272.809601 -198.239790</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_165409460">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_165409460">
+        <collision name="office_building_165409460">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>243.401976 -270.756666</point>
+              <point>263.895355 -273.560348</point>
+              <point>265.273626 -263.480730</point>
+              <point>244.780252 -260.677007</point>
+              <point>243.401976 -270.756666</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_165409460">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>243.401976 -270.756666</point>
+              <point>263.895355 -273.560348</point>
+              <point>265.273626 -263.480730</point>
+              <point>244.780252 -260.677007</point>
+              <point>243.401976 -270.756666</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_255948979">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_255948979">
+        <collision name="office_building_255948979">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>285.699590 -417.340454</point>
+              <point>293.683405 -417.571807</point>
+              <point>294.393047 -393.072530</point>
+              <point>287.743577 -392.902451</point>
+              <point>286.398114 -392.841139</point>
+              <point>285.699590 -417.340454</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_255948979">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>285.699590 -417.340454</point>
+              <point>293.683405 -417.571807</point>
+              <point>294.393047 -393.072530</point>
+              <point>287.743577 -392.902451</point>
+              <point>286.398114 -392.841139</point>
+              <point>285.699590 -417.340454</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_255948980">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_255948980">
+        <collision name="office_building_255948980">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>314.674969 -392.647816</point>
+              <point>306.490994 -392.300427</point>
+              <point>305.769604 -409.306587</point>
+              <point>313.975816 -409.633473</point>
+              <point>314.674969 -392.647816</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_255948980">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>314.674969 -392.647816</point>
+              <point>306.490994 -392.300427</point>
+              <point>305.769604 -409.306587</point>
+              <point>313.975816 -409.633473</point>
+              <point>314.674969 -392.647816</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_255948981">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_255948981">
+        <collision name="office_building_255948981">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>313.975816 -409.633473</point>
+              <point>313.432142 -423.664214</point>
+              <point>303.591358 -423.282896</point>
+              <point>304.146153 -409.245302</point>
+              <point>305.769604 -409.306587</point>
+              <point>313.975816 -409.633473</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_255948981">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>313.975816 -409.633473</point>
+              <point>313.432142 -423.664214</point>
+              <point>303.591358 -423.282896</point>
+              <point>304.146153 -409.245302</point>
+              <point>305.769604 -409.306587</point>
+              <point>313.975816 -409.633473</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_255948982">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_255948982">
+        <collision name="office_building_255948982">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>203.981444 -523.903818</point>
+              <point>207.884438 -524.394763</point>
+              <point>205.782822 -524.087887</point>
+              <point>215.067726 -525.294824</point>
+              <point>217.811973 -503.456453</point>
+              <point>202.744869 -501.574445</point>
+              <point>155.786659 -495.689669</point>
+              <point>154.508949 -505.899230</point>
+              <point>153.053497 -517.521484</point>
+              <point>170.700363 -519.730766</point>
+              <point>203.981444 -523.903818</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_255948982">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>203.981444 -523.903818</point>
+              <point>207.884438 -524.394763</point>
+              <point>205.782822 -524.087887</point>
+              <point>215.067726 -525.294824</point>
+              <point>217.811973 -503.456453</point>
+              <point>202.744869 -501.574445</point>
+              <point>155.786659 -495.689669</point>
+              <point>154.508949 -505.899230</point>
+              <point>153.053497 -517.521484</point>
+              <point>170.700363 -519.730766</point>
+              <point>203.981444 -523.903818</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="Universit&#228;tsrechenzentrum">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="Universit&#228;tsrechenzentrum">
+        <collision name="Universit&#228;tsrechenzentrum">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>203.981444 -523.903818</point>
+              <point>197.704492 -574.070850</point>
+              <point>164.412250 -569.904956</point>
+              <point>167.122970 -548.332495</point>
+              <point>170.700363 -519.730766</point>
+              <point>203.981444 -523.903818</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="Universit&#228;tsrechenzentrum">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>203.981444 -523.903818</point>
+              <point>197.704492 -574.070850</point>
+              <point>164.412250 -569.904956</point>
+              <point>167.122970 -548.332495</point>
+              <point>170.700363 -519.730766</point>
+              <point>203.981444 -523.903818</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_295467493">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_295467493">
+        <collision name="office_building_295467493">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>184.410227 -212.533719</point>
+              <point>148.104877 -207.683060</point>
+              <point>138.631017 -206.420923</point>
+              <point>136.418955 -222.963632</point>
+              <point>165.952505 -226.886374</point>
+              <point>182.142590 -229.124051</point>
+              <point>184.410227 -212.533719</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_295467493">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>184.410227 -212.533719</point>
+              <point>148.104877 -207.683060</point>
+              <point>138.631017 -206.420923</point>
+              <point>136.418955 -222.963632</point>
+              <point>165.952505 -226.886374</point>
+              <point>182.142590 -229.124051</point>
+              <point>184.410227 -212.533719</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_295467494">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_295467494">
+        <collision name="office_building_295467494">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>165.952505 -226.886374</point>
+              <point>160.850493 -263.909403</point>
+              <point>177.062830 -266.092365</point>
+              <point>182.142590 -229.124051</point>
+              <point>165.952505 -226.886374</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_295467494">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>165.952505 -226.886374</point>
+              <point>160.850493 -263.909403</point>
+              <point>177.062830 -266.092365</point>
+              <point>182.142590 -229.124051</point>
+              <point>165.952505 -226.886374</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_295467495">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_295467495">
+        <collision name="office_building_295467495">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>160.850493 -263.909403</point>
+              <point>131.706103 -260.136997</point>
+              <point>129.549823 -276.768469</point>
+              <point>162.908544 -281.086498</point>
+              <point>174.828731 -282.689569</point>
+              <point>177.062830 -266.092365</point>
+              <point>160.850493 -263.909403</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_295467495">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>160.850493 -263.909403</point>
+              <point>131.706103 -260.136997</point>
+              <point>129.549823 -276.768469</point>
+              <point>162.908544 -281.086498</point>
+              <point>174.828731 -282.689569</point>
+              <point>177.062830 -266.092365</point>
+              <point>160.850493 -263.909403</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_295467496">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_295467496">
+        <collision name="office_building_295467496">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>162.908544 -281.086498</point>
+              <point>161.886003 -288.948353</point>
+              <point>128.593990 -284.589426</point>
+              <point>129.549823 -276.768469</point>
+              <point>162.908544 -281.086498</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_295467496">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>162.908544 -281.086498</point>
+              <point>161.886003 -288.948353</point>
+              <point>128.593990 -284.589426</point>
+              <point>129.549823 -276.768469</point>
+              <point>162.908544 -281.086498</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_295467497">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_295467497">
+        <collision name="office_building_295467497">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>161.886003 -288.948353</point>
+              <point>162.908544 -281.086498</point>
+              <point>174.828731 -282.689569</point>
+              <point>171.916728 -304.671331</point>
+              <point>161.164091 -303.245677</point>
+              <point>159.963176 -303.088787</point>
+              <point>161.886003 -288.948353</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_295467497">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>161.886003 -288.948353</point>
+              <point>162.908544 -281.086498</point>
+              <point>174.828731 -282.689569</point>
+              <point>171.916728 -304.671331</point>
+              <point>161.164091 -303.245677</point>
+              <point>159.963176 -303.088787</point>
+              <point>161.886003 -288.948353</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_328993661">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_328993661">
+        <collision name="office_building_328993661">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>380.289448 -166.489421</point>
+              <point>385.760264 -167.260369</point>
+              <point>384.970972 -172.849390</point>
+              <point>379.500155 -172.085273</point>
+              <point>380.289448 -166.489421</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_328993661">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>380.289448 -166.489421</point>
+              <point>385.760264 -167.260369</point>
+              <point>384.970972 -172.849390</point>
+              <point>379.500155 -172.085273</point>
+              <point>380.289448 -166.489421</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_504226368">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_504226368">
+        <collision name="office_building_504226368">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>371.167256 -653.143090</point>
+              <point>369.387516 -648.414160</point>
+              <point>368.475401 -645.991691</point>
+              <point>367.418684 -643.187085</point>
+              <point>367.307448 -642.866363</point>
+              <point>366.784333 -639.010761</point>
+              <point>367.150641 -634.069997</point>
+              <point>369.118271 -629.995702</point>
+              <point>371.630882 -626.883553</point>
+              <point>375.066488 -624.371819</point>
+              <point>381.526695 -622.644488</point>
+              <point>384.440008 -622.691891</point>
+              <point>402.776088 -622.976200</point>
+              <point>412.505664 -623.131931</point>
+              <point>412.296071 -636.323004</point>
+              <point>382.340097 -635.855985</point>
+              <point>380.016594 -639.514042</point>
+              <point>382.118906 -645.123241</point>
+              <point>383.742914 -649.429082</point>
+              <point>384.076616 -650.316180</point>
+              <point>373.369074 -654.337032</point>
+              <point>373.035372 -653.449932</point>
+              <point>372.701670 -652.562831</point>
+              <point>371.167256 -653.143090</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_504226368">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>371.167256 -653.143090</point>
+              <point>369.387516 -648.414160</point>
+              <point>368.475401 -645.991691</point>
+              <point>367.418684 -643.187085</point>
+              <point>367.307448 -642.866363</point>
+              <point>366.784333 -639.010761</point>
+              <point>367.150641 -634.069997</point>
+              <point>369.118271 -629.995702</point>
+              <point>371.630882 -626.883553</point>
+              <point>375.066488 -624.371819</point>
+              <point>381.526695 -622.644488</point>
+              <point>384.440008 -622.691891</point>
+              <point>402.776088 -622.976200</point>
+              <point>412.505664 -623.131931</point>
+              <point>412.296071 -636.323004</point>
+              <point>382.340097 -635.855985</point>
+              <point>380.016594 -639.514042</point>
+              <point>382.118906 -645.123241</point>
+              <point>383.742914 -649.429082</point>
+              <point>384.076616 -650.316180</point>
+              <point>373.369074 -654.337032</point>
+              <point>373.035372 -653.449932</point>
+              <point>372.701670 -652.562831</point>
+              <point>371.167256 -653.143090</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_535142842">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_535142842">
+        <collision name="office_building_535142842">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>138.938061 1.371726</point>
+              <point>133.823095 -2.907244</point>
+              <point>137.481414 -8.319078</point>
+              <point>139.349494 -10.714478</point>
+              <point>142.996709 18.248721</point>
+              <point>141.540056 18.432988</point>
+              <point>138.938061 1.371726</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_535142842">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>138.938061 1.371726</point>
+              <point>133.823095 -2.907244</point>
+              <point>137.481414 -8.319078</point>
+              <point>139.349494 -10.714478</point>
+              <point>142.996709 18.248721</point>
+              <point>141.540056 18.432988</point>
+              <point>138.938061 1.371726</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_635556499">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_635556499">
+        <collision name="office_building_635556499">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>311.343230 -644.327197</point>
+              <point>310.887893 -648.626547</point>
+              <point>284.145076 -645.286139</point>
+              <point>283.945092 -646.562311</point>
+              <point>277.551256 -645.587268</point>
+              <point>271.146300 -644.605400</point>
+              <point>271.201774 -643.649987</point>
+              <point>238.921329 -639.348004</point>
+              <point>240.709933 -626.565731</point>
+              <point>273.913391 -631.700245</point>
+              <point>274.002172 -630.328545</point>
+              <point>284.988406 -631.698833</point>
+              <point>284.988593 -633.166059</point>
+              <point>311.620188 -636.363237</point>
+              <point>311.343230 -644.327197</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_635556499">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>311.343230 -644.327197</point>
+              <point>310.887893 -648.626547</point>
+              <point>284.145076 -645.286139</point>
+              <point>283.945092 -646.562311</point>
+              <point>277.551256 -645.587268</point>
+              <point>271.146300 -644.605400</point>
+              <point>271.201774 -643.649987</point>
+              <point>238.921329 -639.348004</point>
+              <point>240.709933 -626.565731</point>
+              <point>273.913391 -631.700245</point>
+              <point>274.002172 -630.328545</point>
+              <point>284.988406 -631.698833</point>
+              <point>284.988593 -633.166059</point>
+              <point>311.620188 -636.363237</point>
+              <point>311.343230 -644.327197</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="Campus-Welcome-Center">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="Campus-Welcome-Center">
+        <collision name="Campus-Welcome-Center">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>280.979338 -93.261059</point>
+              <point>279.300610 -108.711340</point>
+              <point>276.820957 -108.445246</point>
+              <point>275.642540 -119.268644</point>
+              <point>246.075734 -116.116501</point>
+              <point>240.582691 -115.529734</point>
+              <point>235.445472 -114.983904</point>
+              <point>236.612780 -104.160420</point>
+              <point>230.285774 -103.484939</point>
+              <point>231.964517 -87.952614</point>
+              <point>238.291521 -88.634939</point>
+              <point>238.602817 -85.830117</point>
+              <point>249.233072 -86.983249</point>
+              <point>248.921777 -89.788065</point>
+              <point>278.499686 -92.994957</point>
+              <point>280.979338 -93.261059</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="Campus-Welcome-Center">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>280.979338 -93.261059</point>
+              <point>279.300610 -108.711340</point>
+              <point>276.820957 -108.445246</point>
+              <point>275.642540 -119.268644</point>
+              <point>246.075734 -116.116501</point>
+              <point>240.582691 -115.529734</point>
+              <point>235.445472 -114.983904</point>
+              <point>236.612780 -104.160420</point>
+              <point>230.285774 -103.484939</point>
+              <point>231.964517 -87.952614</point>
+              <point>238.291521 -88.634939</point>
+              <point>238.602817 -85.830117</point>
+              <point>249.233072 -86.983249</point>
+              <point>248.921777 -89.788065</point>
+              <point>278.499686 -92.994957</point>
+              <point>280.979338 -93.261059</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_1265252462">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_1265252462">
+        <collision name="office_building_1265252462">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>235.705053 -521.020576</point>
+              <point>238.296209 -524.002554</point>
+              <point>236.784102 -525.360764</point>
+              <point>234.115104 -522.331024</point>
+              <point>235.705053 -521.020576</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_1265252462">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>235.705053 -521.020576</point>
+              <point>238.296209 -524.002554</point>
+              <point>236.784102 -525.360764</point>
+              <point>234.115104 -522.331024</point>
+              <point>235.705053 -521.020576</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_1265252463">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_1265252463">
+        <collision name="office_building_1265252463">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>253.193991 -501.412375</point>
+              <point>255.996423 -504.558116</point>
+              <point>254.317533 -506.066468</point>
+              <point>251.503981 -502.920728</point>
+              <point>253.193991 -501.412375</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_1265252463">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>253.193991 -501.412375</point>
+              <point>255.996423 -504.558116</point>
+              <point>254.317533 -506.066468</point>
+              <point>251.503981 -502.920728</point>
+              <point>253.193991 -501.412375</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_1466902">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_1466902">
+        <collision name="office_building_1466902">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>269.000853 -301.976573</point>
+              <point>212.446681 -294.793921</point>
+              <point>207.367615 -334.792115</point>
+              <point>206.256266 -343.561565</point>
+              <point>205.700598 -347.949703</point>
+              <point>204.022498 -361.134598</point>
+              <point>202.655598 -371.903634</point>
+              <point>258.531586 -378.996756</point>
+              <point>259.687323 -369.858873</point>
+              <point>252.648618 -368.972233</point>
+              <point>254.949035 -350.839767</point>
+              <point>259.805692 -312.602634</point>
+              <point>267.533802 -313.584850</point>
+              <point>269.000853 -301.976573</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_1466902">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>269.000853 -301.976573</point>
+              <point>212.446681 -294.793921</point>
+              <point>207.367615 -334.792115</point>
+              <point>206.256266 -343.561565</point>
+              <point>205.700598 -347.949703</point>
+              <point>204.022498 -361.134598</point>
+              <point>202.655598 -371.903634</point>
+              <point>258.531586 -378.996756</point>
+              <point>259.687323 -369.858873</point>
+              <point>252.648618 -368.972233</point>
+              <point>254.949035 -350.839767</point>
+              <point>259.805692 -312.602634</point>
+              <point>267.533802 -313.584850</point>
+              <point>269.000853 -301.976573</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="office_building_6954776">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="office_building_6954776">
+        <collision name="office_building_6954776">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>347.221620 -207.381269</point>
+              <point>345.887736 -217.972519</point>
+              <point>340.227882 -217.256224</point>
+              <point>333.425412 -271.174847</point>
+              <point>338.918479 -271.863794</point>
+              <point>337.695878 -281.595220</point>
+              <point>334.593513 -281.124524</point>
+              <point>322.595500 -279.698935</point>
+              <point>323.851449 -269.728630</point>
+              <point>285.466699 -264.885462</point>
+              <point>286.455921 -257.051107</point>
+              <point>291.324408 -218.486743</point>
+              <point>292.224775 -211.307543</point>
+              <point>330.609473 -216.144294</point>
+              <point>331.954476 -205.457472</point>
+              <point>347.221620 -207.381269</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="office_building_6954776">
+          <material>
+            <ambient>1  0  0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>347.221620 -207.381269</point>
+              <point>345.887736 -217.972519</point>
+              <point>340.227882 -217.256224</point>
+              <point>333.425412 -271.174847</point>
+              <point>338.918479 -271.863794</point>
+              <point>337.695878 -281.595220</point>
+              <point>334.593513 -281.124524</point>
+              <point>322.595500 -279.698935</point>
+              <point>323.851449 -269.728630</point>
+              <point>285.466699 -264.885462</point>
+              <point>286.455921 -257.051107</point>
+              <point>291.324408 -218.486743</point>
+              <point>292.224775 -211.307543</point>
+              <point>330.609473 -216.144294</point>
+              <point>331.954476 -205.457472</point>
+              <point>347.221620 -207.381269</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="parking_30201217_30201217">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="parking_30201217_30201217">
+        <collision name="parking_30201217_30201217">
+          <geometry>
+            <polyline>
+              <height>0.010000</height>
+              <point>384.126580 -191.581768</point>
+              <point>394.465193 -108.606450</point>
+              <point>375.673195 -106.034145</point>
+              <point>371.570090 -105.467825</point>
+              <point>368.100800 -105.078920</point>
+              <point>357.372907 -187.037881</point>
+              <point>361.464894 -187.406233</point>
+              <point>363.855662 -189.432930</point>
+              <point>384.126580 -191.581768</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="parking_30201217_30201217">
+          <material>
+            <ambient>0.3 0.3 0.3 1</ambient>
+            <diffuse>0.7 0.7 0.7 1</diffuse>
+            <specular>0.01 0.01 0.01 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>0.010000</height>
+              <point>384.126580 -191.581768</point>
+              <point>394.465193 -108.606450</point>
+              <point>375.673195 -106.034145</point>
+              <point>371.570090 -105.467825</point>
+              <point>368.100800 -105.078920</point>
+              <point>357.372907 -187.037881</point>
+              <point>361.464894 -187.406233</point>
+              <point>363.855662 -189.432930</point>
+              <point>384.126580 -191.581768</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="parking_30417722_30417722">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="parking_30417722_30417722">
+        <collision name="parking_30417722_30417722">
+          <geometry>
+            <polyline>
+              <height>0.010000</height>
+              <point>115.268510 -195.256947</point>
+              <point>97.095546 -333.898727</point>
+              <point>95.017237 -348.940217</point>
+              <point>94.694901 -350.762400</point>
+              <point>78.337984 -348.736654</point>
+              <point>97.555588 -205.863021</point>
+              <point>97.844605 -203.706446</point>
+              <point>98.745015 -197.045635</point>
+              <point>99.234131 -193.455895</point>
+              <point>115.268510 -195.256947</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="parking_30417722_30417722">
+          <material>
+            <ambient>0.3 0.3 0.3 1</ambient>
+            <diffuse>0.7 0.7 0.7 1</diffuse>
+            <specular>0.01 0.01 0.01 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>0.010000</height>
+              <point>115.268510 -195.256947</point>
+              <point>97.095546 -333.898727</point>
+              <point>95.017237 -348.940217</point>
+              <point>94.694901 -350.762400</point>
+              <point>78.337984 -348.736654</point>
+              <point>97.555588 -205.863021</point>
+              <point>97.844605 -203.706446</point>
+              <point>98.745015 -197.045635</point>
+              <point>99.234131 -193.455895</point>
+              <point>115.268510 -195.256947</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="parking_30885732_30885732">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="parking_30885732_30885732">
+        <collision name="parking_30885732_30885732">
+          <geometry>
+            <polyline>
+              <height>0.010000</height>
+              <point>233.521351 -478.593646</point>
+              <point>331.296030 -488.622660</point>
+              <point>328.319275 -520.703742</point>
+              <point>325.650601 -520.744968</point>
+              <point>324.683275 -521.413846</point>
+              <point>324.683371 -522.321472</point>
+              <point>326.495937 -523.160663</point>
+              <point>326.384947 -525.098762</point>
+              <point>326.162816 -527.535043</point>
+              <point>300.276388 -525.190246</point>
+              <point>302.886666 -498.056621</point>
+              <point>277.589573 -495.595587</point>
+              <point>246.988431 -492.616404</point>
+              <point>246.265658 -492.548232</point>
+              <point>233.521351 -478.593646</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="parking_30885732_30885732">
+          <material>
+            <ambient>0.3 0.3 0.3 1</ambient>
+            <diffuse>0.7 0.7 0.7 1</diffuse>
+            <specular>0.01 0.01 0.01 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>0.010000</height>
+              <point>233.521351 -478.593646</point>
+              <point>331.296030 -488.622660</point>
+              <point>328.319275 -520.703742</point>
+              <point>325.650601 -520.744968</point>
+              <point>324.683275 -521.413846</point>
+              <point>324.683371 -522.321472</point>
+              <point>326.495937 -523.160663</point>
+              <point>326.384947 -525.098762</point>
+              <point>326.162816 -527.535043</point>
+              <point>300.276388 -525.190246</point>
+              <point>302.886666 -498.056621</point>
+              <point>277.589573 -495.595587</point>
+              <point>246.988431 -492.616404</point>
+              <point>246.265658 -492.548232</point>
+              <point>233.521351 -478.593646</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="parking_31530956_31530956">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="parking_31530956_31530956">
+        <collision name="parking_31530956_31530956">
+          <geometry>
+            <polyline>
+              <height>0.010000</height>
+              <point>148.104877 -207.683060</point>
+              <point>184.410227 -212.533719</point>
+              <point>192.349587 -213.536570</point>
+              <point>194.728429 -195.868014</point>
+              <point>195.995852 -190.763290</point>
+              <point>199.375265 -165.403595</point>
+              <point>144.800572 -158.560444</point>
+              <point>141.643484 -183.149236</point>
+              <point>139.386902 -200.585937</point>
+              <point>148.682850 -201.854917</point>
+              <point>148.104877 -207.683060</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="parking_31530956_31530956">
+          <material>
+            <ambient>0.3 0.3 0.3 1</ambient>
+            <diffuse>0.7 0.7 0.7 1</diffuse>
+            <specular>0.01 0.01 0.01 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>0.010000</height>
+              <point>148.104877 -207.683060</point>
+              <point>184.410227 -212.533719</point>
+              <point>192.349587 -213.536570</point>
+              <point>194.728429 -195.868014</point>
+              <point>195.995852 -190.763290</point>
+              <point>199.375265 -165.403595</point>
+              <point>144.800572 -158.560444</point>
+              <point>141.643484 -183.149236</point>
+              <point>139.386902 -200.585937</point>
+              <point>148.682850 -201.854917</point>
+              <point>148.104877 -207.683060</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="parking_34258612_34258612">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="parking_34258612_34258612">
+        <collision name="parking_34258612_34258612">
+          <geometry>
+            <polyline>
+              <height>0.010000</height>
+              <point>231.234078 -389.897382</point>
+              <point>229.300739 -407.934381</point>
+              <point>230.746276 -407.975208</point>
+              <point>235.472163 -409.216855</point>
+              <point>240.564935 -409.748735</point>
+              <point>254.264269 -411.180715</point>
+              <point>254.130985 -412.989179</point>
+              <point>252.719087 -416.299107</point>
+              <point>250.973669 -420.359745</point>
+              <point>235.406182 -418.027130</point>
+              <point>234.705645 -417.917999</point>
+              <point>233.838317 -417.829355</point>
+              <point>215.991379 -416.022394</point>
+              <point>215.213008 -415.947391</point>
+              <point>214.812703 -415.906478</point>
+              <point>205.294337 -414.945035</point>
+              <point>204.972295 -419.967833</point>
+              <point>202.114579 -419.899831</point>
+              <point>199.023353 -419.811376</point>
+              <point>195.220275 -417.313956</point>
+              <point>196.542426 -404.429323</point>
+              <point>196.609088 -403.760523</point>
+              <point>196.653535 -403.378351</point>
+              <point>197.842393 -391.824499</point>
+              <point>197.875725 -391.483275</point>
+              <point>198.042405 -390.056956</point>
+              <point>198.531297 -385.389010</point>
+              <point>203.879821 -386.002792</point>
+              <point>204.535880 -386.118756</point>
+              <point>218.246405 -388.560822</point>
+              <point>218.913584 -388.676784</point>
+              <point>219.658596 -388.751794</point>
+              <point>231.234078 -389.897382</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="parking_34258612_34258612">
+          <material>
+            <ambient>0.3 0.3 0.3 1</ambient>
+            <diffuse>0.7 0.7 0.7 1</diffuse>
+            <specular>0.01 0.01 0.01 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>0.010000</height>
+              <point>231.234078 -389.897382</point>
+              <point>229.300739 -407.934381</point>
+              <point>230.746276 -407.975208</point>
+              <point>235.472163 -409.216855</point>
+              <point>240.564935 -409.748735</point>
+              <point>254.264269 -411.180715</point>
+              <point>254.130985 -412.989179</point>
+              <point>252.719087 -416.299107</point>
+              <point>250.973669 -420.359745</point>
+              <point>235.406182 -418.027130</point>
+              <point>234.705645 -417.917999</point>
+              <point>233.838317 -417.829355</point>
+              <point>215.991379 -416.022394</point>
+              <point>215.213008 -415.947391</point>
+              <point>214.812703 -415.906478</point>
+              <point>205.294337 -414.945035</point>
+              <point>204.972295 -419.967833</point>
+              <point>202.114579 -419.899831</point>
+              <point>199.023353 -419.811376</point>
+              <point>195.220275 -417.313956</point>
+              <point>196.542426 -404.429323</point>
+              <point>196.609088 -403.760523</point>
+              <point>196.653535 -403.378351</point>
+              <point>197.842393 -391.824499</point>
+              <point>197.875725 -391.483275</point>
+              <point>198.042405 -390.056956</point>
+              <point>198.531297 -385.389010</point>
+              <point>203.879821 -386.002792</point>
+              <point>204.535880 -386.118756</point>
+              <point>218.246405 -388.560822</point>
+              <point>218.913584 -388.676784</point>
+              <point>219.658596 -388.751794</point>
+              <point>231.234078 -389.897382</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+    <model name="Universit&#228;tsbibliothek_34258613">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="Universit&#228;tsbibliothek_34258613">
+        <collision name="Universit&#228;tsbibliothek_34258613">
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>141.952616 -481.564330</point>
+              <point>121.016069 -496.327831</point>
+              <point>121.349351 -493.297705</point>
+              <point>96.943832 -510.736903</point>
+              <point>97.622335 -512.811501</point>
+              <point>68.913943 -533.056252</point>
+              <point>51.324256 -545.458497</point>
+              <point>46.409880 -549.437801</point>
+              <point>55.586373 -575.090543</point>
+              <point>57.211277 -587.511165</point>
+              <point>57.456121 -589.319660</point>
+              <point>91.593407 -593.034991</point>
+              <point>119.748331 -596.102661</point>
+              <point>127.873511 -569.165287</point>
+              <point>126.214491 -549.544965</point>
+              <point>124.266067 -526.416853</point>
+              <point>123.286433 -515.777514</point>
+              <point>141.220086 -495.315779</point>
+              <point>141.952616 -481.564330</point>
+            </polyline>
+          </geometry>
+        </collision>
+        <visual name="Universit&#228;tsbibliothek_34258613">
+          <material>
+            <ambient>1 0 1 1</ambient>
+            <diffuse>1 0 1 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+          <geometry>
+            <polyline>
+              <height>15.000000</height>
+              <point>141.952616 -481.564330</point>
+              <point>121.016069 -496.327831</point>
+              <point>121.349351 -493.297705</point>
+              <point>96.943832 -510.736903</point>
+              <point>97.622335 -512.811501</point>
+              <point>68.913943 -533.056252</point>
+              <point>51.324256 -545.458497</point>
+              <point>46.409880 -549.437801</point>
+              <point>55.586373 -575.090543</point>
+              <point>57.211277 -587.511165</point>
+              <point>57.456121 -589.319660</point>
+              <point>91.593407 -593.034991</point>
+              <point>119.748331 -596.102661</point>
+              <point>127.873511 -569.165287</point>
+              <point>126.214491 -549.544965</point>
+              <point>124.266067 -526.416853</point>
+              <point>123.286433 -515.777514</point>
+              <point>141.220086 -495.315779</point>
+              <point>141.952616 -481.564330</point>
+            </polyline>
+          </geometry>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+      </link>
+    </model>
+  </world>
+</sdf>

@@ -63,7 +63,7 @@ Gazebo Requirements:
   <xacro:camera suffix="front" />
   <xacro:camera suffix="rear" />
 
-  <xacro:imu />
+  <!-- <xacro:imu /> -->
   <!-- <xacro:gps suffix="front" />
   <xacro:gps suffix="rear" /> -->
   <!-- <xacro:imu /> -->

@@ -6,18 +6,59 @@
   <arg name="fake_imu" default="true" />
   <arg name="vehicle_id" default="vehicle_1" />
   <arg name="map" default="" />
-  <arg name="tf_broadcast" default="false" />
+  <arg name="tf_broadcast" default="true" />
   <arg name="ekf" default="false" />
+  <arg name="scan_frequency" default="30"/>
+
+
 
   <group ns="$(arg vehicle_id)">
+
+    <node pkg="nodelet" type="nodelet" name="pc_nodelet_manager" args="manager" output="screen" />
+
+    <include file="$(find your_package)/launch/concatenate_two_clouds.launch">
+      <param name="name" value="concat_pointclouds" />
+      <param name="cloud_in1" value="sick_longrange_points_front" />
+      <param name="cloud_in2" value="sick_longrange_points_rear" />
+      <param name="cloud_out" value="velo_clouds" />
+      <param name="target_frame" value="base_link" />
+      <param name="nodelet_manager" value="pc_nodelet_manager" />
+    </include>
+
+    <!-- <node pkg="nodelet" type="nodelet" name="pc_concat"  -->
+    <!--     args="load lidar/ConcatenateTwoClouds pc_nodelet_manager" output="screen"> -->
+    <!--   <param name="target_frame" value="$(arg vehicle_id)/base_link" />     -->
+    <!--   <param name="clouds" value="2" /> -->
+    <!--   <param name="hz" value="$(arg scan_frequency)" /> -->
+      <!-- <remap from="cloud_in1" to="velodyne_points_front" /> -->
+      <!-- <remap from="cloud_in2" to="velodyne_points_rear" /> -->
+    <!---->
+    <!--   <remap from="cloud_in1" to="sick_longrange_points_front" /> -->
+    <!--   <remap from="cloud_in2" to="sick_longrange_points_rear" /> -->
+    <!--   <remap from="cloud_out" to="velo_clouds" /> -->
+    <!-- </node> -->
+
+    <node name="points_to_laser" pkg="pointcloud_to_laserscan" type="pointcloud_to_laserscan_node">
+      <param name="target_frame" value="$(arg vehicle_id)/base_footprint"/>
+      <remap from="cloud_in" to="velo_clouds"/>
+      <param name="scan_time" value="1.0/$(arg scan_frequency)"/>
+      <param name="min_height" value="0.1"/>
+      <param name="max_height" value="10"/>
+      <param name="range_max" value="500"/>
+    </node>
+
+
+
+  <group ns="$(arg vehicle_id)">
+
     <node name="gmapping" pkg="gmapping" type="slam_gmapping">
-      <remap from="scan" to="$(arg scan)" />
+      <remap from="scan" to="$(arg vehicle_id)/LaserScan" />
       <param name="base_frame" value="$(arg vehicle_id)/base_link" />
       <param name="map_frame" value="$(arg vehicle_id)/map" />
       <param name="odom_frame" value="$(arg vehicle_id)/odom" />
-      <param name="resolution" value="0.1" />
-      <param name="max_range" value="65" />
-      <param name="max_Urange" value="60" />
+      <param name="resolution" value="0.2" />
+      <param name="max_range" value="500" />
+      <param name="max_Urange" value="400" />
     </node>
   </group>
 </launch>

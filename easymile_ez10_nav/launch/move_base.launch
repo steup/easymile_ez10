@@ -23,9 +23,9 @@
       <param name="clearing_rotation_allowed" value="false" />
       <param name="TebLocalPlannerROS/map_frame" value="$(arg vehicle_id)/odom"/>
       <param name="local_costmap/global_frame" value="$(arg vehicle_id)/map"/>
-      <param name="local_costmap/robot_base_frame" value="$(arg vehicle_id)/base_footprint"/>
+      <param name="local_costmap/robot_base_frame" value="$(arg vehicle_id)/base_link"/>
       <param name="global_costmap/global_frame" value="$(arg vehicle_id)/map"/>
-      <param name="global_costmap/robot_base_frame" value="$(arg vehicle_id)/base_footprint"/>
+      <param name="global_costmap/robot_base_frame" value="$(arg vehicle_id)/base_link"/>
     </node>
 
     <node name="cmd_vel_to_ackermann" pkg="easymile_ez10_gazebo" type="cmd_vel_to_ackermann.py" >

@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <launch>
-  <arg name="x" default="0.0"/>
-  <arg name="y" default="0.0"/>
+  <arg name="x" default="110.0"/>
+  <arg name="y" default="-475.0"/>
   <arg name="z" default="0.0"/>
   <arg name="roll" default="0.0"/>
   <arg name="pitch" default="0.0"/>
@@ -10,12 +10,13 @@
   <arg name="sensor_viz" default="false"/>
   <arg name="gpu" default="false"/>
   <arg name="fake_loc" default="false"/>
-  <arg name="fake_imu" default="false"/>
+  <arg name="fake_imu" default="true"/>
   <arg name="loc_type" default="hector"/>
   <arg name="map" default=""/>
   
   <include file="$(find gazebo_ros)/launch/empty_world.launch">
-    <arg name="world_name" value="$(find easymile_ez10_gazebo)/worlds/map_melic_easy.world"/>
+    <arg name="world_name" value="$(find easymile_ez10_gazebo)/worlds/ovgu.world"/>
+    <arg name="verbose" value="false"/>
   </include>
 	
   <include file="$(find easymile_ez10_gazebo)/launch/shuttle.launch">
@@ -26,6 +27,8 @@
     <arg name="fake_imu" value="$(arg fake_imu)"/>
     <arg name="loc_type" value="$(arg loc_type)"/>
     <arg name="map" value="$(arg map)"/>
+    <arg name="x" value="$(arg x)"/>
+    <arg name="y" value="$(arg y)"/>
   </include>
 
 </launch>

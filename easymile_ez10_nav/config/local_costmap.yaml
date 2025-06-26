@@ -1,14 +1,17 @@
 global_frame: map
 robot_base_frame: base_footprint
+
 update_frequency: 5.0
-publish_frequency: 1.0
-rolling_window: true
+publish_frequency: 2.0
+transform_tolerance: 0.3
+
 width: 30.0
 height: 30.0
-origin_x: -15.0
-origin_y: -15.0
-resolution: 0.3
-transform_tolerance: 0.3
+origin_x: -15
+origin_y: -15
+resolution: 0.1
+
+rolling_window: true
 plugins:
    - {name: static_layer,         type: "costmap_2d::StaticLayer"}
    - {name: obstacle_layer,      type: "costmap_2d::ObstacleLayer"}

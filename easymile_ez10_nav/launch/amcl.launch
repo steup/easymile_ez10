@@ -9,21 +9,26 @@
   <arg name="ekf" default="false"/>
 
   <group ns="$(arg vehicle_id)">
-
-    <node name="point_to_laser" pkg="pointcloud_to_laserscan" type="pointcloud_to_laserscan_node">
-      <remap from="cloud_in" to="points_merged"/>
-      <param name="scan_time" value="1.0/10"/>
-      <param name="min_height" value="0.8"/>
+    <node name="points_to_laser" pkg="pointcloud_to_laserscan" type="pointcloud_to_laserscan_node">
+      <param name="target_frame" value="$(arg vehicle_id)/base_footprint"/>
+      <remap from="cloud_in" to="velo_clouds"/>
+      <param name="scan_time" value="1.0/$(arg scan_frequency)"/>
+      <param name="min_height" value="0.2"/>
+      <param name="max_height" value="1.5"/>
+      <param name="range_max" value="200"/>
     </node>
     
-    <node pkg="pointcloud_concatenate" type="pointcloud_concatenate_node" name="pc_concat">
+    <node pkg="nodelet" type="nodelet" name="pc_nodelet_manager" args="manager" output="screen" />
+
+    <node pkg="nodelet" type="nodelet" name="pc_concat" 
+        args="load lidar/ConcatenateTwoClouds pc_nodelet_manager" output="screen">
       <param name="target_frame" value="$(arg vehicle_id)/base_footprint" />    
       <param name="clouds" value="2" />
-      <param name="hz" value="10" />
+      <param name="hz" value="$(arg scan_frequency)" />
       <remap from="cloud_in1" to="velodyne_points_front" />
       <remap from="cloud_in2" to="velodyne_points_rear" />
-      <remap from="cloud_out" to="points_merged" />
-  </node>
+      <remap from="cloud_out" to="velo_clouds" />
+    </node>
 
 
   <node name="map_server" type="map_server" pkg="map_server" args="$(find easymile_ez10_nav)/maps/$(arg map).yaml">
