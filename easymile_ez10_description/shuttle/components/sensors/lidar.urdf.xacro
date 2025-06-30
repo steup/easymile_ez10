@@ -7,7 +7,7 @@
 
   <!-- Velodyne VLP16 -->
   <xacro:macro name="velodyne"
-    params="suffix hz:=${scan_frequency} samples:=1024 min_angle=-0.7 max_angle=0.7 organize_cloud:=true lasers:=16 collision_range:=0.3">
+    params="suffix hz:=${scan_frequency} samples:=1024 min_angle=-1.57 max_angle=1.57 organize_cloud:=false lasers:=16 collision_range:=0.3">
     <xacro:include filename="$(find velodyne_description)/urdf/VLP-16.urdf.xacro" />
     <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/utils.xacro" />
     <xacro:property name="name" value="velodyne_${suffix}" />
@@ -20,14 +20,13 @@
   </xacro:macro>
 
   <!-- Sick Safety Lidar -->
-  <xacro:macro name="sick_safety" params="suffix">
+  <xacro:macro name="sick_safety" params="suffix min_angle=-1.57 max_angle=1.57">
     <xacro:include filename="$(find sick_scan)/urdf/sick_lms1xx.urdf.xacro" />
     <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/utils.xacro" />
     <xacro:property name="name" value="sick_safety_${suffix}" />
-
     <xacro:sick_lms_1 name="${name}" parent="${calib[name]['parent']}" ns="${vehicle_id}"
-      ros_topic="sick_lms_${suffix}" length="0.105636" width="0.102301" height="0.161782" mass="1.1"
-      x_offset="0.052811" z_offset="-0.008195" min_range="0.1" max_range="0.5">
+     ros_topic="sick_lms_${suffix}" min_angle="${min_angle}" max_angle="${max_angle}" length="0.105636" width="0.102301" height="0.161782" mass="1.1"
+      x_offset="0.052811" z_offset="-0.008195" min_range="0.2" max_range="100">
       <xacro:calibration_origin />
     </xacro:sick_lms_1>
   </xacro:macro>
