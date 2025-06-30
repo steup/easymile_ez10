@@ -17,6 +17,7 @@
   <include file="$(find gazebo_ros)/launch/empty_world.launch">
     <arg name="world_name" value="$(find easymile_ez10_gazebo)/worlds/ovgu.world"/>
     <arg name="verbose" value="false"/>
+    <arg name="output" value="log"/>
   </include>
 	
   <include file="$(find easymile_ez10_gazebo)/launch/shuttle.launch">

@@ -49,6 +49,103 @@
         <pose>0 0 0 0 0 0</pose>
       </link>
     </model>
+
+
+
+      <!-- North Wall -->
+    <model name="wall_north">
+      <static>true</static>
+      <pose>197.002197 0 1 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>394.004395 1 2</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>394.004395 1 2</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <!-- South Wall -->
+    <model name="wall_south">
+      <static>true</static>
+      <pose>197.002197 -635.465511 1 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>394.004395 1 2</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>394.004395 1 2</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <!-- East Wall -->
+    <model name="wall_east">
+      <static>true</static>
+      <pose>394.004395 -317.732755 1 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1 635.465511 2</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1 635.465511 2</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+    <!-- West Wall -->
+    <model name="wall_west">
+      <static>true</static>
+      <pose>0 -317.732755 1 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box>
+              <size>1 635.465511 2</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box>
+              <size>1 635.465511 2</size>
+            </box>
+          </geometry>
+        </visual>
+      </link>
+    </model>
+
+
+
+
+
+
+
     <model name="office_building_25937647">
       <static>true</static>
       <pose>0 0 0 0 0 0</pose>
@@ -3039,11 +3136,11 @@
         <pose>0 0 0 0 0 0</pose>
       </link>
     </model>
-    <model name="Bib">
+    <model name="Bib2">
       <static>true</static>
       <pose>0 0 0 0 0 0</pose>
-      <link name="Bib">
-        <collision name="Bib">
+      <link name="Bib2">
+        <collision name="Bib2">
           <geometry>
             <polyline>
               <height>15.000000</height>
@@ -3069,7 +3166,7 @@
             </polyline>
           </geometry>
         </collision>
-        <visual name="Bib">
+        <visual name="Bib2">
           <material>
             <ambient>1 0 1 1</ambient>
             <diffuse>1 0 1 1</diffuse>
