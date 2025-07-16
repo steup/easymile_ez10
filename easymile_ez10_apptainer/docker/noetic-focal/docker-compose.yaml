@@ -1,0 +1,18 @@
+services:
+  aula:
+    build: .
+    container_name: aula-noetic-focal
+    volumes:
+      - /home/adrian/aula/map_ws:/workspace
+      - /home/adrian/aula/data:/data
+      - /tmp/.X11-unix:/tmp/.X11-unix
+
+    entrypoint: /entrypoint.sh
+    command: bash
+
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - DISABLE_ROS1_EOL_WARNINGS=True
+    network_mode: host
+    privileged: true
