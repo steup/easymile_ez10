@@ -1,0 +1,38 @@
+<launch>
+    <!-- Load Machine Config to start nodes remotely on nda pc -->
+    <include file="$(dirname)/ez10.launch.xml" />
+
+    <arg name="joystick_device_id" default="js0" />
+    <arg name="joystick_deadzone" default="0.05" />
+    <arg name="joystick_axis_rate" default="0.1" />
+
+    <!-- GamePad Reader -> Publishes CtrlSigs -->
+    <node machine="ez10" pkg="joy" type="joy_node" name="ROS_joy_btn_read_node" respawn="true">
+        <param name="dev" type="string" value="/dev/input/$(arg joystick_device_id)" />
+        <param name="deadzone" type="double" value="$(arg joystick_deadzone)" />
+        <param name="coalesce_interval" type="double" value="$(arg joystick_axis_rate)" />
+        <!-- <param name="padType" value="$(arg padType)" /> -->
+    </node>
+
+    <node machine="ez10" pkg="easymile_ez10_canbus_legacy_comm" type="but_publisher_ex"
+        name="user_btn_pub_node" />
+
+    <node machine="ez10" pkg="easymile_ez10_canbus_legacy_comm" type="can_chatter_ex"
+        name="user_CAN_send_node" />
+
+    <node machine="ez10" pkg="easymile_ez10_canbus_legacy_comm" type="can_reader_0x194_ex"
+        name="CAN_0x194_reader_node" />
+    <node machine="ez10" pkg="easymile_ez10_canbus_legacy_comm" type="can_reader_0x214_ex"
+        name="CAN_0x214_reader_node" />
+    <node machine="ez10" pkg="easymile_ez10_canbus_legacy_comm" type="can_reader_0x394_ex"
+        name="CAN_0x394_reader_node" />
+    <node machine="ez10" pkg="easymile_ez10_canbus_legacy_comm" type="can_reader_0x494_ex"
+        name="CAN_0x494_reader_node" />
+    <node machine="ez10" pkg="easymile_ez10_canbus_legacy_comm" type="can_reader_0x7A9_ex"
+        name="CAN_0x7A9_reader_node" />
+    <!-- 
+    <node pkg="easymile_ez10_canbus_legacy_comm" type="CANreadKinem_ex"
+        name="pubCanbus_CAN_vehicle_kinematics_reader_fallback_node" /> -->
+
+
+</launch>

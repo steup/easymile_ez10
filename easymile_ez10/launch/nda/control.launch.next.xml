@@ -1,0 +1,33 @@
+<launch>
+    <!-- Work in Progress: intended next generation of canbus writing -->
+    <arg name="gamepad_name" default="js0" />
+    <arg name="gamepad_type" default="NACON-GC-100" />
+
+    <arg name="deadzone" default="0.05" />
+    <arg name="autorepeat_rate" default="0.0" />
+    <arg name="coalesce_interval" default="0.1" />
+
+    <!-- Maximum velocity [m/s] for slow and fast modes -->
+    <arg name="slow_speed" value="0.5" />
+    <arg name="fast_speed" value="2.0" />
+
+    <!-- Load Machine Config to start nodes remotely on nda pc -->
+    <include file="$(dirname)/ez10.launch.xml" />
+
+    <!-- Launch GamePad (aka Joy): opens USB-Device, publishes Joy.msg -->
+    <node machine="ez10" pkg="joy" type="joy_node" name="joy_node" respawn="true">
+        <param name="dev_name" value="$(arg gamepad_name)" />
+        <param name="deadzone" value="$(arg deadzone)" />
+        <param name="autorepeat_rate" value="$(arg autorepeat_rate)" />
+        <param name="coalesce_interval" value="$(arg coalesce_interval)" />
+    </node>
+
+    <!-- Parse Joy.msg depending on type into CmdVel and ControlSignals.msg -->
+    <node machine="ez10" pkg="gamepad_parser" type="node" name="gamepad_parser_node">
+        <param name="gamepad_type" value="$(arg gamepad_type)" />
+        <param name="slow_speed" value="$(arg slow_speed)" />
+        <param name="fast_speed" value="$(arg fast_speed)" />
+    </node>
+
+
+</launch>

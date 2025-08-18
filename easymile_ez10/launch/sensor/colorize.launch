@@ -1,5 +1,5 @@
 <launch>
-    <arg name="nodelet_manager" default="velodyne_front/nodelet_manager" />
+    <arg name="manager" />
     <arg name="colorize_front" default="true" />
     <arg name="colorize_rear" default="true" />
     <arg name="colorize_velodyne" default="true" />

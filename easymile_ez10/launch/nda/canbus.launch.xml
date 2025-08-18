@@ -16,5 +16,6 @@
 
   <!-- <node machine="ez10" pkg="easymile_ez10_canbus_comm" type="canbus_writer.py"
     name="easymile_ez10_canbus_writer" /> -->
+  <include file="$(dirname)/control.launch.legacy.xml" />
 
 </launch>
