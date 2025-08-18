@@ -6,12 +6,15 @@
   <arg name="localization" default="pointcloud" />
   <!-- NOTE: Provide commandline argument or switch comments -->
   <!-- <arg name="localization" default="ros_localization" /> -->
+  <arg name="enable_move_base" default="true" />
+
   <arg name="map_dir" default="$(find easymile_ez10_nav)/maps" />
-  <arg name="map_name" default="speicher/static-2-fused-0-1.pcd" />
+  <!-- <arg name="map_name" default="speicher/static-2-fused-0-1" /> -->
+  <arg name="map_name" default="testfeld/testfeld-0-2" />
   <arg name="map_topic" default="/map/cloud" />
   <arg name="grid_topic" default="/map/grid" />
   <arg name="cloud_topic" default="velodyne/cloud" />
-  <arg name="nodelet_manager" default="velodyne_front/nodelet_manager" />
+  <arg name="nodelet_manager" default="sensor_manager" />
 
   <!-- Start one (of potentially many) shuttles -->
   <include file="$(find easymile_ez10)/launch/shuttle.launch">
@@ -30,7 +33,7 @@
   </include>
 
   <!-- Start the move-base to drive the shuttle -->
-  <include file="$(dirname)/move_base.launch">
+  <include file="$(dirname)/move_base.launch" if="$(arg enable_move_base)">
     <arg name="vehicle_id" value="$(arg vehicle_id)" />
   </include>
 </launch>

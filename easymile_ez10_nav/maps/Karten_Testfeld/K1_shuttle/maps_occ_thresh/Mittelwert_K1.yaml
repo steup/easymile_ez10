@@ -1,7 +1,0 @@
-image: Mittelwert_K1.pgm
-resolution: 0.100000
-origin: [-10.0, -8.0, 0.000000]
-negate: 0
-occupied_thresh: 0.1
-free_thresh: 0.09
-

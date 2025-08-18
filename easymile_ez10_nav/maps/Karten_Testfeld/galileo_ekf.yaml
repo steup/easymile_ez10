@@ -1,8 +1,0 @@
-image: galileo_ekf_2degreesleft.pgm
-resolution: 0.1
-#origin: [-30.6963, -32.8128, 0]
-origin: [-31.1133, -32.6588, 0]
-#0.516, 0.181
-negate: 0
-occupied_thresh: 0.2
-free_thresh: 0.19

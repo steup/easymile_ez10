@@ -1,7 +1,0 @@
-image: gmap005.pgm
-resolution: 0.100000
-origin: [-46.000000, -42.800000, 0.000000]
-negate: 0
-occupied_thresh: 0.65
-free_thresh: 0.196
-

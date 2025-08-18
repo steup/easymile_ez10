@@ -4,7 +4,7 @@
   <arg name="use_sim_time" default="false" />
 
   <group ns="$(arg vehicle_id)">
-    <node pkg="move_base" type="move_base" respawn="true" name="move_base">
+    <node pkg="move_base" type="move_base" respawn="true" name="move_base" output="screen">
 
       <rosparam command="load"
         file="$(find easymile_ez10_nav)/config/base_local_planner_params.yaml" />
@@ -30,10 +30,11 @@
       <param name="controller_patience" value="1.0" />
       <param name="clearing_rotation_allowed" value="false" />
       <param name="TebLocalPlannerROS/map_frame" value="$(arg vehicle_id)/odom" />
-      <param name="local_costmap/global_frame" value="$(arg vehicle_id)/map" />
-      <param name="global_costmap/global_frame" value="$(arg vehicle_id)/map" />
+      <param name="local_costmap/global_frame" value="map" /> <!-- $(arg vehicle_id)/ -->
+      <param name="global_costmap/global_frame" value="map" /> <!-- $(arg vehicle_id)/ -->
       <param name="local_costmap/robot_base_frame" value="$(arg vehicle_id)/base_footprint" />
       <param name="global_costmap/robot_base_frame" value="$(arg vehicle_id)/base_footprint" />
+      <remap from="map" to="/map/grid" />
     </node>
 
     <node pkg="easymile_ez10_gazebo"

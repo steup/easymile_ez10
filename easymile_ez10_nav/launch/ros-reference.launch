@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<!-- This launchfile orchestrates and the 2d-ros-localization stack -->
+<!-- Specifically, it launches a map-server and amcl -->
+<!-- Additionally, there are some tricks (aka base-stabilized) -->
+<!-- And it does the pointcloud concatenation and projection back into a laserscan -->
+
+<launch>
+  <arg name="map" />
+  <arg name="fake_imu" default="false" />
+  <arg name="fake_loc" default="false" />
+  <arg name="vehicle_id" default="" />
+  <arg name="tf_broadcast" default="true" />
+  <arg name="ekf" default="false" />
+
+  <group ns="$(arg vehicle_id)">
+
+    <node name="point_to_laser" pkg="pointcloud_to_laserscan" type="pointcloud_to_laserscan_node">
+      <remap from="cloud_in" to="points_merged" />
+      <param name="scan_time" value="1.0/10" />
+      <param name="min_height" value="0.8" />
+    </node>
+
+    <node pkg="pointcloud_concatenate" type="pointcloud_concatenate_node" name="pc_concat">
+      <param name="target_frame" value="$(arg vehicle_id)/base_footprint" />
+      <param name="clouds" value="2" />
+      <param name="hz" value="10" />
+      <remap from="cloud_in1" to="velodyne_points_front" />
+      <remap from="cloud_in2" to="velodyne_points_rear" />
+      <remap from="cloud_out" to="points_merged" />
+    </node>
+
+    <!-- TODO: tap into ros-localization here -->
+    <include file="$(find ros_localization)/launch/map_server.launch">
+      <arg name="frame_id" value="map" />
+    </include>
+    <!-- <node name="map_server" type="map_server" pkg="map_server"
+      args="$(find easymile_nav)/maps/$(arg map).yaml">
+      <param name="frame_id" value="$(arg vehicle_id)/map" />
+    </node> -->
+
+    <group unless="$(arg ekf)">
+      <node name="imu_to_tf" pkg="hector_imu_attitude_to_tf" type="imu_attitude_to_tf_node"
+        unless="$(arg fake_imu)">
+        <remap from="imu_topic" to="$(arg vehicle_id)/mti_10" />
+        <param name="base_stabilized_frame" value="$(arg vehicle_id)/base_stabilized" />
+        <param name="base_frame" value="$(arg vehicle_id)/base_link" />
+      </node>
+      <node name="base_footprint_provider" type="static_transform_publisher" pkg="tf2_ros"
+        args="0 0 1.673 0 0 0 $(arg vehicle_id)/base_footprint $(arg vehicle_id)/base_stabilized" />
+      <node name="fake_imu" type="static_transform_publisher" pkg="tf2_ros"
+        args="0 0 0 0 0 0 $(arg vehicle_id)/base_stabilized $(arg vehicle_id)/base_link" />
+    </group>
+
+    <!-- TODO: tap into ros-localization here? -->
+    <node name="amcl" pkg="amcl" type="amcl">
+      <param name="global_frame_id" value="$(arg vehicle_id)/map" />
+      <param name="odom_frame_id" value="$(arg vehicle_id)/odom" />
+      <param name="base_frame_id" value="$(arg vehicle_id)/base_footprint" />
+      <param name="tf_broadcast" value="$(arg tf_broadcast)" />
+    </node>
+  </group>
+</launch>
