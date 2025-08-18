@@ -1,6 +1,11 @@
 *.sif
 *.bag
 
+
+# Pointcloud / Maps
+*.pcd
+*.ply
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
