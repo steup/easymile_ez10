@@ -1,0 +1,7 @@
+<launch>
+    <arg name="config" />
+    <arg name="enable_shuttle" default="true" />
+
+    <include file="$(find easymile_ez10)/launch/shuttle.launch" if="$(arg enable_shuttle)" />
+    <node pkg="rviz" type="rviz" name="rviz" args="-d $(arg config)" required="true" />
+</launch>

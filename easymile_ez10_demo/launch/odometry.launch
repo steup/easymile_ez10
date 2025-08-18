@@ -1,0 +1,9 @@
+<launch>
+    <arg name="config" default="$(find easymile_ez10_demo)/rviz/odometry.rviz" />
+    <arg name="enable_shuttle" default="true" />
+
+    <include file="$(dirname)/base.launch.xml">
+        <arg name="config" value="$(arg config)" />
+        <arg name="enable_shuttle" value="$(arg enable_shuttle)" />
+    </include>
+</launch>
