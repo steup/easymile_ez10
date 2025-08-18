@@ -11,21 +11,21 @@
       imu/data
       joint_states
       
-      pylon_camera_node_front/camera_info
-      pylon_camera_node_front/image_raw/compressed
-      pylon_camera_node_rear/camera_info
-      pylon_camera_node_rear/image_raw/compressed
+      front/pylon_camera/camera_info
+      front/pylon_camera/image_raw/compressed
+      rear/pylon_camera/camera_info
+      rear/pylon_camera/image_raw/compressed
 
-      velodyne_front/cloud
-      velodyne_rear/cloud
+      front/velodyne/cloud
+      rear/velodyne/cloud
       
-      sick_longrange_front/cloud
-      sick_longrange_rear/cloud
+      front/longrange/cloud
+      rear/longrange/cloud
       
-      safety_front_left/cloud
-      safety_front_right/cloud
-      safety_rear_left/cloud
-      safety_rear_right/cloud
+      front/left/safety/cloud
+      front/right/safety/cloud
+      rear/left/safety/cloud
+      rear/right/safety/cloud
       ">
     </node>
   </group>

@@ -72,10 +72,10 @@
     </include> -->
 
     <!-- Concatenate all pointclouds into one used for localization -->
-    <!-- <include file="$(dirname)/sensor/concatenate.launch">
+    <include file="$(dirname)/sensor/concatenate.launch">
       <arg name="vehicle_id" value="$(arg vehicle_id)" />
       <arg name="manager" value="sensor_manager" />
-    </include> -->
+    </include>
 
   </group>
 </launch>
