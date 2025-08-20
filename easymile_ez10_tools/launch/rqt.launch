@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+
+<launch>
+  <arg name="config" default="demo"/>
+  <node name="rqt" pkg="rqt_gui" type="rqt_gui" respawn="true" args="-p $(find easymile_ez10_tools)/config/$(arg config).perspective"/>
+</launch>

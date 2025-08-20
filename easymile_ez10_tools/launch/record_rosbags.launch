@@ -1,0 +1,51 @@
+<!--This launch file records (all / relevant) sensor messages into a rosbag file-->
+<launch>
+  <arg name="vehicle_id" default="vehicle_1"/>
+  <group ns="$(arg vehicle_id)">
+    <node pkg="rosbag" type="record" name="rosbag_record"
+          args="record --lz4 -o $(find easymile_ez10_tools)/bags/$(arg vehicle_id)
+      /tf
+      /tf_static
+      /map_cloud
+      /map_grid
+      /map_metadata
+      ackermann_cmd
+      canbus/battery/energy
+      canbus/battery/health
+      canbus/bms0
+      canbus/bms1
+      canbus/bms2
+      canbus/bms3
+      canbus/climate_control
+      canbus/front_traction_status
+      canbus/kinematics
+      canbus/vehicle_safety
+      odom
+      imu/data
+      cmd_vel
+      joint_states
+      joy
+      move_base_simple/goal
+      move_base/current_goal
+      move_base/local_costmap/costmap
+      move_base/global_costmap/costmap
+      move_base/GlobalPlanner/plan
+      move_base/TebLocalPlannerROS/local_plan
+      vlp_rear/velodyne_points
+      vlp_front/velodyne_points
+      front/left/safety/cloud
+      front/right/safety/cloud
+      front/longrange/cloud
+      front/velodyne/cloud
+      front/pylon_camera/camera_info
+      front/pylon_camera/image_raw/compressed
+      rear/left/safety/cloud
+      rear/left/safety/cloud
+      rear/longrange/cloud
+      rear/velodyne/cloud
+      rear/pylon_camera/camera_info
+      rear/pylon_camera/image_raw/compressed
+      ">
+    </node>
+  </group>
+</launch>

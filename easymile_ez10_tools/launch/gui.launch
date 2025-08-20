@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+
+<launch>
+	<arg name="config" default="demo"/>
+	<include file="$(find easymile_ez10_tools)/launch/rviz.launch">
+		<arg name="config" value="$(arg config)"/>
+	</include>
+	<include file="$(find easymile_ez10_tools)/launch/rqt.launch">
+		<arg name="config" value="$(arg config)"/>
+	</include>
+</launch>

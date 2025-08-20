@@ -1,10 +1,12 @@
+<?xml version="1.0"?>
+
 <launch>
-    <arg name="config" default="$(find easymile_ez10_demo)/rviz/testfeld.rviz" />
+    <arg name="gui" default="true" />
 
     <include file="$(find easymile_ez10_nav)/launch/navigation.launch">
-        <arg name="enable_move_base" value="false" />
-        <arg name="map_name" value="testfeld/testfeld-0-2.pcd" />
+        <arg name="enable_move_base" value="true" />
+        <arg name="map_name" value="testfeld/testfeld-0-2" />
     </include>
 
-    <node pkg="rviz" type="rviz" name="rviz" args="-d $(arg config)" required="true" />
+    <include file="$(find easymile_ez10_tools)/launch/gui.launch" if="$(arg gui)"/>
 </launch>

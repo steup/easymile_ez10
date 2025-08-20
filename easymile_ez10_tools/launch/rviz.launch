@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+
+<launch>
+	<arg name="config" default="demo"/>
+  <node name="rviz" pkg="rviz" type="rviz" respawn="true" args="-d $(find easymile_ez10_tools)/config/$(arg config).rviz"/>
+</launch>
