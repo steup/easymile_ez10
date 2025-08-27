@@ -31,7 +31,7 @@ Panels:
   - Class: rviz/Time
     Name: Time
     SyncMode: 0
-    SyncSource: SafetyFrontLeft
+    SyncSource: RearCloud
 Preferences:
   PromptSaveOnExit: true
 Toolbars:
@@ -279,35 +279,20 @@ Visualization Manager:
               Value: true
             Grid: true
             LongRange:
-              LongFrontColor: true
-              LongRangeConcat: true
-              LongRearColor: true
-              LongrangeFront: true
-              LongrangeRear: true
+              "": true
               Value: true
             RobotModel: true
             Safety:
-              ConcatScan: true
-              SafetyConcat: true
-              SafetyFrontLeft: true
-              SafetyFrontRight: true
-              SafetyRearLeft: true
-              SafetyRearRight: true
+              "": true
               Value: true
             TF: true
             Value: true
             Velodyne:
-              FrontCloud: true
-              FrontColor: true
-              FrontVelodyne: true
-              RearCloud: true
-              RearColor: true
-              RearVelodyne: true
+              "": true
               Value: true
-              VeloyneConcat: true
           Zoom Factor: 0.949999988079071
         - Class: rviz/Camera
-          Enabled: false
+          Enabled: true
           Image Rendering: background and overlay
           Image Topic: /vehicle_1/pylon_camera_node_rear/image_raw
           Name: RearCamera
@@ -315,7 +300,7 @@ Visualization Manager:
           Queue Size: 2
           Transport Hint: raw
           Unreliable: false
-          Value: false
+          Value: true
           Visibility:
             Axes: true
             Camera:
@@ -323,32 +308,17 @@ Visualization Manager:
               Value: true
             Grid: true
             LongRange:
-              LongFrontColor: true
-              LongRangeConcat: true
-              LongRearColor: true
-              LongrangeFront: true
-              LongrangeRear: true
+              "": true
               Value: true
             RobotModel: true
             Safety:
-              ConcatScan: true
-              SafetyConcat: true
-              SafetyFrontLeft: true
-              SafetyFrontRight: true
-              SafetyRearLeft: true
-              SafetyRearRight: true
+              "": true
               Value: true
             TF: true
             Value: true
             Velodyne:
-              FrontCloud: true
-              FrontColor: true
-              FrontVelodyne: true
-              RearCloud: true
-              RearColor: true
-              RearVelodyne: true
+              "": true
               Value: true
-              VeloyneConcat: true
           Zoom Factor: 1
       Enabled: false
       Name: Camera
@@ -900,7 +870,7 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz/Orbit
-      Distance: 68.13439178466797
+      Distance: 31.567707061767578
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
@@ -908,17 +878,17 @@ Visualization Manager:
         Value: false
       Field of View: 0.7853981852531433
       Focal Point:
-        X: -6.087520599365234
-        Y: 4.800118446350098
-        Z: 1.314168095588684
+        X: -0.5587186217308044
+        Y: -1.5427131652832031
+        Z: 0.18123304843902588
       Focal Shape Fixed Size: true
-      Focal Shape Size: 0.05000000074505806
+      Focal Shape Size: 1
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 1.5697963237762451
+      Pitch: 0.4997979700565338
       Target Frame: vehicle_1/base_link
-      Yaw: 3.12434983253479
+      Yaw: 0.16619913280010223
     Saved: ~
 Window Geometry:
   Displays:

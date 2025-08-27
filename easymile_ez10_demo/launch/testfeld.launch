@@ -8,5 +8,8 @@
         <arg name="map_name" value="testfeld/testfeld-0-2" />
     </include>
 
-    <include file="$(find easymile_ez10_tools)/launch/gui.launch" if="$(arg gui)"/>
+    <include file="$(dirname)/gui/gui.launch.xml" if="$(arg gui)">
+        <arg name="rqt" value="demo" />
+        <arg name="rviz" value="testfeld" />
+    </include>
 </launch>

@@ -1,0 +1,7 @@
+<launch>
+    <arg name="config_dir" default="$(find easymile_ez10_demo)/rviz" />
+    <arg name="config" default="testfeld" />
+
+    <node pkg="rviz" type="rviz" respawn="true" name="rviz"
+        args="-d $(find easymile_ez10_demo)/rviz/$(arg config).rviz" />
+</launch>

@@ -1,10 +1,13 @@
 <launch>
-    <arg name="config" default="$(find easymile_ez10_demo)/rviz/speicher.rviz" />
+    <arg name="gui" default="true" />
 
     <include file="$(find easymile_ez10_nav)/launch/navigation.launch">
         <arg name="enable_move_base" value="false" />
         <arg name="map_name" value="speicher/static-2-fused-0-1" />
     </include>
 
-    <node pkg="rviz" type="rviz" name="rviz" args="-d $(arg config)" required="true" />
+    <include file="$(dirname)/gui/gui.launch.xml" if="$(arg gui)">
+        <arg name="rqt" value="demo" />
+        <arg name="rviz" value="speicher" />
+    </include>
 </launch>
