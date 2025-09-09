@@ -4,7 +4,7 @@ chassis:
   length: 3.942
   width: 1.998
   height: 2.872
-  mass: 1000
+  mass: 2800
 
 wheels:
   base: 2.8        # Radstand (wheelbase)
