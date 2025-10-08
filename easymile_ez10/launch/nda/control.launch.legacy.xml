@@ -30,9 +30,4 @@
         name="CAN_0x494_reader_node" />
     <node machine="ez10" pkg="easymile_ez10_canbus_legacy_comm" type="can_reader_0x7A9_ex"
         name="CAN_0x7A9_reader_node" />
-    <!-- 
-    <node pkg="easymile_ez10_canbus_legacy_comm" type="CANreadKinem_ex"
-        name="pubCanbus_CAN_vehicle_kinematics_reader_fallback_node" /> -->
-
-
 </launch>
