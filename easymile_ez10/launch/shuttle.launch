@@ -66,6 +66,8 @@
       <arg name="vehicle_id" value="$(arg vehicle_id)" />
     </include>
 
+    <!-- <include file="$(find fusion_localization)/launch/fusion_localization.launch" /> -->
+
     <!-- Cosmetic Code - makes for good visualizations: -->
     <!-- <include file="$(dirname)/sensor/colorize.launch" >
       <arg name="manager" value="sensor_manager" />
