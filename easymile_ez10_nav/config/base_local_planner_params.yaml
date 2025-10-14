@@ -15,9 +15,9 @@ TebLocalPlannerROS:
  # Robot
          
  transform_tolerance: 0.5
- max_vel_x: 3
+ max_vel_x: 5
  max_vel_x_backwards: 2
- max_vel_theta: 1
+ max_vel_theta: 2
  acc_lim_x: 2.5
  acc_lim_backwards: 1.5
  acc_lim_theta: 0.5

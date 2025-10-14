@@ -18,7 +18,7 @@ obstacle_layer:
   data_type: PointCloud2, 
   clearing: true, 
   topic: velodyne_points_front,
-  max_obstacle_height: 3.5,
+  max_obstacle_height: 5.0,
   min_obstacle_height: 0.6,
   obstacle_range: 100.0,
   raytrace_range: 100.0,
@@ -30,7 +30,7 @@ obstacle_layer:
   data_type: PointCloud2, 
   clearing: true, 
   topic: velodyne_points_rear,
-  max_obstacle_height: 3.5,
+  max_obstacle_height: 5.0,
   min_obstacle_height: 0.6,
   obstacle_range: 100.0,
   raytrace_range: 100.0,
@@ -41,11 +41,11 @@ obstacle_layer:
  ldmrs_front: {
   data_type: PointCloud2, 
   clearing: true, 
-  obstacle_range: 300.0,
-  raytrace_range: 300.0,
-  max_obstacle_height: 4.5,
-  min_obstacle_height: 0.0,
-  topic: ldrms_front,
+  obstacle_range: 500.0,
+  raytrace_range: 500.0,
+  max_obstacle_height: 10.0,
+  min_obstacle_height: 1.0,
+  topic: sick_longrange_points_front,
   observation_persistence: 1,
   marking: true 
  }
@@ -53,25 +53,13 @@ obstacle_layer:
  ldmrs_rear: {
   data_type: PointCloud2, 
   clearing: true, 
-  obstacle_range: 300.0,
-  raytrace_range: 300.0,
-  max_obstacle_height: 4.5,
-  min_obstacle_height: 0.0,
-  topic: ldrms_rear,
+  obstacle_range: 500.0,
+  raytrace_range: 500.0,
+  max_obstacle_height: 10.0,
+  min_obstacle_height: 1.0,
+  topic: sick_longrange_points_rear,
   observation_persistence: 1,
   marking: true 
- }
- 
- velodyne_rear: {
-  data_type: PointCloud2, 
-  clearing: true, 
-  marking: true, 
-  topic: velodyne_points_rear,
-  max_obstacle_height: 3.5,
-  min_obstacle_height: 0.2,
-  obstacle_range: 20.0,
-  raytrace_range: 21.0,
-  observation_persistence: 1
  }
  
 inflation_layer:

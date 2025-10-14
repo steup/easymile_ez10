@@ -16,49 +16,76 @@
 
     <node pkg="nodelet" type="nodelet" name="pc_nodelet_manager" args="manager" output="screen" />
 
-    <include file="$(find your_package)/launch/concatenate_two_clouds.launch">
-      <param name="name" value="concat_pointclouds" />
-      <param name="cloud_in1" value="sick_longrange_points_front" />
-      <param name="cloud_in2" value="sick_longrange_points_rear" />
-      <param name="cloud_out" value="velo_clouds" />
-      <param name="target_frame" value="base_link" />
-      <param name="nodelet_manager" value="pc_nodelet_manager" />
+    <include file="$(find pointcloud_concatenate)/launch/concatenate_two_clouds.launch">
+      <arg name="name" value="concat_velo" />
+      <arg name="cloud_in1" value="velodyne_points_front" />
+      <arg name="cloud_in2" value="velodyne_points_rear" />
+      <arg name="cloud_out" value="velo_clouds" />
+      <arg name="target_frame" value="$(arg vehicle_id)/base_link" />
+      <arg name="nodelet_manager" value="pc_nodelet_manager" />
+    </include>
+
+    <include file="$(find pointcloud_concatenate)/launch/concatenate_two_clouds.launch">
+      <arg name="name" value="concat_sick" />
+      <arg name="cloud_in1" value="sick_longrange_points_front" />
+      <arg name="cloud_in2" value="sick_longrange_points_rear" />
+      <arg name="cloud_out" value="sick_clouds" />
+      <arg name="target_frame" value="$(arg vehicle_id)/base_link" />
+      <arg name="nodelet_manager" value="pc_nodelet_manager" />
+    </include>
+
+    <include file="$(find pointcloud_concatenate)/launch/concatenate_two_clouds.launch">
+      <arg name="name" value="concat_all" />
+      <arg name="cloud_in1" value="velo_clouds" />
+      <arg name="cloud_in2" value="sick_clouds" />
+      <arg name="cloud_out" value="all_clouds" />
+      <arg name="target_frame" value="$(arg vehicle_id)/base_link" />
+      <arg name="nodelet_manager" value="pc_nodelet_manager" />
     </include>
 
     <!-- <node pkg="nodelet" type="nodelet" name="pc_concat"  -->
     <!--     args="load lidar/ConcatenateTwoClouds pc_nodelet_manager" output="screen"> -->
-    <!--   <param name="target_frame" value="$(arg vehicle_id)/base_link" />     -->
+    <!--   <param name="target_frame" value="$(arg vehicle_id)/base_footprint" />     -->
     <!--   <param name="clouds" value="2" /> -->
     <!--   <param name="hz" value="$(arg scan_frequency)" /> -->
-      <!-- <remap from="cloud_in1" to="velodyne_points_front" /> -->
-      <!-- <remap from="cloud_in2" to="velodyne_points_rear" /> -->
-    <!---->
-    <!--   <remap from="cloud_in1" to="sick_longrange_points_front" /> -->
-    <!--   <remap from="cloud_in2" to="sick_longrange_points_rear" /> -->
+    <!--   <remap from="cloud_in1" to="velodyne_points_front" /> -->
+    <!--   <remap from="cloud_in2" to="velodyne_points_rear" /> -->
     <!--   <remap from="cloud_out" to="velo_clouds" /> -->
     <!-- </node> -->
 
     <node name="points_to_laser" pkg="pointcloud_to_laserscan" type="pointcloud_to_laserscan_node">
-      <param name="target_frame" value="$(arg vehicle_id)/base_footprint"/>
-      <remap from="cloud_in" to="velo_clouds"/>
+      <param name="target_frame" value="$(arg vehicle_id)/base_link"/>
+      <remap from="cloud_in" to="all_clouds"/>
       <param name="scan_time" value="1.0/$(arg scan_frequency)"/>
       <param name="min_height" value="0.1"/>
       <param name="max_height" value="10"/>
-      <param name="range_max" value="500"/>
+      <param name="range_max" value="2000"/>
     </node>
 
+    <node name="imu_to_tf" pkg="hector_imu_attitude_to_tf" type="imu_attitude_to_tf_node" unless="$(arg fake_imu)">
+      <remap from="imu_topic" to="/$(arg vehicle_id)/mti_10"/>
+      <param name="base_stabilized_frame" value="$(arg vehicle_id)/base_stabilized"/>
+      <param name="base_frame" value="$(arg vehicle_id)/base_link"/>
+    </node>
+
+    <node name="base_footprint_provider" type="static_transform_publisher" pkg="tf2_ros"
+          args="0 0 0 0 0 0 $(arg vehicle_id)/base_footprint $(arg vehicle_id)/base_stabilized" />
+    <node name="fake_imu" type="static_transform_publisher" pkg="tf2_ros" 
+          args="0 0 0 0 0 0 $(arg vehicle_id)/base_stabilized $(arg vehicle_id)/base_link" if="$(arg fake_imu)" />
+    <node name="fake_loc" type="static_transform_publisher" pkg="tf2_ros" 
+          args="0 0 0 0 0 0 $(arg vehicle_id)/map $(arg vehicle_id)/odom" if="$(arg fake_loc)" />
 
 
-  <group ns="$(arg vehicle_id)">
+
 
     <node name="gmapping" pkg="gmapping" type="slam_gmapping">
-      <remap from="scan" to="$(arg vehicle_id)/LaserScan" />
+      <remap from="scan" to="$(arg vehicle_id)/scan" />
       <param name="base_frame" value="$(arg vehicle_id)/base_link" />
       <param name="map_frame" value="$(arg vehicle_id)/map" />
       <param name="odom_frame" value="$(arg vehicle_id)/odom" />
-      <param name="resolution" value="0.2" />
-      <param name="max_range" value="500" />
-      <param name="max_Urange" value="400" />
+      <param name="resolution" value="0.3" />
+      <param name="max_range" value="1000" />
+      <param name="max_Urange" value="8000" />
     </node>
   </group>
 </launch>

@@ -5,7 +5,7 @@ update_frequency: 2.0
 publish_frequency: 1.0
 transform_tolerance: 0.3
 
-origin_x: -250
+origin_x: -200
 origin_y: -400  
 width: 500
 height: 800
