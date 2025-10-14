@@ -56,6 +56,7 @@
       <axis xyz="0 0 -1" />
       <limit lower="${-wheel_travel / 2}" upper="${wheel_travel / 2}"
         effort="${shock_eff_limit}" velocity="${shock_vel_limit}" />
+      <dynamics damping="500.0" />
     </joint>
     <transmission name="${lr_prefix}_${fr_prefix}_shock_trans">
       <type>transmission_interface/SimpleTransmission</type>
@@ -129,6 +130,7 @@
       <child link="${lr_prefix}_${fr_prefix}_wheel" />
       <origin rpy="${radians(90)} 0 0" />
       <axis xyz="0 0 -1" />
+      <dynamics damping="5.0"/>
       <!--<limit
       effort="${axle_eff_limit}" velocity="${axle_vel_limit}"/> -->
     </joint>

@@ -26,7 +26,7 @@
     <xacro:property name="name" value="sick_safety_${suffix}" />
     <xacro:sick_lms_1 name="${name}" parent="${calib[name]['parent']}" ns="${vehicle_id}"
      ros_topic="sick_lms_${suffix}" min_angle="${min_angle}" max_angle="${max_angle}" length="0.105636" width="0.102301" height="0.161782" mass="1.1"
-      x_offset="0.052811" z_offset="-0.008195" min_range="0.2" max_range="100">
+      x_offset="0.052811" z_offset="-0.008195" min_range="0.2" max_range="20">
       <xacro:calibration_origin />
     </xacro:sick_lms_1>
   </xacro:macro>
