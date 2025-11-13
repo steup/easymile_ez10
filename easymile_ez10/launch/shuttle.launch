@@ -4,7 +4,7 @@
   <arg name="vehicle_id" default="vehicle_1" />
 
   <arg name="enable_odometry" default="true" />
-  <arg name="enable_imu" default="false" />
+  <arg name="enable_imu" default="true" />
   <arg name="enable_gps" default="false" />
   <arg name="enable_camera" default="true" />
   <arg name="enable_velodyne" default="true" />

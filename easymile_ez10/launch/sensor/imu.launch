@@ -10,12 +10,15 @@
   </node>
 
   <!-- TODO: doesnt work yet, as the orientation isnt accumulated -->
-  <!-- NOTE: maybe update xsens driver -->
+  <!-- TODO: Should work once we have a robot_localization stack :) -->
   <!-- <node name="imu_to_tf" pkg="hector_imu_attitude_to_tf" type="imu_attitude_to_tf_node">
     <remap from="imu_topic" to="imu/data" />
     <param name="base_stabilized_frame" value="$(arg vehicle_id)/base_stabilized" />
     <param name="base_frame" value="$(arg vehicle_id)/base_link" />
-    </node> -->
+  </node> -->
 
   <!-- TODO: publish base_footprint -> base_stabilized -->
+  <include file="$(find easymile_ez10)/launch/fake/base_stabilized.launch">
+    <arg name="vehicle_id" value="$(arg vehicle_id)" />
+  </include>
 </launch>
