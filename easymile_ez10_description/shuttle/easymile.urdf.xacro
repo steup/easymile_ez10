@@ -68,8 +68,6 @@ Gazebo Requirements:
   <xacro:gps suffix="rear" /> -->
 
   <!-- IMU -->
-  <xacro:mti_10 parent="base_plate" name="mti_10">
-    <orign xyz="0 0 0" rpy="0 0 0" />
-  </xacro:mti_10>
+  <xacro:imu name="mti_10" />
 
 </robot>

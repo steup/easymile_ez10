@@ -22,12 +22,12 @@
 
 
   <!-- XSENS MTI10 IMU -->
-  <xacro:macro name="imu">
+  <xacro:macro name="imu" params="name:='mti_10'">
     <xacro:include filename="$(find xsens_mti_driver)/urdf/MTi_10.urdf.xacro" />
     <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/utils.xacro" />
-    <xacro:property name="name" value="imu" />
+    <xacro:property name="name" value="mti_10" />
 
-    <xacro:mti_10 name="mti_10" parent="${calib[name]['parent']}" topic="mti_10" update_rate="100"
+    <xacro:mti_10 name="${name}" parent="${calib[name]['parent']}" topic="${name}" update_rate="100"
       noise="0.000">
       <xacro:calibration_origin />
     </xacro:mti_10>

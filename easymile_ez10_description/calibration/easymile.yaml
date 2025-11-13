@@ -180,13 +180,13 @@ gps_rear:
     y: 0
 
 ## XSENS MTI10 IMU
-imu:
+mti_10:
   parent: base_plate
   position:
     x:  0.0
     y:  0.0
     z:  0.0
   orientation:
-    r: 0
-    p: 0
-    y: 0
+    r: -0.01760445
+    p: 0.00616899
+    y: 0.0
