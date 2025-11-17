@@ -1,5 +1,22 @@
-<?xml version="1.0"?>
+<?xml version="1.0" encoding="UTF-8"?>
+
 <launch>
-    <!-- TODO: include gps launch file -->
-    <!-- TODO: might need http://wiki.ros.org/timed_roslaunch -->
+
+    <!-- GPS Front -->
+    <include file="$(find ublox_gps)/launch/ublox_gps_f9p_front.launch" >
+    </include>
+    
+    <!-- GPS Rear -->
+    <include file="$(find ublox_gps)/launch/ublox_gps_f9p_rear.launch" >
+    </include>
+    
+    <!-- NTRIP -->
+    <node name="ntrip_client" pkg="ublox_gps" type="ntrip.py"/>
+    
+    <!-- GPS Heading -->
+    <node name="gps_heading" pkg="ublox_gps" type="get_bearing.py">
+    	<!--remap from="gps_front/fix" to="gps_shuttle/fix"/-->
+    	<!--remap from="gps_rear/fix" to="gps2_shuttle/fix"/-->
+    </node>
+       
 </launch>
