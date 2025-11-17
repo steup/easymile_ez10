@@ -1,0 +1,5 @@
+device: /dev/GNSS_Rear
+frame_id: /vehicle_1/gps_rear_link
+uart1:
+  baudrate: 115200
+config_on_startup: false

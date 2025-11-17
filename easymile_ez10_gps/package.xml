@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>easymile_ez10_gps</name>
+  <version>0.0.1</version>
+  <description>Support for dual ublox gps on easymile ez10.</description>
+
+  <maintainer email="Mansour.Abboud@ifak.eu">Mansour Abboud</maintainer>
+  <license>MIT</license>
+  <author email="Mansour.Abboud@ifak.eu">Mansour Abboud</author>
+  <author email="steup@ovgu.de">Christoph Steup</author>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <exec_depend>ublox_gps</exec_depend>
+
+</package>
