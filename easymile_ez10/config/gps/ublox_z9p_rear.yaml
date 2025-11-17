@@ -1,4 +1,4 @@
-device: /dev/GNSS_Rear
+device: /dev/GNSS_Back
 frame_id: /vehicle_1/gps_rear_link
 uart1:
   baudrate: 115200

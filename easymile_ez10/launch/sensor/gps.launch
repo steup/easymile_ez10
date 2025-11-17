@@ -3,19 +3,19 @@
 <launch>
 
     <!-- GPS Front -->
-	<include file="$(find ublox_gps)/launch/ublox_gps_f9p.launch" >
+	<include file="$(find easymile_ez10_gps)/launch/ublox_gps_f9p.launch" >
 		<arg name="location" value="front"/>
     </include>
     
     <!-- GPS Rear -->
-    <include file="$(find ublox_gps)/launch/ublox_gps_f9p.launch" >
+    <include file="$(find easymile_ez10_gps)/launch/ublox_gps_f9p.launch" >
 		<arg name="location" value="rear"/>
     </include>
     
     <!-- NTRIP -->
-    <node name="ntrip_client" pkg="ublox_gps" type="ntrip.py"/>
+    <node name="ntrip_client" pkg="easymile_ez10_gps" type="ntrip.py"/>
     
     <!-- GPS Heading -->
-	<node name="gps_heading" pkg="ublox_gps" type="get_bearing.py"/>
+    <node name="gps_heading" pkg="easymile_ez10_gps" type="get_bearing.py"/>
        
 </launch>
