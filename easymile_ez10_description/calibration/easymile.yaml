@@ -61,61 +61,62 @@ sick_safety_front_left:
   # provide position of sensor 'mount point'. Actual origin of
   # laser is offset in x=0.0549 and z=0.0367 in manufacturer urdf 
   position:
-    x: 1.86
-    y: 0.95
-    z: 0.3
+    x: 1.80
+    y: 0.85
+    z: 0.32
   orientation:
     r: ${radians(180)}
     p: 0
     y: ${radians(45)}
 
 sick_safety_front_right:
-  parent: sick_safety_front_left_laser
+  parent: base_link
   # provide position of sensor 'mount point'. Actual origin of
   # laser is offset in x=0.0549 and z=0.0367 in manufacturer urdf 
   position:
-    x: -1.25777825
-    y:  1.22011132
-    z:  0.0
+    x:  1.80
+    y: -0.85
+    z:  0.32
   orientation:
-    r: 0
+    r: ${radians(180)}
     p: 0
-    y: 1.57925958
+    y: ${radians(-45)}
 
 sick_safety_rear_left:
-  parent: sick_safety_front_left_laser
+  parent: base_link
   # provide position of sensor 'mount point'. Actual origin of
   # laser is offset in x=0.0549 and z=0.0367 in manufacturer urdf 
   position:
-    x: -2.62547433
-    y: -2.70755421
-    z:  0.0
+    x: -1.80
+    y:  0.85
+    z:  0.32
   orientation:
-    r: 0
+    r: ${radians(180)}
     p: 0
-    y: -1.56420707
-    
+    y: ${radians(180-45)}
+
 sick_safety_rear_right:
-  parent: sick_safety_front_left_laser
+  parent: base_link
   # provide position of sensor 'mount point'. Actual origin of
   # laser is offset in x=0.0549 and z=0.0367 in manufacturer urdf 
   position:
-    x: -3.84220802
-    y: -1.45821626
-    z:  0.0
+    x: -1.80
+    y: -0.85
+    z:  0.32
   orientation:
-    r:  0
-    p:  0
-    y: -3.10499741
+    r: ${radians(180)}
+    p: 0
+    y: ${radians(180+45)}
+
 
 ## Sick LongRange
 sick_longrange_front:
   # Visually adjusted to match front velodyne and camera
   parent: base_link
   position:
-    x:  0.8
-    y:  0.0
-    z:  2.8
+    x: 0.75
+    y: 0.0
+    z: 2.63
   orientation:
     r: 0
     p: 0
@@ -125,9 +126,9 @@ sick_longrange_rear:
   # Visually adjusted to match rear velodyne and camera
   parent: base_link
   position:
-    x: -0.8
+    x: -0.75
     y:  0.0
-    z:  2.8
+    z:  2.63
   orientation:
     r: 0
     p: 0
@@ -160,9 +161,9 @@ camera_rear:
 gps_front:
   parent: base_link
   position:
-    x: 0.55
+    x: 0.65
     y: 0.0
-    z: 2.87
+    z: 2.78
   orientation:
     r: 0
     p: 0
@@ -171,9 +172,9 @@ gps_front:
 gps_rear:
   parent: base_link
   position:
-    x: -0.55
+    x: -0.65
     y: 0.0
-    z: 2.87
+    z: 2.78
   orientation:
     r: 0
     p: 0

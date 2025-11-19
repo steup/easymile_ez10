@@ -1,9 +1,11 @@
 # docker build --tag=aula-noetic-focal .
 # apptainer build aula-noetic-focal.sif docker-daemon://aula-noetic-focal:latest
-FROM osrf/ros:noetic-desktop-full-focal
+FROM osrf/ros:noetic-desktop-full-focal@sha256:f138c82f326f179e8510eb03f40ee7ccaf16538e5577ab8550af74c4e12616de
 
 ARG DEBIAN_FRONTEND=noninteractive
 ARG INSTALL_DIRECTORY=/usr
+
+ENV DISABLE_ROS1_EOL_WARNINGS=True
 
 # Update Base System
 RUN apt update && apt upgrade -y && apt autoremove -y && rm -rf /var/lib/apt/lists/*
@@ -51,6 +53,3 @@ RUN apt update && apt install -y \
     && rm -rf /var/lib/apt/lists/*
 
 RUN apt update && apt install -y parallel python3-tqdm && rm -rf /var/lib/apt/lists/*
-    
-COPY entrypoint.sh /entrypoint.sh
-WORKDIR /workspace
