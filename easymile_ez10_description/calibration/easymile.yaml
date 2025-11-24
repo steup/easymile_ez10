@@ -115,7 +115,7 @@ sick_longrange_front:
   parent: base_link
   position:
     x: 0.75
-    y: 0.0
+    y: 0.03
     z: 2.63
   orientation:
     r: 0
@@ -127,7 +127,7 @@ sick_longrange_rear:
   parent: base_link
   position:
     x: -0.75
-    y:  0.0
+    y:  0.03
     z:  2.63
   orientation:
     r: 0
@@ -162,8 +162,8 @@ gps_front:
   parent: base_link
   position:
     x: 0.65
-    y: 0.0
-    z: 2.78
+    y: 0.03
+    z: 2.765
   orientation:
     r: 0
     p: 0
@@ -173,7 +173,7 @@ gps_rear:
   parent: base_link
   position:
     x: -0.65
-    y: 0.0
+    y: 0.03
     z: 2.78
   orientation:
     r: 0
