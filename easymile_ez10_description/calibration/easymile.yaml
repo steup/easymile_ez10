@@ -187,7 +187,11 @@ mti_10:
     x:  0.0
     y:  0.0
     z:  0.0
+  # Here I tried to manually find the rotation
+  # that reduces drift when plugged in as the
+  # only source into the robot_localization ekf
+  # doesnt yet work perfectly (aka not quite well)
   orientation:
-    r: -0.01760445
-    p: 0.00616899
-    y: 0.0
+    r: -0.025
+    p:  -0.0015
+    y: -1.57
