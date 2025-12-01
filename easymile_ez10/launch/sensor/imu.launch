@@ -6,7 +6,7 @@
 
   <node machine="ez10" name="xsens_mti_node" pkg="xsens_mti_driver" type="xsens_mti_node"
     output="screen">
-    <rosparam command="load" file="$(find xsens_mti_driver)/param/xsens_mti_node.yaml" />
+    <rosparam command="load" file="$(find easymile_ez10)/config/imu/xsens_mti10.yaml" />
   </node>
 
   <!-- TODO: doesnt work yet, as the orientation isnt accumulated -->

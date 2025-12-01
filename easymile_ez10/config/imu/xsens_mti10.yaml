@@ -1,0 +1,44 @@
+## Device settings, provide one of the following:
+##  - device_id (most secure if you use multiple devices)
+##  - port + baudrate information
+##  - nothing: the driver scans for devices and selects the first found.
+# device_id: '077007EF' # uppercase hex string
+port: '/dev/ttyS1' # port: '/dev/ttyUSB0'
+# baudrate: 921600 # non necessary for some devices
+
+## Log file (optional), placed in ~/.ros/ otherwise use absolute path
+# log_file: log.mtb
+
+publisher_queue_size: 5
+
+frame_id: "vehicle_1/mti_10_link"
+
+# Message publishers
+pub_imu: true
+# mti_10 doesnt do heading / quaternion
+# see https://www.farnell.com/datasheets/2634706.pdf
+pub_quaternion: false
+pub_mag: false
+pub_angular_velocity: true
+pub_acceleration: true
+pub_free_acceleration: false
+pub_dq: false
+pub_dv: false
+pub_sampletime: false
+pub_temperature: false
+pub_pressure: false
+pub_gnss: false
+pub_twist: false
+pub_transform: false
+pub_positionLLA: false
+pub_velocity: false
+
+
+## Sensor standard deviation [x,y,z] (optional)
+## This value is used to override the covariance matrix in sensor_msgs/Imu and
+## sensor_msgs/MagneticField messages.
+# message contains variance = stddev^2
+linear_acceleration_stddev: [0.00001, 0.00001, 0.00001] # [m/s^2]
+angular_velocity_stddev: [0.00001, 0.00001, 0.00001] # [rad/s]
+# orientation_stddev: [0.1, 0.1, 0.1] # [rad]
+# magnetic_field_stddev: [0, 0, 0] # [Tesla]
