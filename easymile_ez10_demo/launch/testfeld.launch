@@ -2,10 +2,12 @@
 
 <launch>
     <arg name="gui" default="true" />
+    <arg name="localization_method" default="pointcloud" />
 
     <include file="$(find easymile_ez10_nav)/launch/navigation.launch">
         <arg name="enable_move_base" value="true" />
         <arg name="map_name" value="testfeld/testfeld-0-2" />
+        <arg name="localization_method" value="$(arg localization_method)" />
     </include>
 
     <include file="$(dirname)/gui/gui.launch.xml" if="$(arg gui)">
