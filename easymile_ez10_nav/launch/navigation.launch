@@ -3,7 +3,7 @@
 <!-- And launch the move base to drive the shuttle around -->
 <launch>
   <arg name="vehicle_id" default="vehicle_1" />
-  <arg name="localization" default="pointcloud" />
+  <arg name="localization_method" default="pointcloud" />
   <!-- NOTE: Provide commandline argument or switch comments -->
   <!-- <arg name="localization" default="ros_localization" /> -->
   <arg name="enable_move_base" default="true" />
@@ -11,10 +11,7 @@
   <arg name="map_dir" default="$(find easymile_ez10_nav)/maps" />
   <!-- <arg name="map_name" default="speicher/static-2-fused-0-1" /> -->
   <arg name="map_name" default="testfeld/testfeld-0-2" />
-  <arg name="map_topic" default="/map/cloud" />
-  <arg name="grid_topic" default="/map/grid" />
-  <arg name="cloud_topic" default="velodyne/cloud" />
-  <arg name="nodelet_manager" default="sensor_manager" />
+  <arg name="map_topic" default="/map/grid" />
 
   <!-- Start one (of potentially many) shuttles -->
   <include file="$(find easymile_ez10)/launch/shuttle.launch">
@@ -22,14 +19,11 @@
   </include>
 
   <!-- Start one (of the available) localization variant -->
-  <include file="$(dirname)/$(arg localization).launch">
+  <include file="$(dirname)/localization/$(arg localization_method).launch">
     <arg name="vehicle_id" value="$(arg vehicle_id)" />
     <arg name="map_dir" value="$(arg map_dir)" />
     <arg name="map_name" value="$(arg map_name)" />
     <arg name="map_topic" value="$(arg map_topic)" />
-    <arg name="grid_topic" value="$(arg grid_topic)" />
-    <arg name="cloud_topic" value="$(arg cloud_topic)" />
-    <arg name="nodelet_manager" value="$(arg nodelet_manager)" />
   </include>
 
   <!-- Start the move-base to drive the shuttle -->

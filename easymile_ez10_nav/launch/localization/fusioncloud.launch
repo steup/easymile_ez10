@@ -1,6 +1,7 @@
-<!-- This launchfile orchestrates and the 3d-localization stack -->
+<!-- This launchfile orchestrates and the 3d-localization stack fused with odometry / imu -->
 <!-- Specifically, it launches a 5d map-server (3d pointcloud + 2d occupancy) -->
 <!-- And a ICP-based localization algorithm running with open3d on the GPU -->
+<!-- The pointcloud pose estimated with covariance is fused with odometry for more frequent updates -->
 <launch>
     <arg name="vehicle_id" default="" />
     <arg name="map_dir" default="" />
@@ -27,5 +28,7 @@
             <arg name="nodelet_manager" value="$(arg nodelet_manager)" />
         </include>
     </group>
+
+    <!-- TODO: add ekf fusing odometry (and imu + gps?) -->
 
 </launch>

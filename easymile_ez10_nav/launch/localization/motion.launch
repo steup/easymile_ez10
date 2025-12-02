@@ -1,0 +1,24 @@
+<!-- This launchfile WIP implements a gps + odom + imu localization stack -->
+<launch>
+    <arg name="vehicle_id" />
+    <!-- Directory containing maps -->
+    <arg name="map_dir" />
+    <!-- Should have a (3d) map_name.pcd and a (2d) map_name.yaml -->
+    <arg name="map_name" />
+    <!-- Occupancy grid map -->
+    <arg name="map_topic" />
+
+    <!-- Start global map server  -->
+    <!-- 2d map should suffice -->
+    <!-- <include file="$(find pointcloud_localization)/launch/map_server.launch">
+        <arg name="map_dir" value="$(arg map_dir)" />
+        <arg name="map_name" value="$(arg map_name)" />
+        <arg name="map_topic" value="$(arg map_topic)" />
+        <arg name="grid_topic" value="$(arg grid_topic)" />
+    </include> -->
+
+    <!-- Start localization + fusion -->
+    <!-- TODO: start ekf that localizes shuttle using motion (GPS, Odom, Imu) ... -->
+
+
+</launch>
