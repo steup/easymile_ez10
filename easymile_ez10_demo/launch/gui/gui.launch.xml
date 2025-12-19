@@ -1,16 +1,14 @@
 <launch>
-    <arg name="rqt" />
-    <arg name="rviz" />
+    <arg name="enable_rqt" />
+    <arg name="config_rqt" />
 
-    <!-- Intended as private arguments - the gui is launched if 
-     any rqt-perspective / rviz-config is provided -->
-    <arg name="_enable_rqt" default="$(eval len(arg('rqt')) > 0)" />
-    <arg name="_enable_rviz" default="$(eval len(arg('rviz')) > 0)" />
+    <arg name="enable_rviz" />
+    <arg name="config_rviz" />
 
-    <include file="$(dirname)/rqt.launch.xml" if="$(arg _enable_rqt)">
-        <arg name="config" value="$(arg rqt)" />
+    <include file="$(dirname)/rqt.launch.xml" if="$(arg enable_rqt)">
+        <arg name="config" value="$(arg config_rqt)" />
     </include>
-    <include file="$(dirname)/rviz.launch.xml" if="$(arg _enable_rviz)">
-        <arg name="config" value="$(arg rviz)" />
+    <include file="$(dirname)/rviz.launch.xml" if="$(arg enable_rviz)">
+        <arg name="config" value="$(arg config_rviz)" />
     </include>
 </launch>

@@ -1,24 +1,91 @@
+<!-- Concatenate shuttle lidars into a unified pointcloud (cloud/full) and
+     VoxelGrid subsample it (cloud/subs) -->
+
 <launch>
     <arg name="vehicle_id" />
-    <arg name="manager" />
+    <arg name="nodelet_manager" />
 
-    <!-- Concatenate Pointclouds -->
-    <include file="$(find pointcloud_concatenate)/launch/concatenate_two_clouds.launch">
-        <arg name="nodelet_manager" value="$(arg manager)" />
+    <!-- Concatenate ALL Pointclouds -->
+    <include file="$(find pointcloud_concatenate)/launch/concatenate_eight_clouds.launch">
+        <arg name="nodelet_manager" value="$(arg nodelet_manager)" />
+        <arg name="name" value="concat_all" />
+        <arg name="cloud_in1" value="front/velodyne/cloud" />
+        <arg name="cloud_in2" value="rear/velodyne/cloud" />
+        <arg name="cloud_in3" value="front/longrange/cloud" />
+        <arg name="cloud_in4" value="rear/longrange/cloud" />
+        <arg name="cloud_in5" value="front/left/safety/cloud" />
+        <arg name="cloud_in7" value="front/right/safety/cloud" />
+        <arg name="cloud_in6" value="rear/left/safety/cloud" />
+        <arg name="cloud_in8" value="rear/right/safety/cloud" />
+        <arg name="cloud_out" value="cloud/full" />
+        <arg name="target_frame" value="$(arg vehicle_id)/odom" />
+    </include>
+
+    <!-- Concatenate only Velodyne -->
+    <!-- <include file="$(find pointcloud_concatenate)/launch/concatenate_two_clouds.launch">
+        <arg name="nodelet_manager" value="$(arg nodelet_manager)" />
         <arg name="name" value="concat_velodyne" />
         <arg name="cloud_in1" value="front/velodyne/cloud" />
         <arg name="cloud_in2" value="rear/velodyne/cloud" />
         <arg name="cloud_out" value="velodyne/cloud" />
         <arg name="target_frame" value="$(arg vehicle_id)/odom" />
-    </include>
+    </include> -->
 
-    <include file="$(find pointcloud_concatenate)/launch/concatenate_two_clouds.launch">
-        <arg name="nodelet_manager" value="$(arg manager)" />
+    <!-- Or only LongRange (lol) -->
+    <!-- <include file="$(find pointcloud_concatenate)/launch/concatenate_two_clouds.launch">
+        <arg name="nodelet_manager" value="$(arg nodelet_manager)" />
         <arg name="name" value="concat_longrange" />
         <arg name="cloud_in1" value="front/longrange/cloud" />
         <arg name="cloud_in2" value="rear/longrange/cloud" />
         <arg name="cloud_out" value="longrange/cloud" />
         <arg name="target_frame" value="$(arg vehicle_id)/odom" />
-    </include>
+    </include> -->
+
+    <!-- Velodyne + LongRange -->
+    <!-- <include file="$(find pointcloud_concatenate)/launch/concatenate_four_clouds.launch">
+        <arg name="nodelet_manager" value="$(arg nodelet_manager)" />
+        <arg name="name" value="concat_velodyne_longrange" />
+        <arg name="cloud_in1" value="front/velodyne/cloud" />
+        <arg name="cloud_in2" value="rear/velodyne/cloud" />
+        <arg name="cloud_in3" value="front/longrange/cloud" />
+        <arg name="cloud_in4" value="rear/longrange/cloud" />
+        <arg name="cloud_out" value="cloud/full" />
+        <arg name="target_frame" value="$(arg vehicle_id)/odom" />
+    </include> -->
+
+    <!-- Or just the safety lidars -->
+    <!-- <include file="$(find pointcloud_concatenate)/launch/concatenate_four_clouds.launch">
+        <arg name="nodelet_manager" value="$(arg nodelet_manager)" />
+        <arg name="name" value="concat_safety" />
+        <arg name="cloud_in1" value="front/left/safety/cloud" />
+        <arg name="cloud_in2" value="front/right/safety/cloud" />
+        <arg name="cloud_in3" value="rear/left/safety/cloud" />
+        <arg name="cloud_in4" value="rear/right/safety/cloud" />
+        <arg name="cloud_out" value="cloud/full" />
+        <arg name="target_frame" value="$(arg vehicle_id)/odom" />
+    </include> -->
+
+    <!-- Last but not least - could also do Velodyne + Safety -->
+    <!-- <include file="$(find pointcloud_concatenate)/launch/concatenate_six_clouds.launch">
+        <arg name="nodelet_manager" value="$(arg nodelet_manager)" />
+        <arg name="name" value="concat_velodyne_safety" />
+        <arg name="cloud_in1" value="front/velodyne/cloud" />
+        <arg name="cloud_in2" value="rear/velodyne/cloud" />
+        <arg name="cloud_in3" value="front/left/safety/cloud" />
+        <arg name="cloud_in5" value="front/right/safety/cloud" />
+        <arg name="cloud_in4" value="rear/left/safety/cloud" />
+        <arg name="cloud_in6" value="rear/right/safety/cloud" />
+        <arg name="cloud_out" value="cloud/full" />
+        <arg name="target_frame" value="$(arg vehicle_id)/odom" />
+    </include> -->
+
+    <!-- Voxel grid subsampling before sending it to localization  -->
+    <node pkg="nodelet" type="nodelet" name="concat_voxel_grid"
+        args="load pcl/VoxelGrid $(arg nodelet_manager)"
+        output="screen" clear_params="true">
+        <remap from="~input" to="cloud/full" />
+        <remap from="~output" to="cloud/subs" />
+        <rosparam command="load" file="$(find easymile_ez10)/config/lidar/voxel.yaml" />
+    </node>
 
 </launch>

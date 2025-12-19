@@ -1,7 +1,8 @@
 <?xml version="1.0"?>
 
 <launch>
-    <arg name="gui" default="true" />
+    <arg name="rqt" default="true" />
+    <arg name="rviz" default="true" />
     <arg name="localization_method" default="pointcloud" />
 
     <include file="$(find easymile_ez10_nav)/launch/navigation.launch">
@@ -10,8 +11,11 @@
         <arg name="localization_method" value="$(arg localization_method)" />
     </include>
 
-    <include file="$(dirname)/gui/gui.launch.xml" if="$(arg gui)">
-        <arg name="rqt" value="demo" />
-        <arg name="rviz" value="testfeld" />
+    <include file="$(dirname)/gui/gui.launch.xml">
+        <arg name="enable_rviz" value="$(arg rviz)" />
+        <arg name="config_rviz" value="testfeld" />
+
+        <arg name="enable_rqt" value="$(arg rqt)" />
+        <arg name="config_rqt" value="demo" />
     </include>
 </launch>
