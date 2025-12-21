@@ -8,48 +8,90 @@ ARG INSTALL_DIRECTORY=/usr
 ENV DISABLE_ROS1_EOL_WARNINGS=True
 
 # Update Base System
-RUN apt update && apt upgrade -y && apt autoremove -y && rm -rf /var/lib/apt/lists/*
+RUN apt update && \
+    apt upgrade -y && \
+    apt autoremove -y && \
+    rm -rf /var/lib/apt/lists/*
 
 # Install Basic Tools
-RUN apt update && apt install -y curl wget git git-lfs build-essential python-is-python3 && rm -rf /var/lib/apt/lists/*
+RUN apt update && \
+    apt install -y \
+        curl \
+        wget \
+        git \
+        git-lfs \
+        build-essential \
+        python-is-python3 \
+        python3-tqdm \
+        parallel && \
+    rm -rf /var/lib/apt/lists/*
 
 
-# # Open3D requires a newer CMake version
-# RUN wget https://github.com/Kitware/CMake/releases/download/v3.24.0/cmake-3.24.0.tar.gz && \
-#     tar -xzf cmake-3.24.0.tar.gz && \
-#     cd cmake-3.24.0 && \
-#     ./bootstrap --prefix=/usr && \
-#     make -j $(nproc) install && \
-#     cd .. && \
-#     rm -rf cmake-3.24.0 cmake-3.24.0.tar.gz
+# Open3D requires a newer CMake version
+WORKDIR /tmp
+RUN wget https://github.com/Kitware/CMake/releases/download/v3.24.0/cmake-3.24.0.tar.gz && \
+    tar -xzf cmake-3.24.0.tar.gz && \
+    cd cmake-3.24.0 && \
+    ./bootstrap --prefix=/usr && \
+    make -j $(nproc) install && \
+    cd .. && \
+    rm -rf cmake-3.24.0 cmake-3.24.0.tar.gz
 
-# # Open3D
-# # Todo: include cuda -DBUILD_CUDA_MODULE=ON
-# WORKDIR /tmp
-# RUN git clone --recursive https://github.com/isl-org/Open3D -b v0.19.0 && \
-#     cd Open3D && \
-#     bash util/install_deps_ubuntu.sh assume-yes && \
-#     mkdir build && \
-#     cd build && \
-#     cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local .. && \
-#     make -j $(nproc) install && \
-#     cd /tmp && \
-#     rm -rf Open3D
+# Open3D
+# Todo: include cuda -DBUILD_CUDA_MODULE=ON
+WORKDIR /tmp
+RUN git clone --recursive https://github.com/isl-org/Open3D -b v0.19.0 && \
+    cd Open3D && \
+    bash util/install_deps_ubuntu.sh assume-yes && \
+    mkdir build && \
+    cd build && \
+    cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local .. && \
+    make -j $(nproc) install && \
+    cd /tmp && \
+    rm -rf Open3D
 
-# User facing tools (last s.t. rebuilds are quick)
-RUN apt update && apt install -y nano vim tmux && rm -rf /var/lib/apt/lists/*
+# Install non-ROS dependencies
+RUN apt update \
+ && apt install -y \
+        python3-catkin-tools \
+        libgeographic-dev \
+ && rm -rf /var/lib/apt/lists/*
 
 # Install ROS Base Packages
-RUN apt update && apt install -y \
+RUN apt update \
+ && apt install -y \
+        # Localization
+        ros-noetic-amcl \
+        ros-noetic-ackermann-msgs \
+        # GPS
+        ros-noetic-rtcm-msgs \
+        ros-noetic-nmea-msgs \
+        ros-noetic-mavros-msgs \
+        # Image Processing
         ros-noetic-image-proc \
         ros-noetic-cv-bridge \
         ros-noetic-image-transport \
         ros-noetic-image-geometry \
+        # Lidar Processing
         ros-noetic-laser-geometry \
         ros-noetic-pcl-ros \
         ros-noetic-velodyne-pointcloud \
         ros-noetic-ddynamic-reconfigure \
-        python3-catkin-tools \
-    && rm -rf /var/lib/apt/lists/*
+ && rm -rf /var/lib/apt/lists/*
 
-RUN apt update && apt install -y parallel python3-tqdm && rm -rf /var/lib/apt/lists/*
+
+# Install Pylon SDK (for Basler Cameras)
+# Install pylon dependencies
+WORKDIR /tmp
+RUN apt update \
+ && apt install -y \
+        libxcb-cursor0 \
+ && rm -rf /var/lib/apt/lists/*
+
+# Install Pylon SDK 6.2
+RUN curl -fsSL https://downloads-ctf.baslerweb.com/dg51pdwahxgw/5nWrW30d8G6hcYjhEzP9Dj/748c883b1ee8361d2369dde173e72a42/pylon_6.2.0.21487-deb0_amd64.deb -o /tmp/pylon.deb \
+ && dpkg -i /tmp/pylon.deb \
+ && rm /tmp/pylon.deb
+
+# User facing tools (last s.t. rebuilds are quick)
+RUN apt update && apt install -y nano vim tmux && rm -rf /var/lib/apt/lists/*
