@@ -50,6 +50,21 @@ RUN git clone --recursive https://github.com/isl-org/Open3D -b v0.19.0 \
  && cd /tmp \
  && rm -rf Open3D
 
+
+# Install Pylon SDK (for Basler Cameras)
+# Install pylon dependencies
+WORKDIR /tmp
+RUN apt update \
+ && apt install -y \
+        libxcb-cursor0 \
+ && rm -rf /var/lib/apt/lists/*
+
+# Install Pylon SDK 6.2
+RUN curl -fsSL https://downloads-ctf.baslerweb.com/dg51pdwahxgw/5nWrW30d8G6hcYjhEzP9Dj/748c883b1ee8361d2369dde173e72a42/pylon_6.2.0.21487-deb0_amd64.deb -o /tmp/pylon.deb \
+ && dpkg -i /tmp/pylon.deb \
+ && rm /tmp/pylon.deb
+
+
 # Install non-ROS dependencies
 RUN apt update \
  && apt install -y \
@@ -63,6 +78,7 @@ RUN apt update \
         # Localization
         ros-noetic-amcl \
         ros-noetic-ackermann-msgs \
+        ros-noetic-robot-localization \
         # GPS
         ros-noetic-rtcm-msgs \
         ros-noetic-nmea-msgs \
@@ -79,19 +95,6 @@ RUN apt update \
         ros-noetic-ddynamic-reconfigure \
  && rm -rf /var/lib/apt/lists/*
 
-
-# Install Pylon SDK (for Basler Cameras)
-# Install pylon dependencies
-WORKDIR /tmp
-RUN apt update \
- && apt install -y \
-        libxcb-cursor0 \
- && rm -rf /var/lib/apt/lists/*
-
-# Install Pylon SDK 6.2
-RUN curl -fsSL https://downloads-ctf.baslerweb.com/dg51pdwahxgw/5nWrW30d8G6hcYjhEzP9Dj/748c883b1ee8361d2369dde173e72a42/pylon_6.2.0.21487-deb0_amd64.deb -o /tmp/pylon.deb \
- && dpkg -i /tmp/pylon.deb \
- && rm /tmp/pylon.deb
 
 # User facing tools (last s.t. rebuilds are quick)
 RUN apt update \
