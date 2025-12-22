@@ -20,7 +20,7 @@ lat_rear = 52.1460866
 lon_rear = 11.6615495
 alt_rear = 93.998
 
-def gps1_callback(msg):
+def gps_front_callback(msg):
     
     global lat_front, lon_front, alt_front
     lat_front = msg.latitude
@@ -33,7 +33,7 @@ def gps1_callback(msg):
     
     
     
-def gps2_callback(msg):
+def gps_rear_callback(msg):
     
     global lat_rear, lon_rear, alt_rear
     lat_rear = msg.latitude
@@ -76,8 +76,6 @@ def bearing_to_quaternion(bearing_angle):
 
 print("Receiving from GPS has Started")
 
-           #rospy.spin()
-
 
 
 if __name__ == "__main__":
@@ -85,8 +83,8 @@ if __name__ == "__main__":
         rospy.init_node('gps_heading', anonymous=True)
         pub = rospy.Publisher('imu/heading', Imu, queue_size=10)
         pub_quat = rospy.Publisher('imu/heading/quaternion', QuaternionStamped, queue_size=10)
-        rospy.Subscriber('gps_front/fix', NavSatFix, gps1_callback)
-        rospy.Subscriber('gps_rear/fix', NavSatFix, gps2_callback)
+        rospy.Subscriber('gps_front/fix', NavSatFix, gps_front_callback)
+        rospy.Subscriber('gps_rear/fix', NavSatFix, gps_rear_callback)
         rate = rospy.Rate(50)
         msg = Imu()
         msg_quat = QuaternionStamped()

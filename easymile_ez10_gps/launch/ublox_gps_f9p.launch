@@ -14,5 +14,7 @@
         respawn_delay="$(arg respawn_delay)">
     	<rosparam command="load"
 	    	file="$(find easymile_ez10)/config/gps/ublox_z9p_$(arg location).yaml" />
+	<remap from="/rtcm" to="/vehicle_1/gps/rtcm"/>
+	<remap from="/vehicle_1/gps_$(arg location)/fix" to="/vehicle_1/gps_$(arg location)/fix_source"/>
   	</node>
 </launch>

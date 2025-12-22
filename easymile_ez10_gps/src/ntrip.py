@@ -8,7 +8,7 @@ import sys
 import rospy
 from rtcm_msgs.msg import Message
 from base64 import b64encode
-from threading import Timer
+from threading import Timer, Lock
 
 
 dummyNMEA = "$GNGGA,074827.00,5208.54218,N,01139.46715,E,2,12,2.61,58.0,M,44.5,M,1.0,4095*58\r\n"
@@ -20,6 +20,8 @@ port = 2101  # RTCM server port
 
 nmea_interval = 15
 
+sock_lock = Lock()
+
 # serialPort = serial.Serial('COM40', 115200, timeout=0)   #ttyUSB8
 
 
@@ -29,17 +31,18 @@ class RepeatTimer(Timer):
             self.function(*self.args, **self.kwargs)
 
 
-def sendNMEA(msg="time to send NMEA sentence to the server"):
-    # print(msg)
-    num_bytes = socket.send(dummyNMEA.encode("ascii"))
-    # print(num_bytes)
+def sendNMEA():
+    with sock_lock:
+         num_bytes = rtcm_socket.send(dummyNMEA.encode("ascii"))
+         #print(num_bytes)
 
 
 def signal_handler():
-    socket.close()
-    timer.stop()
-    print("You pressed Ctrl+C!")
-    sys.exit(0)
+    timer.cancel()
+    #with sock_lock:
+    #     rtcm_socket.close()
+    #sys.exit(0)
+
 
 
 """Generate an encoding of the username:password for the service.
@@ -65,42 +68,29 @@ header = (
 
 # print(header)
 
-socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-socket.connect((rtcm_host, int(port)))
-socket.send(header.encode("ascii"))
+rtcm_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+rtcm_socket.connect((rtcm_host, int(port)))
+rtcm_socket.send(header.encode("ascii"))
 
 # print("Waiting answer...\n")
-data = socket.recv(2048).decode("ascii")
-print(data)
-socket.send(dummyNMEA.encode("ascii"))
+data = rtcm_socket.recv(2048).decode("ascii")
+#print(data)
+rtcm_socket.send(dummyNMEA.encode("ascii"))
 timer = RepeatTimer(nmea_interval, sendNMEA)
 timer.start()
 
-# while True:
-# if serialPort.in_waiting > 0:
-#    nmea_data = serialPort.readline().decode("utf-8")
-#    print(nmea_data)
-# data = socket.recv(2048)    #.decode('ascii')
-# msg = Message()
-# msg.header.frame_id = "rtcm_link"
-# msg.header.stamp = rospy.get_rostime()
-# msg.message = data
-# pub.publish(msg)
-# serialPort.write(data)
-# print(data)
-# rospy.spin()
 
-# socket.close()
 
 if __name__ == "__main__":
     try:
-        pub = rospy.Publisher("/rtcm", Message, queue_size=10)
+        pub = rospy.Publisher("/vehicle_1/gps/rtcm", Message, queue_size=10)
         rospy.init_node("ntrip_client_python", anonymous=True)
         rospy.on_shutdown(signal_handler)
         # rate = rospy.Rate(10) # 10hz
         while not rospy.is_shutdown():
-            data = socket.recv(2048)  # .decode('ascii')
-            print(data)
+            with sock_lock:
+                 data = rtcm_socket.recv(2048)  #.decode('ascii')
+            #print(data)
             msg = Message()
             msg.header.frame_id = "rtcm_link"
             msg.header.stamp = rospy.get_rostime()
