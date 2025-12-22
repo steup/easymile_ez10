@@ -7,9 +7,15 @@
 
 
   <!-- New and (slightly) improved Odometry (uses higher refresh-rate can reader) -->
-  <node pkg="easymile_ez10_odometry" type="odometry_node" name="easymile_ez10_odometry">
+  <node pkg="easymile_ez10_odometry" type="odometry_node" name="easymile_ez10_odometry"
+    clear_params="true">
     <param name="odom_frame" value="$(arg vehicle_id)/odom" />
     <param name="base_frame" value="$(arg vehicle_id)/base_footprint" />
+    <param name="publish_odom_tf" value="true" />
+    <param name="linear_var" value="0.0000001" />
+    <param name="angular_var" value="0.0001" />
+    <param name="horizontal_var" value="0.00001" />
+    <param name="vertical_var" value="0.00001" />
   </node>
 
   <!-- Read and publish wheel steering and rotation from canbus -->

@@ -13,9 +13,20 @@
   </include>
 
   <!-- NTRIP -->
-  <node name="ntrip_client" pkg="easymile_ez10_gps" type="ntrip.py" />
+  <node name="gps_ntrip_client" pkg="easymile_ez10_gps" type="ntrip.py" />
 
   <!-- GPS Heading -->
   <node name="gps_heading" pkg="easymile_ez10_gps" type="get_bearing.py" />
+
+  <!-- GPS Pause/Noise -->
+  <node name="gps_pause_noise" pkg="easymile_ez10_gps" type="gps_pause_noise.py">
+    <param name="noise_lat_std" value="0.00001" />    <!-- ≈ 1m -->
+    <param name="noise_lon_std" value="0.00001" />    <!-- ≈ 1m -->
+    <param name="noise_alt_std" value="0.5" />        <!-- 0.5m -->
+  </node>
+
+  <!-- GPS to UTM -->
+  <node name="gps_to_utm" pkg="easymile_ez10_gps" type="gps_to_utm.py" />
+  <node name="tf_utm_generator" pkg="easymile_ez10_gps" type="generate_tf_utm.py" />
 
 </launch>

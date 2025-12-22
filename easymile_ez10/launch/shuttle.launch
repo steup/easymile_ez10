@@ -66,18 +66,15 @@
       <arg name="vehicle_id" value="$(arg vehicle_id)" />
     </include>
 
-    <!-- <include file="$(find fusion_localization)/launch/fusion_localization.launch" /> -->
-
-    <!-- Cosmetic Code - makes for good visualizations: -->
-    <!-- <include file="$(dirname)/sensor/colorize.launch" >
-      <arg name="manager" value="sensor_manager" />
-    </include> -->
-
     <!-- Concatenate all pointclouds into one used for localization -->
     <include file="$(dirname)/sensor/concatenate.launch">
       <arg name="vehicle_id" value="$(arg vehicle_id)" />
-      <arg name="manager" value="sensor_manager" />
+      <arg name="nodelet_manager" value="sensor_manager" />
     </include>
 
+    <!-- Cosmetic Code - makes for good visualizations: -->
+    <include file="$(dirname)/sensor/colorize.launch">
+      <arg name="nodelet_manager" value="sensor_manager" />
+    </include>
   </group>
 </launch>
