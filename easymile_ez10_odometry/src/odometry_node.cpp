@@ -20,7 +20,7 @@ using Pose = Eigen::Matrix<double, 6, 1>;
 using Poses = Eigen::Matrix<double, Eigen::Dynamic, Eigen::Dynamic, RowMajor>;
 using Covariance6d = Eigen::Matrix<double, 6, 6, RowMajor>;
 // However, the x,y,theta lookup becomes a little more tedious
-constexpr size_t x = 0, y = 1, theta = 5;
+constexpr size_t x = 0, y = 1, z = 2, theta = 5;
 
 struct Odometry {
   Odometry() {
@@ -34,6 +34,9 @@ struct Odometry {
     pnh.param("wheel_base", wheel_base_, wheel_base_);
     pnh.param("linear_var", linear_var_, linear_var_);
     pnh.param("angular_var", angular_var_, angular_var_);
+    // Since we cant move horizontally or vertically, thats also information
+    pnh.param("horizontal_var", horizontal_var_, horizontal_var_);
+    pnh.param("vertical_var", vertical_var_, vertical_var_);
 
     pnh.param("num_hypothesis", num_hypothesis_, num_hypothesis_);
 
@@ -46,6 +49,8 @@ struct Odometry {
     // TODO: I'm implementing this naiively - ideally, we would propagate the
     // uncertainty with simple linear algebra and avoid costly sampling
     poses_ = Poses::Zero(num_hypothesis_, 6);
+    // TODO: furthermore, the distribution should change with velocity
+    // currently, this drifts even in stand-still ...
     linear_ = std::normal_distribution<double>(0, std::sqrt(linear_var_));
     angular_ = std::normal_distribution<double>(0, std::sqrt(angular_var_));
 
@@ -155,10 +160,10 @@ protected:
     odom.header = hdr_;
     odom.child_frame_id = base_frame_;
 
-    // Set position
-    odom.pose.pose.position.x = pose_(x);
-    odom.pose.pose.position.y = pose_(y);
-    odom.pose.pose.orientation = createQuaternionMsgFromYaw(pose_(theta));
+    // // Set position
+    // odom.pose.pose.position.x = pose_(x);
+    // odom.pose.pose.position.y = pose_(y);
+    // odom.pose.pose.orientation = createQuaternionMsgFromYaw(pose_(theta));
 
     // set velocities
     odom.twist.twist.linear.x = linear_velocity;
@@ -169,16 +174,20 @@ protected:
       // odom.twist.covariance.resize(36); // already a fixed size array<36>
       Eigen::Map<Covariance6d> covar{odom.twist.covariance.data()};
       covar(x, x) = linear_var_;
+      covar(y, y) = horizontal_var_;
+      covar(z, z) = vertical_var_;
+      covar(3, 3) = 1e7; // unmeasured
+      covar(4, 4) = 1e7; // unmeasured
       covar(theta, theta) = angular_var_;
     }
 
-    {
-      auto covar = computeCovariance();
-      // ROS_INFO_STREAM_THROTTLE(1, "Covariance: \n" << covar);
-      // All the RowMajor for this: simple memcopy from Eigen to RosMessage
-      std::memcpy(/*dest=*/odom.pose.covariance.data(), /*src=*/covar.data(),
-                  /*bytes=*/covar.size() * sizeof(double));
-    }
+    // {
+    //   auto covar = computeCovariance();
+    //   // ROS_INFO_STREAM_THROTTLE(1, "Covariance: \n" << covar);
+    //   // All the RowMajor for this: simple memcopy from Eigen to RosMessage
+    //   std::memcpy(/*dest=*/odom.pose.covariance.data(), /*src=*/covar.data(),
+    //               /*bytes=*/covar.size() * sizeof(double));
+    // }
 
     return odom;
   }
@@ -223,8 +232,12 @@ private:
   double wheel_base_{2.8};
 
   // Velocity Uncertainty
-  double linear_var_{0.002};
-  double angular_var_{0.0007};
+  double linear_var_{0.0002};
+  double angular_var_{0.0001};
+  // within the local odom frame, we know that
+  // we didnt move horizontally or vertically
+  double horizontal_var_{0.00001};
+  double vertical_var_{0.00001};
   int num_hypothesis_{500};
   // Determined via Sampling
   std::random_device rd_{};
