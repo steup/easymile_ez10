@@ -79,6 +79,10 @@ RUN apt update \
         ros-noetic-amcl \
         ros-noetic-ackermann-msgs \
         ros-noetic-robot-localization \
+        # IMU
+        ros-noetic-xsens-mti-driver \
+        ros-noetic-imu-filter-madgwick \
+        ros-noetic-imu-tools \
         # GPS
         ros-noetic-rtcm-msgs \
         ros-noetic-nmea-msgs \
