@@ -93,6 +93,7 @@ RUN apt update \
         ros-noetic-pcl-ros \
         ros-noetic-velodyne-pointcloud \
         ros-noetic-ddynamic-reconfigure \
+        ros-noetic-sick-scan-xd \
  && rm -rf /var/lib/apt/lists/*
 
 
