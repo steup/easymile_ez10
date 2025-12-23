@@ -80,7 +80,7 @@ RUN apt update \
         ros-noetic-ackermann-msgs \
         ros-noetic-robot-localization \
         # IMU
-        ros-noetic-xsens-mti-driver \
+        # ros-noetic-xsens-mti-driver \
         ros-noetic-imu-filter-madgwick \
         ros-noetic-imu-tools \
         # GPS
