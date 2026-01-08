@@ -22,15 +22,64 @@
 
 
   <!-- XSENS MTI10 IMU -->
+  <!-- The official XSens ROS Driver unfortunately only offers an old-fashion .urdf -->
+  <!-- Here we re-implement a xacro-macro to parameterize the robot description -->
+  <xacro:macro name="mti_10" params="*origin parent:=base_link name:=mti-10 topic:=/mti_10 update_rate:=30 noise:=0.008 vehicle_id:=''">
+    <joint name="${name}_joint" type="fixed">
+      <xacro:insert_block name="origin" />
+      <parent link="${parent}"/>
+      <child link="${name}_link"/>
+    </joint>
+
+    <link name="${name}_link">
+      <inertial>
+        <mass value="0.05" />
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6" />
+      </inertial>
+      <visual>
+        <origin rpy="0 0 1.57079632679" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="package://xsens_mti_driver/urdf/MTi_10.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin rpy="0 0 1.57079632679" xyz="0 0 0"/>
+        <geometry>
+          <mesh filename="package://xsens_mti_driver/urdf/MTi_10.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <gazebo reference="${name}_link">
+      <gravity>true</gravity>
+      <sensor name="imu_sensor" type="imu">
+        <always_on>true</always_on>
+        <update_rate>100</update_rate>
+        <visualize>true</visualize>
+        <topic>__default_topic__</topic>
+        <plugin filename="libgazebo_ros_imu_sensor.so" name="imu_plugin">
+          <topicName>${topic}</topicName>
+          <bodyName>${name}_link</bodyName>
+          <updateRateHZ>${update_rate}</updateRateHZ>
+          <gaussianNoise>${noise}</gaussianNoise>
+          <xyzOffset>0 0 0</xyzOffset>
+          <rpyOffset>0 0 0</rpyOffset>
+          <frameName>${vehicle_id}/${name}_link</frameName>
+          <initialOrientationAsReference>false</initialOrientationAsReference>
+        </plugin>
+        <pose>0 0 0 0 0 0</pose>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+
   <xacro:macro name="imu" params="name:='mti_10'">
-    <xacro:include filename="$(find xsens_mti_driver)/urdf/MTi_10.urdf.xacro" />
+    <!-- Based on https://github.com/nobleo/xsens_mti_driver/blob/master/urdf/MTi_10.urdf -->
     <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/utils.xacro" />
     <xacro:property name="name" value="mti_10" />
 
-    <xacro:mti_10 name="${name}" parent="${calib[name]['parent']}" topic="${name}" update_rate="100"
-      noise="0.000">
+    <xacro:mti_10 name="${name}" parent="${calib[name]['parent']}" topic="${name}" update_rate="100" noise="0.000">
       <xacro:calibration_origin />
     </xacro:mti_10>
   </xacro:macro>
-
 </robot>
