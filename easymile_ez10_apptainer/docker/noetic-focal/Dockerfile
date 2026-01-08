@@ -97,7 +97,9 @@ RUN apt update \
         ros-noetic-pcl-ros \
         ros-noetic-velodyne-pointcloud \
         ros-noetic-ddynamic-reconfigure \
-        ros-noetic-sick-scan-xd \
+        # the sick-scan-xd pkg is outdated unfortunately (only 3.6.0)
+        # In that version, the mesh paths in the urdf are broken
+        # ros-noetic-sick-scan-xd \
  && rm -rf /var/lib/apt/lists/*
 
 
