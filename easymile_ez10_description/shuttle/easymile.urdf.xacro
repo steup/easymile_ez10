@@ -32,10 +32,6 @@ Gazebo Requirements:
   <xacro:include
     filename="$(find easymile_ez10_description)/shuttle/components/sensors/motion.urdf.xacro" />
 
-  <!-- xSense IMU -->
-  <xacro:include
-    filename="$(find xsens_mti_driver)/urdf/MTi_10.urdf.xacro" />
-
   <!-- Global config derived from calibration -->
   <xacro:arg
     name="vehicle_type" default="easymile" />
