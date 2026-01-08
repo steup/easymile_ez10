@@ -10,6 +10,9 @@
       odom
       imu/data
       joint_states
+
+      gps_front/fix
+      gps_rear/fix
       
       front/pylon_camera/camera_info
       front/pylon_camera/image_raw/compressed
