@@ -5,9 +5,9 @@
   <arg name="vehicle_id" />
 
   <group ns="safety">
-    <include file="$(find sick_scan)/launch/sick_lms1xx.launch">
-      <param name="hostname" type="str" value="$(arg device_ip)" />
-      <param name="frame_id" type="str" value="$(arg vehicle_id)/sick_safety_$(arg suffix)" />
+    <include file="$(find sick_scan_xd)/launch/sick_lms_1xxx.launch">
+      <arg name="hostname" value="$(arg device_ip)" />
+      <arg name="frame_id" value="$(arg vehicle_id)/sick_safety_$(arg suffix)" />
     </include>
   </group>
 </launch>

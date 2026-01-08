@@ -6,7 +6,7 @@
     <arg name="nodelet_manager" />
 
     <!-- Concatenate ALL Pointclouds -->
-    <include file="$(find pointcloud_concatenate)/launch/concatenate_eight_clouds.launch">
+    <!-- <include file="$(find pointcloud_concatenate)/launch/concatenate_eight_clouds.launch">
         <arg name="nodelet_manager" value="$(arg nodelet_manager)" />
         <arg name="name" value="concat_all" />
         <arg name="cloud_in1" value="front/velodyne/cloud" />
@@ -19,17 +19,17 @@
         <arg name="cloud_in8" value="rear/right/safety/cloud" />
         <arg name="cloud_out" value="cloud/full" />
         <arg name="target_frame" value="$(arg vehicle_id)/odom" />
-    </include>
+    </include> -->
 
     <!-- Concatenate only Velodyne -->
-    <!-- <include file="$(find pointcloud_concatenate)/launch/concatenate_two_clouds.launch">
+    <include file="$(find pointcloud_concatenate)/launch/concatenate_two_clouds.launch">
         <arg name="nodelet_manager" value="$(arg nodelet_manager)" />
         <arg name="name" value="concat_velodyne" />
         <arg name="cloud_in1" value="front/velodyne/cloud" />
         <arg name="cloud_in2" value="rear/velodyne/cloud" />
-        <arg name="cloud_out" value="velodyne/cloud" />
+        <arg name="cloud_out" value="cloud/full" />
         <arg name="target_frame" value="$(arg vehicle_id)/odom" />
-    </include> -->
+    </include>
 
     <!-- Or only LongRange (lol) -->
     <!-- <include file="$(find pointcloud_concatenate)/launch/concatenate_two_clouds.launch">
@@ -37,7 +37,7 @@
         <arg name="name" value="concat_longrange" />
         <arg name="cloud_in1" value="front/longrange/cloud" />
         <arg name="cloud_in2" value="rear/longrange/cloud" />
-        <arg name="cloud_out" value="longrange/cloud" />
+        <arg name="cloud_out" value="cloud/full" />
         <arg name="target_frame" value="$(arg vehicle_id)/odom" />
     </include> -->
 

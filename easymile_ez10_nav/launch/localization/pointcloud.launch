@@ -16,7 +16,7 @@
     <arg name="map_cloud_topic" default="/map/cloud" />
     <!-- Pointclouds from sensors -->
     <!-- TODO: Incorporate all sensors please: all/cloud -->
-    <arg name="cloud_topic" default="velodyne/cloud" />
+    <arg name="cloud_topic" default="cloud/subs" />
     <!-- Output Pose / Location in map -->
     <arg name="pose_topic" default="location" />
     <!-- Arg -->

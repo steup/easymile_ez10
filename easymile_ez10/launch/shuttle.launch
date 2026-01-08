@@ -8,8 +8,8 @@
   <arg name="enable_gps" default="true" />
   <arg name="enable_camera" default="true" />
   <arg name="enable_velodyne" default="true" />
-  <arg name="enable_safety" default="true" />
-  <arg name="enable_longrange" default="true" />
+  <arg name="enable_safety" default="false" />
+  <arg name="enable_longrange" default="false" />
 
   <group ns="$(arg vehicle_id)">
 
