@@ -5,16 +5,15 @@ Panels:
     Property Tree Widget:
       Expanded:
         - /Global Options1
-        - /RobotModel1/Links1
-        - /Axes1
         - /TF1/Frames1
         - /Velodyne1/FrontCloud1/Autocompute Value Bounds1
-        - /LongRange1
         - /LongRange1/LongrangeRear1/Autocompute Value Bounds1
         - /Safety1/SafetyFrontLeft1/Autocompute Value Bounds1
         - /Safety1/SafetyFrontRight1/Autocompute Value Bounds1
         - /Safety1/SafetyRearLeft1/Autocompute Value Bounds1
         - /Safety1/SafetyRearRight1/Autocompute Value Bounds1
+        - /Concat1
+        - /Concat1/Full1
         - /Testfeld1/Autocompute Value Bounds1
         - /Navigation1/Local Costmap1/Position1
         - /Navigation1/Local Costmap1/Orientation1
@@ -37,7 +36,7 @@ Panels:
   - Class: rviz/Time
     Name: Time
     SyncMode: 0
-    SyncSource: RearCloud
+    SyncSource: Subsampled
 Preferences:
   PromptSaveOnExit: true
 Toolbars:
@@ -68,7 +67,7 @@ Visualization Manager:
       Collision Enabled: false
       Enabled: true
       Links:
-        All Links Enabled: false
+        All Links Enabled: true
         Expand Joint Details: false
         Expand Link Details: false
         Expand Tree: false
@@ -102,12 +101,12 @@ Visualization Manager:
           Alpha: 1
           Show Axes: false
           Show Trail: false
-          Value: false
+          Value: true
         gps_rear_link:
           Alpha: 1
           Show Axes: false
           Show Trail: false
-          Value: false
+          Value: true
         left_front_axle_carrier:
           Alpha: 1
           Show Axes: false
@@ -165,7 +164,7 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
-        sick_longrange_front:
+        sick_longrange_front_laser:
           Alpha: 1
           Show Axes: false
           Show Trail: false
@@ -174,7 +173,7 @@ Visualization Manager:
           Alpha: 1
           Show Axes: false
           Show Trail: false
-        sick_longrange_rear:
+        sick_longrange_rear_laser:
           Alpha: 1
           Show Axes: false
           Show Trail: false
@@ -223,7 +222,7 @@ Visualization Manager:
           Alpha: 1
           Show Axes: false
           Show Trail: false
-          Value: false
+          Value: true
         velodyne_front:
           Alpha: 1
           Show Axes: false
@@ -318,11 +317,11 @@ Visualization Manager:
           Value: true
         vehicle_1/right_rear_wheel:
           Value: true
-        vehicle_1/sick_longrange_front:
+        vehicle_1/sick_longrange_front_laser:
           Value: true
         vehicle_1/sick_longrange_front_mount_link:
           Value: true
-        vehicle_1/sick_longrange_rear:
+        vehicle_1/sick_longrange_rear_laser:
           Value: true
         vehicle_1/sick_longrange_rear_mount_link:
           Value: true
@@ -395,10 +394,10 @@ Visualization Manager:
                     vehicle_1/gps_rear_link:
                       {}
                     vehicle_1/sick_longrange_front_mount_link:
-                      vehicle_1/sick_longrange_front:
+                      vehicle_1/sick_longrange_front_laser:
                         {}
                     vehicle_1/sick_longrange_rear_mount_link:
-                      vehicle_1/sick_longrange_rear:
+                      vehicle_1/sick_longrange_rear_laser:
                         {}
                     vehicle_1/sick_safety_front_left_mount_link:
                       vehicle_1/sick_safety_front_left_laser:
@@ -440,6 +439,9 @@ Visualization Manager:
             Camera:
               RearCamera: true
               Value: true
+            Concat:
+              "": true
+              Value: true
             Footprint: true
             Grid: true
             LongRange:
@@ -454,7 +456,12 @@ Visualization Manager:
               Value: true
             RobotModel: true
             Safety:
-              "": true
+              ConcatScan: true
+              SafetyConcat: true
+              SafetyFrontLeft: true
+              SafetyFrontRight: true
+              SafetyRearLeft: true
+              SafetyRearRight: true
               Value: true
             TF: true
             Testfeld: true
@@ -483,6 +490,9 @@ Visualization Manager:
             Camera:
               FrontCamera: true
               Value: true
+            Concat:
+              "": true
+              Value: true
             Footprint: true
             Grid: true
             LongRange:
@@ -497,7 +507,12 @@ Visualization Manager:
               Value: true
             RobotModel: true
             Safety:
-              "": true
+              ConcatScan: true
+              SafetyConcat: true
+              SafetyFrontLeft: true
+              SafetyFrontRight: true
+              SafetyRearLeft: true
+              SafetyRearRight: true
               Value: true
             TF: true
             Testfeld: true
@@ -658,7 +673,7 @@ Visualization Manager:
           Use Fixed Frame: true
           Use rainbow: true
           Value: false
-      Enabled: true
+      Enabled: false
       Name: Velodyne
     - Class: rviz/Group
       Displays:
@@ -802,7 +817,7 @@ Visualization Manager:
           Use Fixed Frame: true
           Use rainbow: true
           Value: false
-      Enabled: true
+      Enabled: false
       Name: LongRange
     - Class: rviz/Group
       Displays:
@@ -974,8 +989,68 @@ Visualization Manager:
           Use Fixed Frame: true
           Use rainbow: true
           Value: false
-      Enabled: true
+      Enabled: false
       Name: Safety
+    - Class: rviz/Group
+      Displays:
+        - Alpha: 1
+          Autocompute Intensity Bounds: true
+          Autocompute Value Bounds:
+            Max Value: 10
+            Min Value: -10
+            Value: true
+          Axis: Z
+          Channel Name: intensity
+          Class: rviz/PointCloud2
+          Color: 255; 255; 255
+          Color Transformer: Intensity
+          Decay Time: 0
+          Enabled: true
+          Invert Rainbow: false
+          Max Color: 255; 255; 255
+          Min Color: 0; 0; 0
+          Name: Subsampled
+          Position Transformer: XYZ
+          Queue Size: 10
+          Selectable: true
+          Size (Pixels): 3
+          Size (m): 0.009999999776482582
+          Style: Points
+          Topic: /vehicle_1/cloud/subs
+          Unreliable: false
+          Use Fixed Frame: true
+          Use rainbow: true
+          Value: true
+        - Alpha: 1
+          Autocompute Intensity Bounds: true
+          Autocompute Value Bounds:
+            Max Value: 10
+            Min Value: -10
+            Value: true
+          Axis: Z
+          Channel Name: intensity
+          Class: rviz/PointCloud2
+          Color: 255; 255; 255
+          Color Transformer: Intensity
+          Decay Time: 0
+          Enabled: true
+          Invert Rainbow: false
+          Max Color: 255; 255; 255
+          Min Color: 0; 0; 0
+          Name: Full
+          Position Transformer: XYZ
+          Queue Size: 10
+          Selectable: true
+          Size (Pixels): 3
+          Size (m): 0.009999999776482582
+          Style: Points
+          Topic: /vehicle_1/cloud/full
+          Unreliable: false
+          Use Fixed Frame: true
+          Use rainbow: true
+          Value: true
+      Enabled: true
+      Name: Concat
     - Alpha: 0.10000000149011612
       Autocompute Intensity Bounds: true
       Autocompute Value Bounds:
@@ -1155,7 +1230,7 @@ Visualization Manager:
   Value: true
   Views:
     Current:
-      Angle: -10.970051765441895
+      Angle: -10.940055847167969
       Class: rviz/TopDownOrtho
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
@@ -1165,10 +1240,10 @@ Visualization Manager:
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Scale: -7.961787700653076
+      Scale: -20.43286895751953
       Target Frame: vehicle_1/base_link
-      X: -16.188936233520508
-      Y: -18.721616744995117
+      X: 1.7167632579803467
+      Y: -3.0382308959960938
     Saved: ~
 Window Geometry:
   Displays:
