@@ -34,22 +34,19 @@
     <xacro:sick_lms_1xx name="${name}" ros_topic="sick_lms_${suffix}" />
   </xacro:macro>
 
-
   <!-- Sick LD-MRS -->
   <xacro:macro name="sick_longrange" params="suffix">
-    <xacro:include filename="$(find sick_scan_xd)/urdf/sick_ldmrs_macros.urdf.xacro" />
+    <xacro:include filename="$(find sick_ldmrs_description)/urdf/sick_ldmrs_macros.urdf.xacro" />
     <xacro:include filename="$(find easymile_ez10_description)/shuttle/components/utils.xacro" />
     <xacro:property name="name" value="sick_longrange_${suffix}" />
 
-    <joint name="${name}_mount" type="fixed">
-      <parent link="${calib[name]['parent']}" />
-      <child link="${name}_mount_link" />
-      <xacro:insert_calibration_origin>
+    <xacro:sick_ldmrs_internal name="${name}" parent="${calib[name]['parent']}" ros_topic="sick_ldmrs_${suffix}"
+        length="0.0932" width="0.1645" height="0.088" mass="1.0"
+        mesh="package://sick_ldmrs_description/meshes/sick_ldmrs.dae"
+        min_range="0.2" max_range="100.0" gpu="false">
         <xacro:calibration_origin />
-      </xacro:insert_calibration_origin>
-    </joint>
-
-    <xacro:sick_ldmrs name="${name}" />
+    </xacro:sick_ldmrs_internal>
+    
   </xacro:macro>
 
 </robot>
