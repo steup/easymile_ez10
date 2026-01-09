@@ -14,13 +14,15 @@
   <group ns="$(arg vehicle_id)">
 
     <!-- Shuttle Description -->
-    <include file="$(find easymile_ez10_description)/launch/easymile_ez10_description.launch">
+    <include
+      file="$(find easymile_ez10_description)/launch/easymile_ez10_description.launch">
       <arg name="vehicle_type" value="easymile" />
       <arg name="vehicle_id" value="$(arg vehicle_id)" />
     </include>
 
     <!-- Robot State Publisher (reads description + joint states) -> publishes tf tfree -->
-    <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher">
+    <node
+      pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher">
       <param name="publish_frequency" value="50.0" />
       <param name="tf_prefix" value="/$(arg vehicle_id)" />
       <!-- if="$(eval bool(arg('vehicle_id')))"/ -->
@@ -28,53 +30,73 @@
     </node>
 
     <!-- Battery State -->
-    <include file="$(find easymile_ez10_battery_state)/launch/easymile_ez10_battery_state.launch" />
+    <include
+      file="$(find easymile_ez10_battery_state)/launch/easymile_ez10_battery_state.launch" />
 
     <!-- Motion -->
-    <include file="$(dirname)/sensor/odometry.launch" if="$(arg enable_odometry)">
+    <include
+      file="$(dirname)/sensor/odometry.launch" if="$(arg enable_odometry)">
       <arg name="vehicle_id" value="$(arg vehicle_id)" />
     </include>
-    <include file="$(dirname)/fake/faketry.launch" unless="$(arg enable_odometry)">
+    <include
+      file="$(dirname)/fake/faketry.launch" unless="$(arg enable_odometry)">
       <arg name="vehicle_id" value="$(arg vehicle_id)" />
     </include>
 
-    <include file="$(dirname)/sensor/imu.launch" if="$(arg enable_imu)">
+    <include
+      file="$(dirname)/sensor/imu.launch" if="$(arg enable_imu)">
       <arg name="vehicle_id" value="$(arg vehicle_id)" />
     </include>
-    <include file="$(dirname)/fake/base_stabilized.launch" unless="$(arg enable_imu)">
+    <include
+      file="$(dirname)/fake/base_stabilized.launch" unless="$(arg enable_imu)">
       <arg name="vehicle_id" value="$(arg vehicle_id)" />
     </include>
-    <include file="$(dirname)/sensor/gps.launch" if="$(arg enable_gps)" />
+    <include
+      file="$(dirname)/sensor/gps.launch" if="$(arg enable_gps)" />
 
-    <!-- Sensors: Single Nodelet Manager for quick data transfer -->
-    <node pkg="nodelet" type="nodelet" name="sensor_manager" args="manager" output="screen" />
+    <!-- Sensors: Single Nodelet Manager for quick mage" to="$(arg image_topic)" />
+    <remap from="fog" to="$(arg fog_score_topic)" /> -->data transfer --> <node
+      pkg="nodelet" type="nodelet" name="sensor_manager" args="manager" output="screen" />
 
     <!-- Cameras -->
-    <include file="$(dirname)/sensor/camera.launch" if="$(arg enable_camera)" />
+    <include
+      file="$(dirname)/sensor/camera.launch" if="$(arg enable_camera)" />
 
     <!-- Lidars -->
-    <include file="$(dirname)/sensor/velodyne.launch" if="$(arg enable_velodyne)">
+    <include
+      file="$(dirname)/sensor/velodyne.launch" if="$(arg enable_velodyne)">
       <arg name="vehicle_id" value="$(arg vehicle_id)" />
       <arg name="manager" value="/$(arg vehicle_id)/sensor_manager" />
     </include>
 
-    <include file="$(dirname)/sensor/safety.launch" if="$(arg enable_safety)">
+    <include
+      file="$(dirname)/sensor/safety.launch" if="$(arg enable_safety)">
       <arg name="vehicle_id" value="$(arg vehicle_id)" />
     </include>
 
-    <include file="$(dirname)/sensor/longrange.launch" if="$(arg enable_longrange)">
+    <include
+      file="$(dirname)/sensor/longrange.launch" if="$(arg enable_longrange)">
       <arg name="vehicle_id" value="$(arg vehicle_id)" />
     </include>
 
     <!-- Concatenate all pointclouds into one used for localization -->
-    <include file="$(dirname)/sensor/concatenate.launch">
+    <include
+      file="$(dirname)/sensor/concatenate.launch">
       <arg name="vehicle_id" value="$(arg vehicle_id)" />
       <arg name="nodelet_manager" value="sensor_manager" />
     </include>
 
     <!-- Cosmetic Code - makes for good visualizations: -->
-    <include file="$(dirname)/sensor/colorize.launch">
+    <include
+      file="$(dirname)/sensor/colorize.launch">
       <arg name="nodelet_manager" value="sensor_manager" />
+    </include>
+
+    <include
+      file="$(find fog_regression)/launch/fog_regression.launch">
+      <arg name="image_topic" value="rear/pylon_camera/image_raw" />
+      <arg name="debug_image_topic" value="rear/pylon_camera/image_fog" />
+      <arg name="fog_score_topic" value="rear/pylon_camera/fog_score" />
     </include>
   </group>
 </launch>
