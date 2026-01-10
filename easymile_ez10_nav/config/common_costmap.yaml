@@ -77,7 +77,7 @@ obstacle_layer:
 inflation_layer:
   enabled: true
   cost_scaling_factor: 10.0
-  inflation_radius: 1.5
+  inflation_radius: 1.75
   robot_radius: 0.0
 
 static_layer:

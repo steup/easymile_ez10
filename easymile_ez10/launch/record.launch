@@ -13,6 +13,14 @@
 
       gps_front/fix
       gps_rear/fix
+
+      move_base_simple/goal
+      move_base/GlobalPlanner/plan
+      move_base/TebLocalPlannerROS/global_plan
+      move_base/TebLocalPlannerROS/local_plan
+      move_base/TebLocalPlannerROS/via_points
+      move_base/global_costmap/costmap
+      move_base/local_costmap/costmap
       
       front/pylon_camera/camera_info
       front/pylon_camera/image_raw/compressed

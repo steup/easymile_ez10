@@ -5,6 +5,7 @@ Panels:
     Property Tree Widget:
       Expanded:
         - /Global Options1
+        - /RobotModel1/Links1
         - /TF1/Frames1
         - /Velodyne1/FrontCloud1/Autocompute Value Bounds1
         - /LongRange1/LongrangeRear1/Autocompute Value Bounds1
@@ -12,9 +13,9 @@ Panels:
         - /Safety1/SafetyFrontRight1/Autocompute Value Bounds1
         - /Safety1/SafetyRearLeft1/Autocompute Value Bounds1
         - /Safety1/SafetyRearRight1/Autocompute Value Bounds1
-        - /Concat1
         - /Concat1/Full1
         - /Testfeld1/Autocompute Value Bounds1
+        - /Navigation1
         - /Navigation1/Local Costmap1/Position1
         - /Navigation1/Local Costmap1/Orientation1
       Splitter Ratio: 0.5378788113594055
@@ -23,7 +24,6 @@ Panels:
     Name: Selection
   - Class: rviz/Tool Properties
     Expanded:
-      - /2D Pose Estimate1
       - /2D Nav Goal1
       - /Publish Point1
     Name: Tool Properties
@@ -36,7 +36,7 @@ Panels:
   - Class: rviz/Time
     Name: Time
     SyncMode: 0
-    SyncSource: Subsampled
+    SyncSource: Full
 Preferences:
   PromptSaveOnExit: true
 Toolbars:
@@ -67,7 +67,7 @@ Visualization Manager:
       Collision Enabled: false
       Enabled: true
       Links:
-        All Links Enabled: true
+        All Links Enabled: false
         Expand Joint Details: false
         Expand Link Details: false
         Expand Tree: false
@@ -76,7 +76,7 @@ Visualization Manager:
           Alpha: 1
           Show Axes: false
           Show Trail: false
-          Value: true
+          Value: false
         base_plate:
           Alpha: 1
           Show Axes: false
@@ -251,13 +251,13 @@ Visualization Manager:
       Visual Enabled: true
     - Alpha: 1
       Class: rviz/Axes
-      Enabled: true
+      Enabled: false
       Length: 50
       Name: Axes
       Radius: 2
       Reference Frame: <Fixed Frame>
       Show Trail: false
-      Value: true
+      Value: false
     - Class: rviz/TF
       Enabled: true
       Filter (blacklist): ""
@@ -440,7 +440,8 @@ Visualization Manager:
               RearCamera: true
               Value: true
             Concat:
-              "": true
+              Full: true
+              Subsampled: true
               Value: true
             Footprint: true
             Grid: true
@@ -452,7 +453,12 @@ Visualization Manager:
               LongrangeRear: true
               Value: true
             Navigation:
-              "": true
+              Global Costmap: true
+              Global Path: true
+              Local Costmap: true
+              Local Path: true
+              Map: true
+              Pose: true
               Value: true
             RobotModel: true
             Safety:
@@ -491,7 +497,8 @@ Visualization Manager:
               FrontCamera: true
               Value: true
             Concat:
-              "": true
+              Full: true
+              Subsampled: true
               Value: true
             Footprint: true
             Grid: true
@@ -503,7 +510,12 @@ Visualization Manager:
               LongrangeRear: true
               Value: true
             Navigation:
-              "": true
+              Global Costmap: true
+              Global Path: true
+              Local Costmap: true
+              Local Path: true
+              Map: true
+              Pose: true
               Value: true
             RobotModel: true
             Safety:
@@ -1085,12 +1097,12 @@ Visualization Manager:
           Class: rviz/Map
           Color Scheme: costmap
           Draw Behind: false
-          Enabled: true
+          Enabled: false
           Name: Local Costmap
           Topic: /vehicle_1/move_base/local_costmap/costmap
           Unreliable: false
           Use Timestamp: false
-          Value: true
+          Value: false
         - Alpha: 0.699999988079071
           Class: rviz/Map
           Color Scheme: costmap
@@ -1230,7 +1242,7 @@ Visualization Manager:
   Value: true
   Views:
     Current:
-      Angle: -10.940055847167969
+      Angle: -11.000057220458984
       Class: rviz/TopDownOrtho
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
@@ -1240,10 +1252,10 @@ Visualization Manager:
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Scale: -20.43286895751953
+      Scale: -49.38261032104492
       Target Frame: vehicle_1/base_link
-      X: 1.7167632579803467
-      Y: -3.0382308959960938
+      X: 1.0275424718856812
+      Y: -2.1050221920013428
     Saved: ~
 Window Geometry:
   Displays:
