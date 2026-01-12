@@ -18,7 +18,8 @@ Panels:
         - /Navigation1
         - /Navigation1/Local Costmap1/Position1
         - /Navigation1/Local Costmap1/Orientation1
-      Splitter Ratio: 0.5378788113594055
+        - /AutoDriveWaypoints1
+      Splitter Ratio: 0.6559633016586304
     Tree Height: 797
   - Class: rviz/Selection
     Name: Selection
@@ -251,13 +252,13 @@ Visualization Manager:
       Visual Enabled: true
     - Alpha: 1
       Class: rviz/Axes
-      Enabled: false
+      Enabled: true
       Length: 50
       Name: Axes
       Radius: 2
       Reference Frame: <Fixed Frame>
       Show Trail: false
-      Value: false
+      Value: true
     - Class: rviz/TF
       Enabled: true
       Filter (blacklist): ""
@@ -435,6 +436,7 @@ Visualization Manager:
           Value: false
           Visibility:
             AerialMapDisplay: true
+            AutoDriveWaypoints: true
             Axes: true
             Camera:
               RearCamera: true
@@ -492,13 +494,13 @@ Visualization Manager:
           Value: false
           Visibility:
             AerialMapDisplay: true
+            AutoDriveWaypoints: true
             Axes: true
             Camera:
               FrontCamera: true
               Value: true
             Concat:
-              Full: true
-              Subsampled: true
+              "": true
               Value: true
             Footprint: true
             Grid: true
@@ -510,32 +512,18 @@ Visualization Manager:
               LongrangeRear: true
               Value: true
             Navigation:
-              Global Costmap: true
-              Global Path: true
-              Local Costmap: true
-              Local Path: true
-              Map: true
-              Pose: true
+              "": true
               Value: true
             RobotModel: true
             Safety:
-              ConcatScan: true
-              SafetyConcat: true
-              SafetyFrontLeft: true
-              SafetyFrontRight: true
-              SafetyRearLeft: true
-              SafetyRearRight: true
+              "": true
               Value: true
             TF: true
             Testfeld: true
             Value: true
             Velodyne:
-              FrontCloud: true
-              FrontColor: true
-              RearCloud: true
-              RearColor: true
+              "": true
               Value: true
-              VeloyneConcat: true
           Zoom Factor: 1
       Enabled: true
       Name: Camera
@@ -1097,12 +1085,12 @@ Visualization Manager:
           Class: rviz/Map
           Color Scheme: costmap
           Draw Behind: false
-          Enabled: false
+          Enabled: true
           Name: Local Costmap
           Topic: /vehicle_1/move_base/local_costmap/costmap
           Unreliable: false
           Use Timestamp: false
-          Value: false
+          Value: true
         - Alpha: 0.699999988079071
           Class: rviz/Map
           Color Scheme: costmap
@@ -1215,6 +1203,14 @@ Visualization Manager:
       Z Offset: 0
       Z Reference: <NavSatFix Message>
       Zoom: 16
+    - Class: rviz/MarkerArray
+      Enabled: true
+      Marker Topic: /vehicle_1/waypoints
+      Name: AutoDriveWaypoints
+      Namespaces:
+        waypoints: true
+      Queue Size: 100
+      Value: true
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
@@ -1242,7 +1238,7 @@ Visualization Manager:
   Value: true
   Views:
     Current:
-      Angle: -11.000057220458984
+      Angle: -7.855063438415527
       Class: rviz/TopDownOrtho
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
@@ -1252,10 +1248,10 @@ Visualization Manager:
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Scale: -49.38261032104492
+      Scale: 12.992782592773438
       Target Frame: vehicle_1/base_link
-      X: 1.0275424718856812
-      Y: -2.1050221920013428
+      X: -22.78714942932129
+      Y: -26.968685150146484
     Saved: ~
 Window Geometry:
   Displays:
@@ -1265,7 +1261,7 @@ Window Geometry:
   Height: 1016
   Hide Left Dock: false
   Hide Right Dock: true
-  QMainWindow State: 000000ff00000000fd0000000400000000000002120000035afc0200000007fb0000001200530065006c0065006300740069006f006e00000001e10000009b0000005c00fffffffb000000120056006900650077007300200054006f006f02000001df000002110000018500000122fb000000200054006f006f006c002000500072006f0070006500720074006900650073003203000002880000011d000002210000017afb000000100044006900730070006c006100790073010000003d0000035a000000c900fffffffb0000002000730065006c0065006300740069006f006e00200062007500660066006500720200000138000000aa0000023a00000294fb00000014005700690064006500530074006500720065006f02000000e6000000d2000003ee0000030bfb0000000c004b0069006e0065006300740200000186000001060000030c0000026100000001000002890000035afc0200000002fc0000003d0000035a0000000000fffffffa000000010100000007fb0000001e0054006f006f006c002000500072006f00700065007200740069006500730000000000ffffffff0000009d00fffffffb0000001e0054006f006f006c002000500072006f00700065007200740069006500730100000000ffffffff0000000000000000fb0000001600460072006f006e007400430061006d0065007200610000000000ffffffff000000a500fffffffb00000014005200650061007200430061006d0065007200610000000000ffffffff000000a000fffffffb00000014005200650061007200430061006d0065007200610000000000ffffffff0000000000000000fb0000001600460072006f006e007400430061006d0065007200610000000000ffffffff0000000000000000fb0000000a00560069006500770073000000063d0000010f0000010000fffffffb0000001200530065006c0065006300740069006f006e010000025a000000b200000000000000000000000200000490000000a9fc0100000001fb0000000a00560069006500770073030000004e00000080000002e10000019700000003000007800000003efc0100000002fb0000000800540069006d0065010000000000000780000003bc00fffffffb0000000800540069006d00650100000000000004500000000000000000000005680000035a00000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  QMainWindow State: 000000ff00000000fd0000000400000000000002520000035afc0200000007fb0000001200530065006c0065006300740069006f006e00000001e10000009b0000005c00fffffffb000000120056006900650077007300200054006f006f02000001df000002110000018500000122fb000000200054006f006f006c002000500072006f0070006500720074006900650073003203000002880000011d000002210000017afb000000100044006900730070006c006100790073010000003d0000035a000000c900fffffffb0000002000730065006c0065006300740069006f006e00200062007500660066006500720200000138000000aa0000023a00000294fb00000014005700690064006500530074006500720065006f02000000e6000000d2000003ee0000030bfb0000000c004b0069006e0065006300740200000186000001060000030c0000026100000001000002890000035afc0200000002fc0000003d0000035a0000000000fffffffa000000010100000007fb0000001e0054006f006f006c002000500072006f00700065007200740069006500730000000000ffffffff0000009d00fffffffb0000001e0054006f006f006c002000500072006f00700065007200740069006500730100000000ffffffff0000000000000000fb0000001600460072006f006e007400430061006d0065007200610000000000ffffffff000000a500fffffffb00000014005200650061007200430061006d0065007200610000000000ffffffff000000a000fffffffb00000014005200650061007200430061006d0065007200610000000000ffffffff0000000000000000fb0000001600460072006f006e007400430061006d0065007200610000000000ffffffff0000000000000000fb0000000a00560069006500770073000000063d0000010f0000010000fffffffb0000001200530065006c0065006300740069006f006e010000025a000000b200000000000000000000000200000490000000a9fc0100000001fb0000000a00560069006500770073030000004e00000080000002e10000019700000003000007800000003efc0100000002fb0000000800540069006d0065010000000000000780000003bc00fffffffb0000000800540069006d00650100000000000004500000000000000000000005280000035a00000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
   RearCamera:
     collapsed: true
   Selection:
