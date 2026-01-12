@@ -46,6 +46,12 @@
       <param name="is_repeating" value="False" />
       <param name="abortion_behaviour" value="stop" />
     </node> -->
+
+    <!-- Drive the shuttle around the outer testfield loop by repeatedly setting and -->
+    <!--   pushing forward the (simple) nav goal -->
+    <node pkg="easymile_ez10_nav" type="auto_drive.py" name="easymile_auto_drive">
+
+    </node>
   </group>
 
 </launch>
