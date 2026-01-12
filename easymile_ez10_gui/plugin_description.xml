@@ -1,0 +1,9 @@
+<library path="lib/libeasymile_ez10_gui">
+  <class name="easymile_ez10_gui/ControlPanel"
+         type="easymile_ez10_gui::ControlPanel"
+         base_class_type="rviz::Panel">
+    <description>
+      A panel for controlling the EasyMile EZ10 Navigation.
+    </description>
+  </class>
+</library>
