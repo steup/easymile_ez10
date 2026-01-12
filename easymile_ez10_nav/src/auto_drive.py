@@ -15,11 +15,24 @@ class Auto_Drive:
     def __init__(self):
         rospy.loginfo("Automatic Drive initializing")
         self.timer = rospy.Timer(rospy.Duration(1/10), self.update)
-        self.waypoints = [np.array(x) for x in (
-                          (  0,   0,        0),
-                          ( 10,  20, np.pi/2),
-                          (  0,  40,  np.pi),
-                          (-10,  30,-np.pi/2))]
+        # Waypoints for the outer testfield loop through shallow curbs
+        outer = [np.array(x) for x in (
+                 (10.436, 17.355, -1.596),
+                 (38.846,  7.328,  0.001),
+                 (72.536, 22.961, 1.512),
+                 (51.661, 38.475, 3.129),
+                 (10.436, 17.355, -1.596)
+                )]
+        eight = [np.array(x) for x in (
+                 (10.436, 17.355, -1.596),
+                 (35.389, 20.264, 0.746),
+                 (72.505, 20.767, -1.710),
+                 (35.787, 20.432, 2.316),
+                 (10.436, 17.355, -1.596)
+                )]
+        
+        # TODO: service to toggle the index
+        self.waypoints = [outer, eight][0]
         self.i = 0
         self.pub_goal = rospy.Publisher("move_base_simple/goal", PoseStamped, queue_size=1)
         self.marker_pub = rospy.Publisher("waypoints", MarkerArray, queue_size=1)
@@ -68,6 +81,7 @@ class Auto_Drive:
                 rospy.logdebug(f"Current position: {curr_pos}, Distance to next waypoint {dist}")
             if self.i == 0 or dist < self.dist_threshold:
                 self.i += 1
+                self.i %= len(self.waypoints)
                 msg = PoseStamped()
                 msg.header.frame_id = "map"
                 msg.pose.position.x = self.waypoints[self.i][0]
@@ -79,8 +93,9 @@ class Auto_Drive:
                 msg.pose.orientation.w = q[3]
                 self.pub_goal.publish(msg)
                 return
-            if self.i == len(self.waypoints):
-                return
+            # if self.i == len(self.waypoints):
+            #     self.i = 0
+            #     return
         except (tf2_ros.LookupException, tf2_ros.ConnectivityException, tf2_ros.ExtrapolationException):
             rospy.logerr("Error getting current position of vehicle_1")
 
