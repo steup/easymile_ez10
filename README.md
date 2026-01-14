@@ -12,6 +12,12 @@ roslaunch easymile_ez10_demo testfeld.launch
 
 This file launches the whole stack, including shuttle nodes on multiple computers, all sensors, localization, navigation and some gui.
 
+If you're somewhere else and just want to show the shuttle and its sensors:
+
+```bash
+roslaunch easymile_ez10_demo colorized.launch
+```
+
 ## Introduction
 
 As a more thorough introduction, lets break down the individual components:

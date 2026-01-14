@@ -72,10 +72,6 @@ RUN wget https://download.pytorch.org/libtorch/cpu/libtorch-shared-with-deps-2.9
     && unzip libtorch-shared-with-deps-2.9.1+cpu.zip \
     && rm libtorch-shared-with-deps-2.9.1+cpu.zip
 
-# Make LibTorch discoverable by CMake
-ENV CMAKE_PREFIX_PATH=/opt/libtorch
-ENV LD_LIBRARY_PATH=/opt/libtorch/lib:$LD_LIBRARY_PATH
-
 # Install non-ROS dependencies
 RUN apt update \
  && apt install -y \
