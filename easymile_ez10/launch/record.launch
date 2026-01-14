@@ -13,6 +13,8 @@
 
       gps_front/fix
       gps_rear/fix
+      gps/heading/quaternion
+
 
       move_base_simple/goal
       move_base/GlobalPlanner/plan
