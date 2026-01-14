@@ -23,6 +23,7 @@ RUN apt update \
         build-essential \
         python-is-python3 \
         python3-tqdm \
+        unzip \
         parallel \
  && rm -rf /var/lib/apt/lists/*
 
@@ -64,6 +65,16 @@ RUN curl -fsSL https://downloads-ctf.baslerweb.com/dg51pdwahxgw/5nWrW30d8G6hcYjh
  && dpkg -i /tmp/pylon.deb \
  && rm /tmp/pylon.deb
 
+# Install PyTorch (Cuda / C++)
+# Install LibTorch (CPU)
+WORKDIR /opt
+RUN wget https://download.pytorch.org/libtorch/cpu/libtorch-shared-with-deps-2.9.1%2Bcpu.zip \
+    && unzip libtorch-shared-with-deps-2.9.1+cpu.zip \
+    && rm libtorch-shared-with-deps-2.9.1+cpu.zip
+
+# Make LibTorch discoverable by CMake
+ENV CMAKE_PREFIX_PATH=/opt/libtorch
+ENV LD_LIBRARY_PATH=/opt/libtorch/lib:$LD_LIBRARY_PATH
 
 # Install non-ROS dependencies
 RUN apt update \
