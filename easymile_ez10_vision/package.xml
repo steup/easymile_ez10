@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>easymile_ez10_vision</name>
+  <version>0.0.0</version>
+  <description>The easymile_ez10 meta package launching vision nodes</description>
+
+  <maintainer email="adrian.koering@ovgu.de">Adrian Köring</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <exec_depend>colorize_pointcloud</exec_depend>
+  <exec_depend>floor_segmentation</exec_depend>
+  <exec_depend>fog_regression</exec_depend>
+
+</package>

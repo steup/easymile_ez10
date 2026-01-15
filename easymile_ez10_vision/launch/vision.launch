@@ -1,0 +1,8 @@
+<launch>
+    <!-- TODO: launch on vision pc -->
+    <arg name="enable_floor_segmentation" default="true"/>
+    <arg name="enable_fog_regression" default="true"/>
+
+    <include file="$(find floor_segmentation)/launch/floor_segmentation.launch" if="$(arg enable_floor_segmentation)"/>
+    <include file="$(find fog_regression)/launch/fog_regression.launch" if="$(arg enable_fog_regression)"/>
+</launch>
