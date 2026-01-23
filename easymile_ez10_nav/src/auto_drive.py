@@ -10,6 +10,7 @@ from tf.transformations import quaternion_from_euler
 
 from geometry_msgs.msg import PoseStamped
 from visualization_msgs.msg import Marker, MarkerArray
+from std_srvs.srv import Empty, EmptyResponse
 
 class Auto_Drive:
     def __init__(self):
@@ -33,7 +34,7 @@ class Auto_Drive:
         
         # TODO: service to toggle the index
         self.waypoints = [outer, eight][0]
-        self.i = 0
+        self.i = -1
         self.pub_goal = rospy.Publisher("move_base_simple/goal", PoseStamped, queue_size=1)
         self.marker_pub = rospy.Publisher("waypoints", MarkerArray, queue_size=1)
         self.buffer = tf2_ros.Buffer()
@@ -65,8 +66,17 @@ class Auto_Drive:
             marker.color.b = 1.0 if j > self.i else 0.0
             self.markers.markers.append(marker)
 
+        self.service = rospy.Service('start', Empty, self.handle_start)
+
+    def handle_start(self, _):
+        self.i = 0
+        response = EmptyResponse()
+        return response
+
     def update(self, _):
         rospy.logdebug("Update")
+        if self.i == -1:
+            rospy.logdebug("Not yet activated")
         for j, marker in enumerate(self.markers.markers):
             marker.color.r = 1.0 if j < self.i else 0.0
             marker.color.g = 1.0 if j == self.i else 0.0
