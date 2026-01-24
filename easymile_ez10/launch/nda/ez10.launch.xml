@@ -10,5 +10,5 @@
   <!-- But also applies to all nodes (accidentally) included after this file -->
   <!-- 2. Or flatten the hierarchy to only directly launch nodes. Which is verbose, but less prone
   to break -->
-  <machine name="ez10" user="ifak" address="ez10" env-loader="/home/ifak/newspace/env.sh" />
+  <machine name="ez10" user="ifak" address="ez10-nda-pc" env-loader="/home/ifak/newspace/env.sh" />
 </launch>

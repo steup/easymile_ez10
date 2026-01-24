@@ -1,8 +1,39 @@
 <launch>
-    <!-- TODO: launch on vision pc -->
-    <arg name="enable_floor_segmentation" default="true"/>
-    <arg name="enable_fog_regression" default="true"/>
+  <arg name="enable_front" default="true" />
+  <arg name="enable_rear" default="true" />
 
-    <include file="$(find floor_segmentation)/launch/floor_segmentation.launch" if="$(arg enable_floor_segmentation)"/>
-    <include file="$(find fog_regression)/launch/fog_regression.launch" if="$(arg enable_fog_regression)"/>
+  <arg name="enable_segmentation" default="true" />
+  <arg name="enable_fog_regression" default="true" />
+
+  <!-- Move our nodes into the namespace created by the camera -->
+  <arg name="camera" default="pylon_camera" />
+  <arg name="image_topic" default="image_raw" />
+  <!-- Transport hint: raw, compressed, theora (eg running on remote machine)-->
+  <arg name="transport" default="raw" />
+
+  <group ns="front" if="$(arg enable_front)">
+    <group ns="$(arg camera)">
+      <include file="$(dirname)/individual/floor_segmentation.launch" if="$(arg enable_segmentation)">
+        <arg name="image_topic" value="$(arg image_topic)" />
+        <arg name="transport" value="$(arg transport)" />
+      </include>
+      <include file="$(dirname)/individual/fog_regression.launch" if="$(arg enable_fog_regression)">
+        <arg name="image_topic" value="$(arg image_topic)" />
+        <arg name="transport" value="$(arg transport)" />
+      </include>
+    </group>
+  </group>
+
+  <group ns="rear" if="$(arg enable_rear)">
+    <group ns="$(arg camera)">  
+      <include file="$(dirname)/individual/floor_segmentation.launch" if="$(arg enable_segmentation)">
+        <arg name="image_topic" value="$(arg image_topic)" />
+        <arg name="transport" value="$(arg transport)" />
+      </include>
+      <include file="$(dirname)/individual/fog_regression.launch" if="$(arg enable_fog_regression)">
+        <arg name="image_topic" value="$(arg image_topic)" />
+        <arg name="transport" value="$(arg transport)" />
+      </include>
+    </group>
+  </group>
 </launch>

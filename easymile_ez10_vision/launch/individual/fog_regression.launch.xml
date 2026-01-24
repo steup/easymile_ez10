@@ -1,0 +1,21 @@
+<launch>
+  <include file="$(dirname)/viz.launch.xml" />
+
+  <!-- Input Image Topic -->
+  <arg name="image_topic" default="image_raw" />
+  <!-- Transport hint: eg use 'compressed' on remote machines -->
+  <arg name="transport" default="raw" />
+
+  <!-- Output topics -->
+  <arg name="overlay_topic" default="fog/overlay" />
+  <arg name="score_topic" default="fog/score" />
+
+  <!-- TODO: machine="viz"  -->
+  <node pkg="fog_regression" type="fog_regression" name="fog_regression_node" output="screen">
+    <param name="image_transport" value="$(arg transport)" />
+
+    <remap from="image" to="$(arg image_topic)" />
+    <remap from="debug" to="$(arg overlay_topic)" />
+    <remap from="fog" to="$(arg score_topic)" />
+  </node>
+</launch>

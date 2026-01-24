@@ -6,6 +6,11 @@
         <arg name="map_name" value="speicher/static-2-fused-0-1" />
     </include>
 
+    <include file="$(find easymile_ez10_vision)/launch/vision.launch">
+        <arg name="enable_front" value="true" />
+        <arg name="enable_rear" value="false" />
+    </include>
+
     <include file="$(dirname)/gui/gui.launch.xml" if="$(arg gui)">
         <arg name="rqt" value="demo" />
         <arg name="rviz" value="speicher" />

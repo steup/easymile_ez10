@@ -1,0 +1,26 @@
+<launch>
+  <include file="$(dirname)/viz.launch.xml" />
+
+  <!-- Input Image Topic -->
+  <arg name="image_topic" default="image_raw" />
+  <!-- Transport hint: eg use 'compressed' on remote machines -->
+  <arg name="transport" default="raw" />
+
+  <!-- Output topics -->
+  <arg name="overlay_topic" default="floor/overlay" />
+  <arg name="segm_topic" default="floor/segmentation" />
+
+  <!-- Segmentation Model Path -->
+  <arg name="model_directory" default="$(find floor_segmentation)/models" />
+  <arg name="model_name" default="floor_segmentation.rn18.2.pth" />
+
+  <!-- TODO: machine="viz"  -->
+  <node pkg="floor_segmentation" type="floor_segmentation" name="floor_segmentation_$(arg side)_node">
+    <param name="model" value="$(arg model_directory)/$(arg model_name)" />
+    <param name="image_transport" value="$(arg transport)" />
+
+    <remap from="image" to="$(arg image_topic)" />
+    <remap from="overlay" to="$(arg overlay_topic)" />
+    <remap from="segm" to="$(arg segm_topic)" />
+  </node>
+</launch>
