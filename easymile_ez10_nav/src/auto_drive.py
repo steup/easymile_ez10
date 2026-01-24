@@ -10,7 +10,7 @@ from tf.transformations import quaternion_from_euler
 
 from geometry_msgs.msg import PoseStamped
 from visualization_msgs.msg import Marker, MarkerArray
-from std_srvs.srv import Trigger, TriggerResponse
+from std_srvs.srv import Trigger, TriggerResponse, SetBool, SetBoolResponse
 
 
 class AutoDrive:
@@ -49,7 +49,7 @@ class AutoDrive:
         self.ros_stuff = [
             tf2_ros.TransformListener(self.tf_buffer),
             rospy.Service('start', Trigger, self.handle_start),
-            rospy.Service('auto_drive/switch', Trigger, self.handle_switch),
+            rospy.Service('auto_drive/switch', SetBool, self.handle_switch),
             rospy.Timer(rospy.Duration(1/10), self.update)
         ]
 
@@ -66,17 +66,18 @@ class AutoDrive:
         else:
             self.i = -1
             response.message = "Stopping!"
+        rospy.loginfo(response.message)
         return response
 
-    def handle_switch(self, _):
+    def handle_switch(self, request):
         """Handle route switching request.
 
         Switches between routes and resets waypoint index to 0
         """
-        response = TriggerResponse()
+        response = SetBoolResponse()
         if self.i != -1:
             self.i = 0
-        if self.route == 0:
+        if request.data:
             self.route = 1
             response.success = True
             response.message = "Switching to \"8\"!"
@@ -84,6 +85,7 @@ class AutoDrive:
             self.route = 0
             response.success = False
             response.message = "Switching to \"Outer\"!"
+        rospy.loginfo(response.message)
         return response
 
     def update(self, _):
