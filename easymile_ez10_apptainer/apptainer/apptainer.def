@@ -13,21 +13,9 @@ cmake-3.31.10-linux-x86_64.sh /cmake-3.31.10-linux-x86_64.sh
 %post
     apt-get update && apt-get upgrade -y
 
-    apt install -y python3-pip git
-       
+    apt install -y python3-pip git git-lfs software-properties-common python-is-python3
+
     bash /cmake-3.31.10-linux-x86_64.sh --skip-license --prefix=/usr/local/
-
-    git clone -b v0.19.0 https://github.com/isl-org/Open3D
-    cd Open3D
-    util/install_deps_ubuntu.sh assume-yes
-    mkdir build
-    cd build
-    cmake ..
-    make -j$(nproc)
-    make install
-    cd ../..
-    rm -rf Open3D
-
 
     echo "=== Updating system and installing dependencies ==="
     apt-get install -y --no-install-recommends \
@@ -43,6 +31,16 @@ cmake-3.31.10-linux-x86_64.sh /cmake-3.31.10-linux-x86_64.sh
     echo "yaml https://raw.githubusercontent.com/basler/pylon-ros-camera/master/pylon_camera/rosdep/pylon_sdk.yaml" \
         > /etc/ros/rosdep/sources.list.d/30-pylon_camera.list
 
+    git clone -b v0.19.0 https://github.com/isl-org/Open3D
+    cd Open3D
+    util/install_deps_ubuntu.sh assume-yes
+    mkdir build
+    cd build
+    cmake ..
+    make -j$(nproc)
+    make install
+    cd ../..
+    rm -rf Open3D
 
     cd /catkin_ws
     bash -c "source /opt/ros/noetic/setup.bash"
@@ -56,3 +54,4 @@ cmake-3.31.10-linux-x86_64.sh /cmake-3.31.10-linux-x86_64.sh
     echo "=== Cleaning catkin workspace ==="
     catkin clean -y
     rm -rf /catkin_ws /*.deb
+    
