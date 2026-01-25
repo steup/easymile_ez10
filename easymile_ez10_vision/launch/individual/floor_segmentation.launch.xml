@@ -11,11 +11,11 @@
   <arg name="segm_topic" default="floor/segmentation" />
 
   <!-- Segmentation Model Path -->
-  <arg name="model_directory" default="$(find floor_segmentation)/models" />
-  <arg name="model_name" default="floor_segmentation.rn18.2.pth" />
+  <arg name="model_directory" default="$(find easymile_ez10_vision)/models" />
+  <arg name="model_name" default="floor_segmentation.rn18.1.ts" />
 
   <!-- TODO: machine="viz"  -->
-  <node pkg="floor_segmentation" type="floor_segmentation" name="floor_segmentation_node">
+  <node pkg="floor_segmentation" type="floor_segmentation" name="floor_segmentation_node" output="screen">
     <param name="model" value="$(arg model_directory)/$(arg model_name)" />
     <param name="image_transport" value="$(arg transport)" />
 
