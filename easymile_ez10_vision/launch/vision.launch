@@ -1,6 +1,6 @@
 <launch>
   <arg name="enable_front" default="true" />
-  <arg name="enable_rear" default="true" />
+  <arg name="enable_rear" default="false" />
 
   <arg name="enable_segmentation" default="true" />
   <arg name="enable_fog_regression" default="true" />
@@ -13,11 +13,11 @@
 
   <group ns="front" if="$(arg enable_front)">
     <group ns="$(arg camera)">
-      <include file="$(dirname)/individual/floor_segmentation.launch" if="$(arg enable_segmentation)">
+      <include file="$(dirname)/individual/floor_segmentation.launch.xml" if="$(arg enable_segmentation)">
         <arg name="image_topic" value="$(arg image_topic)" />
         <arg name="transport" value="$(arg transport)" />
       </include>
-      <include file="$(dirname)/individual/fog_regression.launch" if="$(arg enable_fog_regression)">
+      <include file="$(dirname)/individual/fog_regression.launch.xml" if="$(arg enable_fog_regression)">
         <arg name="image_topic" value="$(arg image_topic)" />
         <arg name="transport" value="$(arg transport)" />
       </include>
@@ -26,11 +26,11 @@
 
   <group ns="rear" if="$(arg enable_rear)">
     <group ns="$(arg camera)">  
-      <include file="$(dirname)/individual/floor_segmentation.launch" if="$(arg enable_segmentation)">
+      <include file="$(dirname)/individual/floor_segmentation.launch.xml" if="$(arg enable_segmentation)">
         <arg name="image_topic" value="$(arg image_topic)" />
         <arg name="transport" value="$(arg transport)" />
       </include>
-      <include file="$(dirname)/individual/fog_regression.launch" if="$(arg enable_fog_regression)">
+      <include file="$(dirname)/individual/fog_regression.launch.xml" if="$(arg enable_fog_regression)">
         <arg name="image_topic" value="$(arg image_topic)" />
         <arg name="transport" value="$(arg transport)" />
       </include>

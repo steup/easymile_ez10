@@ -15,7 +15,7 @@
   <arg name="model_name" default="floor_segmentation.rn18.2.pth" />
 
   <!-- TODO: machine="viz"  -->
-  <node pkg="floor_segmentation" type="floor_segmentation" name="floor_segmentation_$(arg side)_node">
+  <node pkg="floor_segmentation" type="floor_segmentation" name="floor_segmentation_node">
     <param name="model" value="$(arg model_directory)/$(arg model_name)" />
     <param name="image_transport" value="$(arg transport)" />
 
