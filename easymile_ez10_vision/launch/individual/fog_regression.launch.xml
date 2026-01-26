@@ -10,8 +10,7 @@
   <arg name="overlay_topic" default="fog/overlay" />
   <arg name="score_topic" default="fog/score" />
 
-  <!-- TODO: machine="viz"  -->
-  <node pkg="fog_regression" type="fog_regression" name="fog_regression_node" output="screen">
+  <node machine="viz" pkg="fog_regression" type="fog_regression" name="fog_regression_node" output="screen">
     <param name="image_transport" value="$(arg transport)" />
 
     <remap from="image" to="$(arg image_topic)" />

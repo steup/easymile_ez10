@@ -9,7 +9,7 @@
   <arg name="camera" default="pylon_camera" />
   <arg name="image_topic" default="image_raw" />
   <!-- Transport hint: raw, compressed, theora (eg running on remote machine)-->
-  <arg name="transport" default="raw" />
+  <arg name="transport" default="compressed" />
 
   <group ns="front" if="$(arg enable_front)">
     <group ns="$(arg camera)">
