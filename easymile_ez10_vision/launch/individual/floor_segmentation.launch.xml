@@ -23,7 +23,13 @@
     <param name="image_transport" value="$(arg transport)" />
 
     <remap from="image" to="$(arg image_topic)" />
-    <remap from="overlay" to="$(arg overlay_topic)" />
     <remap from="segm" to="$(arg segm_topic)" />
+  </node>
+
+  <node  machine="viz" pkg="segmentation_overlay" type="segmentation_overlay" name="segmentation_overlay_node" output="screen">
+    <param name="image_transport" value="$(arg transport)" />
+    <remap from="image" to="$(arg image_topic)" />
+    <remap from="segmentation" to="$(arg segm_topic)" />
+    <remap from="overlay" to="$(arg overlay_topic)" />
   </node>
 </launch>
