@@ -91,12 +91,5 @@
       file="$(dirname)/sensor/colorize.launch">
       <arg name="nodelet_manager" value="sensor_manager" />
     </include>
-
-    <include
-      file="$(find fog_regression)/launch/fog_regression.launch">
-      <arg name="image_topic" value="rear/pylon_camera/image_raw" />
-      <arg name="debug_image_topic" value="rear/pylon_camera/image_fog" />
-      <arg name="fog_score_topic" value="rear/pylon_camera/fog_score" />
-    </include>
   </group>
 </launch>
