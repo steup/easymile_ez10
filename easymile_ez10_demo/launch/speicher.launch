@@ -1,9 +1,12 @@
 <launch>
-    <arg name="gui" default="true" />
+    <arg name="rqt" default="true" />
+    <arg name="rviz" default="true" />
+    <arg name="localization_method" default="pointcloud" />
 
     <include file="$(find easymile_ez10_nav)/launch/navigation.launch">
         <arg name="enable_move_base" value="false" />
-        <arg name="map_name" value="speicher/static-2-fused-0-1" />
+        <arg name="map_name" value="speicher/speicher-0-1" />
+        <arg name="localization_method" value="$(arg localization_method)" />
     </include>
 
     <include file="$(find easymile_ez10_vision)/launch/vision.launch">
@@ -11,8 +14,11 @@
         <arg name="enable_rear" value="false" />
     </include>
 
-    <include file="$(dirname)/gui/gui.launch.xml" if="$(arg gui)">
-        <arg name="rqt" value="demo" />
-        <arg name="rviz" value="speicher" />
+    <include file="$(dirname)/gui/gui.launch.xml">
+        <arg name="enable_rviz" value="$(arg rviz)" />
+        <arg name="config_rviz" value="speicher" />
+
+        <arg name="enable_rqt" value="$(arg rqt)" />
+        <arg name="config_rqt" value="demo" />
     </include>
 </launch>

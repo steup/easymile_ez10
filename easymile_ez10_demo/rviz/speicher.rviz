@@ -94,6 +94,16 @@ Visualization Manager:
           Alpha: 1
           Show Axes: false
           Show Trail: false
+        gps_front_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        gps_rear_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
         left_front_axle_carrier:
           Alpha: 1
           Show Axes: false
@@ -151,7 +161,7 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
-        sick_longrange_front:
+        sick_longrange_front_laser:
           Alpha: 1
           Show Axes: false
           Show Trail: false
@@ -160,7 +170,7 @@ Visualization Manager:
           Alpha: 1
           Show Axes: false
           Show Trail: false
-        sick_longrange_rear:
+        sick_longrange_rear_laser:
           Alpha: 1
           Show Axes: false
           Show Trail: false
@@ -254,6 +264,8 @@ Visualization Manager:
         All Enabled: false
         map:
           Value: true
+        utm:
+          Value: true
         vehicle_1/base_footprint:
           Value: true
         vehicle_1/base_link:
@@ -269,6 +281,10 @@ Visualization Manager:
         vehicle_1/camera_rear_optical_link:
           Value: true
         vehicle_1/camera_rear_scan_link:
+          Value: true
+        vehicle_1/gps_front_link:
+          Value: true
+        vehicle_1/gps_rear_link:
           Value: true
         vehicle_1/left_front_axle_carrier:
           Value: true
@@ -298,11 +314,11 @@ Visualization Manager:
           Value: true
         vehicle_1/right_rear_wheel:
           Value: true
-        vehicle_1/sick_longrange_front:
+        vehicle_1/sick_longrange_front_laser:
           Value: true
         vehicle_1/sick_longrange_front_mount_link:
           Value: true
-        vehicle_1/sick_longrange_rear:
+        vehicle_1/sick_longrange_rear_laser:
           Value: true
         vehicle_1/sick_longrange_rear_mount_link:
           Value: true
@@ -339,61 +355,67 @@ Visualization Manager:
       Show Axes: true
       Show Names: true
       Tree:
-        map:
-          vehicle_1/odom:
-            vehicle_1/base_footprint:
-              vehicle_1/base_stabilized:
-                vehicle_1/base_link:
-                  vehicle_1/base_plate:
-                    vehicle_1/left_front_steering_link:
-                      vehicle_1/left_front_axle_carrier:
-                        vehicle_1/left_front_wheel:
-                          {}
-                    vehicle_1/left_rear_steering_link:
-                      vehicle_1/left_rear_axle_carrier:
-                        vehicle_1/left_rear_wheel:
-                          {}
-                    vehicle_1/mti_10_link:
+        utm:
+          map:
+            vehicle_1/odom:
+              vehicle_1/base_footprint:
+                vehicle_1/base_stabilized:
+                  vehicle_1/base_link:
+                    vehicle_1/base_plate:
+                      vehicle_1/left_front_steering_link:
+                        vehicle_1/left_front_axle_carrier:
+                          vehicle_1/left_front_wheel:
+                            {}
+                      vehicle_1/left_rear_steering_link:
+                        vehicle_1/left_rear_axle_carrier:
+                          vehicle_1/left_rear_wheel:
+                            {}
+                      vehicle_1/mti_10_link:
+                        {}
+                      vehicle_1/right_front_steering_link:
+                        vehicle_1/right_front_axle_carrier:
+                          vehicle_1/right_front_wheel:
+                            {}
+                      vehicle_1/right_rear_steering_link:
+                        vehicle_1/right_rear_axle_carrier:
+                          vehicle_1/right_rear_wheel:
+                            {}
+                    vehicle_1/camera_front_scan_link:
+                      vehicle_1/camera_front_optical_link:
+                        {}
+                    vehicle_1/camera_rear_scan_link:
+                      vehicle_1/camera_rear_optical_link:
+                        {}
+                    vehicle_1/gps_front_link:
                       {}
-                    vehicle_1/right_front_steering_link:
-                      vehicle_1/right_front_axle_carrier:
-                        vehicle_1/right_front_wheel:
-                          {}
-                    vehicle_1/right_rear_steering_link:
-                      vehicle_1/right_rear_axle_carrier:
-                        vehicle_1/right_rear_wheel:
-                          {}
-                  vehicle_1/camera_front_scan_link:
-                    vehicle_1/camera_front_optical_link:
+                    vehicle_1/gps_rear_link:
                       {}
-                  vehicle_1/camera_rear_scan_link:
-                    vehicle_1/camera_rear_optical_link:
+                    vehicle_1/sick_longrange_front_mount_link:
+                      vehicle_1/sick_longrange_front_laser:
+                        {}
+                    vehicle_1/sick_longrange_rear_mount_link:
+                      vehicle_1/sick_longrange_rear_laser:
+                        {}
+                    vehicle_1/sick_safety_front_left_mount_link:
+                      vehicle_1/sick_safety_front_left_laser:
+                        {}
+                    vehicle_1/sick_safety_front_right_mount_link:
+                      vehicle_1/sick_safety_front_right_laser:
+                        {}
+                    vehicle_1/sick_safety_rear_left_mount_link:
+                      vehicle_1/sick_safety_rear_left_laser:
+                        {}
+                    vehicle_1/sick_safety_rear_right_mount_link:
+                      vehicle_1/sick_safety_rear_right_laser:
+                        {}
+                    vehicle_1/vehicle_assembly:
                       {}
-                  vehicle_1/sick_longrange_front_mount_link:
-                    vehicle_1/sick_longrange_front:
-                      {}
-                  vehicle_1/sick_longrange_rear_mount_link:
-                    vehicle_1/sick_longrange_rear:
-                      {}
-                  vehicle_1/sick_safety_front_left_mount_link:
-                    vehicle_1/sick_safety_front_left_laser:
-                      vehicle_1/sick_safety_front_right_mount_link:
-                        vehicle_1/sick_safety_front_right_laser:
-                          {}
-                      vehicle_1/sick_safety_rear_left_mount_link:
-                        vehicle_1/sick_safety_rear_left_laser:
-                          {}
-                      vehicle_1/sick_safety_rear_right_mount_link:
-                        vehicle_1/sick_safety_rear_right_laser:
-                          {}
-                  vehicle_1/vehicle_assembly:
-                    {}
-                  vehicle_1/velodyne_front_base_link:
-                    vehicle_1/velodyne_front:
-                      {}
-                  vehicle_1/velodyne_rear_base_link:
-                    vehicle_1/velodyne_rear:
-                      {}
+                    vehicle_1/velodyne_front_base_link:
+                      vehicle_1/velodyne_front:
+                        {}
+                    vehicle_1/velodyne_rear_base_link:
+                      vehicle_1/velodyne_rear:
+                        {}
       Update Interval: 0
       Value: true
     - Class: rviz/Group
@@ -415,34 +437,19 @@ Visualization Manager:
               Value: true
             Grid: true
             LongRange:
-              LongFrontColor: true
-              LongRangeConcat: true
-              LongRearColor: true
-              LongrangeFront: true
-              LongrangeRear: true
+              "": true
               Value: true
             Map: true
             RobotModel: true
             Safety:
-              ConcatScan: true
-              SafetyConcat: true
-              SafetyFrontLeft: true
-              SafetyFrontRight: true
-              SafetyRearLeft: true
-              SafetyRearRight: true
+              "": true
               Value: true
             Speicher: true
             TF: true
             Value: true
             Velodyne:
-              FrontCloud: true
-              FrontColor: true
-              FrontVelodyne: true
-              RearCloud: true
-              RearColor: true
-              RearVelodyne: true
+              "": true
               Value: true
-              VeloyneConcat: true
           Zoom Factor: 0.949999988079071
         - Class: rviz/Camera
           Enabled: false
@@ -461,34 +468,19 @@ Visualization Manager:
               Value: true
             Grid: true
             LongRange:
-              LongFrontColor: true
-              LongRangeConcat: true
-              LongRearColor: true
-              LongrangeFront: true
-              LongrangeRear: true
+              "": true
               Value: true
             Map: true
             RobotModel: true
             Safety:
-              ConcatScan: true
-              SafetyConcat: true
-              SafetyFrontLeft: true
-              SafetyFrontRight: true
-              SafetyRearLeft: true
-              SafetyRearRight: true
+              "": true
               Value: true
             Speicher: true
             TF: true
             Value: true
             Velodyne:
-              FrontCloud: true
-              FrontColor: true
-              FrontVelodyne: true
-              RearCloud: true
-              RearColor: true
-              RearVelodyne: true
+              "": true
               Value: true
-              VeloyneConcat: true
           Zoom Factor: 1
       Enabled: true
       Name: Camera
@@ -1078,7 +1070,7 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz/Orbit
-      Distance: 32.981910705566406
+      Distance: 22.415447235107422
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
@@ -1086,17 +1078,17 @@ Visualization Manager:
         Value: false
       Field of View: 0.7853981852531433
       Focal Point:
-        X: 1.3599227666854858
-        Y: 0.6011544466018677
-        Z: -1.2775973081588745
+        X: -0.13165698945522308
+        Y: 5.2693305015563965
+        Z: -1.0157421827316284
       Focal Shape Fixed Size: true
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.5697961449623108
+      Pitch: 0.4647972583770752
       Target Frame: vehicle_1/base_link
-      Yaw: 4.85501766204834
+      Yaw: 2.9468369483947754
     Saved: ~
 Window Geometry:
   Displays:
