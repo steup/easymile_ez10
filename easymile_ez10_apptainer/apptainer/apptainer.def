@@ -20,12 +20,14 @@ cmake-3.31.10-linux-x86_64.sh /cmake-3.31.10-linux-x86_64.sh
     echo "=== Updating system and installing dependencies ==="
     apt-get install -y --no-install-recommends \
         python3-catkin-tools python3-rosdep python3-catkin-pkg python3-rosinstall \
+        python3-geographiclib \
         xauth x11-apps vim wget udev tmux \
         mesa-utils libgl1-mesa-dri libgl1-mesa-glx \
         build-essential git-lfs git curl libpcap0.8-dev \
         ros-noetic-global-planner ros-noetic-ackermann-msgs \
         ros-noetic-ddynamic-reconfigure-python
 
+    pip install utm
 
     echo "=== Adding Pylon Camera rosdep source ==="
     echo "yaml https://raw.githubusercontent.com/basler/pylon-ros-camera/master/pylon_camera/rosdep/pylon_sdk.yaml" \
