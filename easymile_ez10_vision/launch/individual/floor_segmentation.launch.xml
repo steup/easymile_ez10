@@ -6,19 +6,24 @@
   <!-- Transport hint: eg use 'compressed' on remote machines -->
   <arg name="transport" default="raw" />
 
-  <!-- Output topics -->
-  <arg name="overlay_topic" default="floor/overlay" />
+  <!-- Intermediate and Output topics -->
   <arg name="segm_topic" default="floor/segmentation" />
+  <arg name="ellipse_topic" default="floor/ellipse" />
+  <arg name="combined_topic" default="floor/certain" />
+  <arg name="overlay_topic" default="floor/overlay" />
 
   <!-- Segmentation Model Path -->
   <!-- NOTE: this path is substitute on the nav-pc, but the model is loaded -->
   <!--       on the viz-pc. Hence they need to share the same layout: -->
   <!--       (e.g. /home/<user>/<workspace> and git commit within workspaces -->
   <arg name="model_directory" default="$(find easymile_ez10_vision)/models" />
-  <arg name="model_name" default="floor_segmentation.rn18.1.ts" />
+  <arg name="model_name" default="floor_segmentation.rn34.2.ts" />
 
-  <node machine="viz" pkg="floor_segmentation" type="floor_segmentation"
-    name="floor_segmentation_node" output="screen">
+  <node machine="viz"
+    pkg="floor_segmentation" 
+    type="floor_segmentation"
+    name="floor_segmentation_node" 
+    output="screen">
     <param name="model" value="$(arg model_directory)/$(arg model_name)" />
     <param name="image_transport" value="$(arg transport)" />
 
@@ -26,10 +31,34 @@
     <remap from="segm" to="$(arg segm_topic)" />
   </node>
 
-  <node  machine="viz" pkg="segmentation_overlay" type="segmentation_overlay" name="segmentation_overlay_node" output="screen">
+  <node machine="viz"
+    pkg="ellipse_segmentation_generator"
+    type="ellipse_segmentation_generator"
+    name="ellipse_segmentation_generator_node"
+    output="screen">
     <param name="image_transport" value="$(arg transport)" />
     <remap from="image" to="$(arg image_topic)" />
-    <remap from="segmentation" to="$(arg segm_topic)" />
+    <remap from="segm" to="$(arg ellipse_topic)" />
+  </node>
+
+  <node machine="viz"
+    pkg="segmentation_intersector"
+    type="segmentation_intersector"
+    name="segmentation_intersector_node"
+    output="screen">
+    <remap from="input0" to="$(arg segm_topic)" />
+    <remap from="input1" to="$(arg ellipse_topic)" />
+    <remap from="output" to="$(arg combined_topic)" />
+  </node>
+
+  <node  machine="viz"
+    pkg="segmentation_overlay"
+    type="segmentation_overlay"
+    name="segmentation_overlay_node"
+    output="screen">
+    <param name="image_transport" value="$(arg transport)" />
+    <remap from="image" to="$(arg image_topic)" />
+    <remap from="segmentation" to="$(arg combined_topic)" />
     <remap from="overlay" to="$(arg overlay_topic)" />
   </node>
 </launch>
