@@ -23,16 +23,22 @@ public:
 protected Q_SLOTS:
   void onOptionChanged(int index);
   void onStartButtonClicked();
+  void onNoiseChanged(int index);
+  void onErrorButtonClicked();
 
 protected:
   // UI Elements
   QComboBox *dropdown_;
+  QComboBox *dropdown2_;
   QPushButton *start_button_;
+  QPushButton *error_button_;
 
   // ROS
   ros::NodeHandle nh_;
   ros::ServiceClient option_client_;
   ros::ServiceClient start_client_;
+  ros::ServiceClient noise_client_;
+  ros::ServiceClient error_client_;
 };
 
 } // end namespace easymile_ez10_gui

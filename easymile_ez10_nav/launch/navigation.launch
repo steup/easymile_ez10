@@ -30,4 +30,7 @@
   <include file="$(dirname)/move_base.launch" if="$(arg enable_move_base)">
     <arg name="vehicle_id" value="$(arg vehicle_id)" />
   </include>
+  
+  <!-- Start the move-base to drive the shuttle -->
+  <include file="$(find fusion_localization)/launch/fusion_localization.launch"/>
 </launch>

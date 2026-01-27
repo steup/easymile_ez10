@@ -88,8 +88,8 @@ if __name__ == "__main__":
         rate = rospy.Rate(50)
         msg = Imu()
         msg_quat = QuaternionStamped()
-        msg.header.frame_id = "heading_link"
-        msg_quat.header.frame_id = "heading_link"
+        msg.header.frame_id = "vehicle_1/base_footprint"
+        msg_quat.header.frame_id = "vehicle_1/base_footprint"
         while not rospy.is_shutdown():
            bearing_angle = get_bearing(lat_rear, lat_front, lon_rear, lon_front)
            print("Heading is: ", bearing_angle)
