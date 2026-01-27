@@ -1,5 +1,5 @@
 footprint: [[1.85, 0.9], [1.85, -0.9], [-1.85, -0.9], [-1.85, 0.9]]
-footprint_padding: 0.2
+footprint_padding: 0.25
 transform_tolerance: 2
 inf_is_valid: true
 obstacle_layer:
