@@ -1,5 +1,6 @@
 <launch>
   <include file="$(dirname)/viz.launch.xml" />
+  <arg name="vehicle_id" />
 
   <!-- Input Image Topic -->
   <arg name="image_topic" default="image_raw" />

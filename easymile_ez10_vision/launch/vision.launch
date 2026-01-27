@@ -10,6 +10,7 @@
   <!-- Move our nodes into the namespace created by the camera -->
   <arg name="camera" default="pylon_camera" />
   <arg name="image_topic" default="image_raw" />
+  <arg name="camera_info_topic" default="camera_info" />
   <!-- Transport hint: raw, compressed, theora (eg running on remote machine)-->
   <arg name="transport" default="compressed" />
 
@@ -19,11 +20,14 @@
       <group ns="$(arg camera)">
         <include file="$(dirname)/individual/floor_segmentation.launch.xml"
           if="$(arg enable_segmentation)">
+          <arg name="vehicle_id" default="$(arg vehicle_id)" />
           <arg name="image_topic" value="$(arg image_topic)" />
+          <arg name="camera_info_topic" default="$(arg camera_info_topic)" />
           <arg name="transport" value="$(arg transport)" />
         </include>
         <include file="$(dirname)/individual/fog_regression.launch.xml"
           if="$(arg enable_fog_regression)">
+          <arg name="vehicle_id" default="$(arg vehicle_id)" />
           <arg name="image_topic" value="$(arg image_topic)" />
           <arg name="transport" value="$(arg transport)" />
         </include>
@@ -34,15 +38,18 @@
       <group ns="$(arg camera)">
         <include file="$(dirname)/individual/floor_segmentation.launch.xml"
           if="$(arg enable_segmentation)">
+          <arg name="vehicle_id" default="$(arg vehicle_id)" />
           <arg name="image_topic" value="$(arg image_topic)" />
+          <arg name="camera_info_topic" default="$(arg camera_info_topic)" />
           <arg name="transport" value="$(arg transport)" />
         </include>
         <include file="$(dirname)/individual/fog_regression.launch.xml"
           if="$(arg enable_fog_regression)">
+          <arg name="vehicle_id" default="$(arg vehicle_id)" />
           <arg name="image_topic" value="$(arg image_topic)" />
           <arg name="transport" value="$(arg transport)" />
         </include>
       </group>
     </group>
   </group>
-</launch>
+</launch> 
