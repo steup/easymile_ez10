@@ -60,10 +60,12 @@ class GpsPause:
 
     def gps_front_callback(self, msg):
         if not self.pause_enabled:
+            msg.header.frame_id = msg.header.frame_id[1:]
             self.pub_front.publish(self.apply_noise(msg))
 
     def gps_rear_callback(self, msg):
         if not self.pause_enabled:
+            msg.header.frame_id = msg.header.frame_id[1:]
             self.pub_rear.publish(self.apply_noise(msg))
 
 

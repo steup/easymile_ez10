@@ -5,14 +5,10 @@ Panels:
     Property Tree Widget:
       Expanded:
         - /Global Options1
-        - /Grid1
-        - /Odometry2
-        - /Odometry2/Shape1
-        - /Odometry2/Covariance1
-        - /Odometry3
-        - /Odometry3/Shape1
-        - /Odometry3/Covariance1/Position1
-        - /Odometry3/Covariance1/Orientation1
+        - /Local-EKF1/Shape1
+        - /Local-EKF1/Covariance1
+        - /Navsat1/Status1
+        - /Navsat1/Shape1
       Splitter Ratio: 0.45877379179000854
     Tree Height: 1248
   - Class: rviz/Selection
@@ -47,6 +43,8 @@ Visualization Manager:
       Frame Timeout: 15
       Frames:
         All Enabled: false
+        heading_link:
+          Value: true
         map:
           Value: false
         utm:
@@ -70,8 +68,6 @@ Visualization Manager:
         vehicle_1/gps_front_link:
           Value: true
         vehicle_1/gps_rear_link:
-          Value: true
-        vehicle_1/heading_link:
           Value: true
         vehicle_1/left_front_axle_carrier:
           Value: false
@@ -146,6 +142,8 @@ Visualization Manager:
           map:
             vehicle_1/odom:
               vehicle_1/base_footprint:
+                heading_link:
+                  {}
                 vehicle_1/base_stabilized:
                   vehicle_1/base_link:
                     vehicle_1/base_plate:
@@ -203,54 +201,7 @@ Visualization Manager:
                     vehicle_1/velodyne_rear_base_link:
                       vehicle_1/velodyne_rear:
                         {}
-                vehicle_1/heading_link:
-                  {}
       Update Interval: 0
-      Value: true
-    - Angle Tolerance: 0.10000000149011612
-      Class: rviz/Odometry
-      Covariance:
-        Orientation:
-          Alpha: 0.5
-          Color: 255; 255; 127
-          Color Style: Unique
-          Frame: Local
-          Offset: 1
-          Scale: 1
-          Value: true
-        Position:
-          Alpha: 0.30000001192092896
-          Color: 204; 51; 204
-          Scale: 1
-          Value: true
-        Value: true
-      Enabled: true
-      Keep: 100
-      Name: Odometry
-      Position Tolerance: 0.10000000149011612
-      Queue Size: 10
-      Shape:
-        Alpha: 1
-        Axes Length: 1
-        Axes Radius: 0.10000000149011612
-        Color: 255; 25; 0
-        Head Length: 0.30000001192092896
-        Head Radius: 0.10000000149011612
-        Shaft Length: 1
-        Shaft Radius: 0.05000000074505806
-        Value: Arrow
-      Topic: /vehicle_1/odom
-      Unreliable: false
-      Value: true
-    - Alpha: 1
-      Class: rviz_plugin_tutorials/Imu
-      Color: 204; 51; 204
-      Enabled: true
-      History Length: 1
-      Name: Imu
-      Queue Size: 10
-      Topic: /vehicle_1/imu/data
-      Unreliable: false
       Value: true
     - Alpha: 0.5
       Cell Size: 10
@@ -289,7 +240,7 @@ Visualization Manager:
         Value: true
       Enabled: true
       Keep: 1
-      Name: Odometry
+      Name: Local-EKF
       Position Tolerance: 0.10000000149011612
       Queue Size: 1
       Shape:
@@ -302,7 +253,38 @@ Visualization Manager:
         Shaft Length: 3
         Shaft Radius: 0.5
         Value: Arrow
-      Topic: /vehicle_1/odometry/filtered
+      Topic: /vehicle_1/odometry/filtered/local
+      Unreliable: false
+      Value: true
+    - Alpha: 1
+      Axes Length: 1
+      Axes Radius: 0.10000000149011612
+      Class: rviz/PoseWithCovariance
+      Color: 255; 25; 0
+      Covariance:
+        Orientation:
+          Alpha: 0.5
+          Color: 255; 255; 127
+          Color Style: Unique
+          Frame: Local
+          Offset: 1
+          Scale: 1
+          Value: true
+        Position:
+          Alpha: 0.30000001192092896
+          Color: 204; 51; 204
+          Scale: 1
+          Value: true
+        Value: true
+      Enabled: true
+      Head Length: 0.30000001192092896
+      Head Radius: 0.10000000149011612
+      Name: Mansur_UTM
+      Queue Size: 10
+      Shaft Length: 1
+      Shaft Radius: 0.05000000074505806
+      Shape: Arrow
+      Topic: /vehicle_1/utm_local
       Unreliable: false
       Value: true
     - Angle Tolerance: 0.10000000149011612
@@ -318,13 +300,48 @@ Visualization Manager:
           Value: true
         Position:
           Alpha: 0.30000001192092896
-          Color: 45; 204; 0
+          Color: 204; 51; 204
           Scale: 1
           Value: true
-        Value: false
+        Value: true
       Enabled: true
-      Keep: 100
-      Name: Odometry
+      Keep: 1
+      Name: Navsat
+      Position Tolerance: 0.10000000149011612
+      Queue Size: 1
+      Shape:
+        Alpha: 1
+        Axes Length: 1
+        Axes Radius: 0.10000000149011612
+        Color: 0; 255; 0
+        Head Length: 1
+        Head Radius: 1
+        Shaft Length: 3
+        Shaft Radius: 0.5
+        Value: Arrow
+      Topic: /vehicle_1/odometry/gps_front
+      Unreliable: false
+      Value: true
+    - Angle Tolerance: 0.10000000149011612
+      Class: rviz/Odometry
+      Covariance:
+        Orientation:
+          Alpha: 0.5
+          Color: 255; 255; 127
+          Color Style: Unique
+          Frame: Local
+          Offset: 1
+          Scale: 1
+          Value: true
+        Position:
+          Alpha: 0.30000001192092896
+          Color: 204; 51; 204
+          Scale: 1
+          Value: true
+        Value: true
+      Enabled: true
+      Keep: 1
+      Name: Global-EKF
       Position Tolerance: 0.10000000149011612
       Queue Size: 10
       Shape:
@@ -332,19 +349,19 @@ Visualization Manager:
         Axes Length: 1
         Axes Radius: 0.10000000149011612
         Color: 255; 25; 0
-        Head Length: 1
-        Head Radius: 2
-        Shaft Length: 3
-        Shaft Radius: 0.5
+        Head Length: 0.30000001192092896
+        Head Radius: 0.10000000149011612
+        Shaft Length: 1
+        Shaft Radius: 0.05000000074505806
         Value: Arrow
-      Topic: /vehicle_1/odometry/gps
+      Topic: /vehicle_1/odometry/filtered/global
       Unreliable: false
       Value: true
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
     Default Light: true
-    Fixed Frame: vehicle_1/odom
+    Fixed Frame: map
     Frame Rate: 30
   Name: root
   Tools:
@@ -367,7 +384,7 @@ Visualization Manager:
   Value: true
   Views:
     Current:
-      Angle: 3.164992094039917
+      Angle: 3.1349918842315674
       Class: rviz/TopDownOrtho
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
@@ -377,10 +394,10 @@ Visualization Manager:
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Scale: 12.557255744934082
+      Scale: 27.386611938476562
       Target Frame: <Fixed Frame>
-      X: -0.6388198733329773
-      Y: 32.67649459838867
+      X: 7.104650497436523
+      Y: 0.9101652503013611
     Saved: ~
 Window Geometry:
   Displays:
