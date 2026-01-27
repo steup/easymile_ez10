@@ -5,6 +5,7 @@ Panels:
     Property Tree Widget:
       Expanded:
         - /Global Options1
+        - /Camera1
         - /Velodyne1/FrontCloud1
         - /Velodyne1/FrontCloud1/Autocompute Value Bounds1
         - /LongRange1/LongrangeRear1/Autocompute Value Bounds1
@@ -12,7 +13,7 @@ Panels:
         - /Safety1/SafetyFrontRight1/Autocompute Value Bounds1
         - /Safety1/SafetyRearLeft1/Autocompute Value Bounds1
         - /Safety1/SafetyRearRight1/Autocompute Value Bounds1
-      Splitter Ratio: 0.45382165908813477
+      Splitter Ratio: 0.5648854970932007
     Tree Height: 797
   - Class: rviz/Selection
     Name: Selection
@@ -421,7 +422,7 @@ Visualization Manager:
         - Class: rviz/Camera
           Enabled: false
           Image Rendering: overlay
-          Image Topic: /vehicle_1/pylon_camera_node_front/image_raw
+          Image Topic: /vehicle_1/front/pylon_camera/image_raw
           Name: FrontCamera
           Overlay Alpha: 0.30000001192092896
           Queue Size: 2
@@ -431,18 +432,30 @@ Visualization Manager:
           Visibility:
             Axes: true
             Camera:
-              FrontFloorSegm: true
-              FrontFogImage: true
+              FrontImage: true
+              FrontSegmention: true
+              Overlay: true
               RearCamera: true
+              RearImage: true
               Value: true
             Grid: true
+            Image: true
             LongRange:
-              "": true
+              LongFrontColor: true
+              LongRangeConcat: true
+              LongRearColor: true
+              LongrangeFront: true
+              LongrangeRear: true
               Value: true
             Map: true
             RobotModel: true
             Safety:
-              "": true
+              ConcatScan: true
+              SafetyConcat: true
+              SafetyFrontLeft: true
+              SafetyFrontRight: true
+              SafetyRearLeft: true
+              SafetyRearRight: true
               Value: true
             Speicher: true
             TF: true
@@ -457,10 +470,34 @@ Visualization Manager:
               Value: true
               VeloyneConcat: true
           Zoom Factor: 0.949999988079071
+        - Class: rviz/Image
+          Enabled: false
+          Image Topic: /vehicle_1/front/pylon_camera/image_raw
+          Max Value: 1
+          Median window: 5
+          Min Value: 0
+          Name: FrontImage
+          Normalize Range: true
+          Queue Size: 2
+          Transport Hint: raw
+          Unreliable: false
+          Value: false
+        - Class: rviz/Image
+          Enabled: false
+          Image Topic: /vehicle_1/front/pylon_camera/floor/segmentation
+          Max Value: 1
+          Median window: 5
+          Min Value: 0
+          Name: FrontSegmention
+          Normalize Range: true
+          Queue Size: 2
+          Transport Hint: compressed
+          Unreliable: false
+          Value: false
         - Class: rviz/Camera
           Enabled: false
           Image Rendering: background and overlay
-          Image Topic: /vehicle_1/pylon_camera_node_rear/image_raw
+          Image Topic: /vehicle_1/rear/pylon_camera/image_raw
           Name: RearCamera
           Overlay Alpha: 0.5
           Queue Size: 2
@@ -471,17 +508,29 @@ Visualization Manager:
             Axes: true
             Camera:
               FrontCamera: true
-              FrontFloorSegm: true
-              FrontFogImage: true
+              FrontImage: true
+              FrontSegmention: true
+              Overlay: true
+              RearImage: true
               Value: true
             Grid: true
+            Image: true
             LongRange:
-              "": true
+              LongFrontColor: true
+              LongRangeConcat: true
+              LongRearColor: true
+              LongrangeFront: true
+              LongrangeRear: true
               Value: true
             Map: true
             RobotModel: true
             Safety:
-              "": true
+              ConcatScan: true
+              SafetyConcat: true
+              SafetyFrontLeft: true
+              SafetyFrontRight: true
+              SafetyRearLeft: true
+              SafetyRearRight: true
               Value: true
             Speicher: true
             TF: true
@@ -498,28 +547,28 @@ Visualization Manager:
           Zoom Factor: 1
         - Class: rviz/Image
           Enabled: false
-          Image Topic: /vehicle_1/front/pylon_camera/fog/overlay
+          Image Topic: /vehicle_1/rear/pylon_camera/image_raw
           Max Value: 1
           Median window: 5
           Min Value: 0
-          Name: FrontFogImage
+          Name: RearImage
           Normalize Range: true
           Queue Size: 2
-          Transport Hint: compressed
+          Transport Hint: raw
           Unreliable: false
           Value: false
         - Class: rviz/Image
-          Enabled: false
+          Enabled: true
           Image Topic: /vehicle_1/front/pylon_camera/floor/overlay
           Max Value: 1
           Median window: 5
           Min Value: 0
-          Name: FrontFloorSegm
+          Name: Overlay
           Normalize Range: true
           Queue Size: 2
           Transport Hint: compressed
           Unreliable: false
-          Value: false
+          Value: true
       Enabled: true
       Name: Camera
     - Class: rviz/Group
@@ -1074,12 +1123,24 @@ Visualization Manager:
       Class: rviz/Map
       Color Scheme: map
       Draw Behind: false
-      Enabled: true
+      Enabled: false
       Name: Map
       Topic: /map/grid
       Unreliable: false
       Use Timestamp: false
-      Value: true
+      Value: false
+    - Class: rviz/Image
+      Enabled: false
+      Image Topic: /vehicle_1/front/pylon_camera/fog/overlay
+      Max Value: 1
+      Median window: 5
+      Min Value: 0
+      Name: Image
+      Normalize Range: true
+      Queue Size: 2
+      Transport Hint: raw
+      Unreliable: false
+      Value: false
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
@@ -1108,7 +1169,7 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz/Orbit
-      Distance: 28.67951202392578
+      Distance: 37.14384078979492
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
@@ -1116,32 +1177,38 @@ Visualization Manager:
         Value: false
       Field of View: 0.7853981852531433
       Focal Point:
-        X: -3.5794155597686768
-        Y: -2.365370988845825
-        Z: -1.5484957695007324
+        X: -5.699055194854736
+        Y: -5.219267845153809
+        Z: 2.801928997039795
       Focal Shape Fixed Size: true
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.40479612350463867
+      Pitch: 1.499796986579895
       Target Frame: vehicle_1/base_link
-      Yaw: 1.8086563348770142
+      Yaw: 1.5655080080032349
     Saved: ~
 Window Geometry:
   Displays:
     collapsed: false
   FrontCamera:
     collapsed: false
-  FrontFloorSegm:
+  FrontImage:
     collapsed: false
-  FrontFogImage:
-    collapsed: true
+  FrontSegmention:
+    collapsed: false
   Height: 1016
   Hide Left Dock: false
-  Hide Right Dock: true
-  QMainWindow State: 000000ff00000000fd0000000400000000000002010000035afc0200000007fb0000001200530065006c0065006300740069006f006e00000001e10000009b0000005c00fffffffb000000120056006900650077007300200054006f006f02000001df000002110000018500000122fb000000200054006f006f006c002000500072006f0070006500720074006900650073003203000002880000011d000002210000017afb000000100044006900730070006c006100790073010000003d0000035a000000c900fffffffb0000002000730065006c0065006300740069006f006e00200062007500660066006500720200000138000000aa0000023a00000294fb00000014005700690064006500530074006500720065006f02000000e6000000d2000003ee0000030bfb0000000c004b0069006e0065006300740200000186000001060000030c0000026100000001000002890000035afc0200000003fb0000001e0054006f006f006c002000500072006f0070006500720074006900650073000000003d000000690000005c00fffffffc0000003d0000035a0000000000fffffffa000000020100000008fb0000001a00460072006f006e00740046006f00670049006d0061006700650000000000ffffffff000000b400fffffffb0000001c00460072006f006e00740046006c006f006f0072005300650067006d0000000000ffffffff000000bb00fffffffb0000001e0054006f006f006c002000500072006f00700065007200740069006500730100000000ffffffff0000000000000000fb0000001600460072006f006e007400430061006d0065007200610000000000ffffffff000000a500fffffffb00000014005200650061007200430061006d0065007200610000000000ffffffff000000a000fffffffb00000014005200650061007200430061006d0065007200610000000000ffffffff0000000000000000fb0000001600460072006f006e007400430061006d0065007200610000000000ffffffff0000000000000000fb0000000a00560069006500770073000000063d0000010f0000010000fffffffb0000001200530065006c0065006300740069006f006e010000025a000000b200000000000000000000000200000490000000a9fc0100000001fb0000000a00560069006500770073030000004e00000080000002e10000019700000003000007800000003efc0100000002fb0000000800540069006d0065010000000000000780000003bc00fffffffb0000000800540069006d00650100000000000004500000000000000000000005790000035a00000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  Hide Right Dock: false
+  Image:
+    collapsed: false
+  Overlay:
+    collapsed: false
+  QMainWindow State: 000000ff00000000fd00000004000000000000020e0000035afc0200000007fb0000001200530065006c0065006300740069006f006e00000001e10000009b0000005c00fffffffb000000120056006900650077007300200054006f006f02000001df000002110000018500000122fb000000200054006f006f006c002000500072006f0070006500720074006900650073003203000002880000011d000002210000017afb000000100044006900730070006c006100790073010000003d0000035a000000c900fffffffb0000002000730065006c0065006300740069006f006e00200062007500660066006500720200000138000000aa0000023a00000294fb00000014005700690064006500530074006500720065006f02000000e6000000d2000003ee0000030bfb0000000c004b0069006e0065006300740200000186000001060000030c0000026100000001000003280000035afc0200000003fb0000001e0054006f006f006c002000500072006f0070006500720074006900650073000000003d000000690000005c00fffffffc0000003d0000035a000000c10100001cfa00000001010000000cfb0000000a0049006d0061006700650100000000ffffffff0000007600fffffffb0000000e004f007600650072006c006100790100000000ffffffff0000008200fffffffb0000001e00460072006f006e0074005300650067006d0065006e00740069006f006e0100000000ffffffff000000c400fffffffb000000180045006c006c00690070007300650049006d0061006700650000000000ffffffff0000000000000000fb0000001200520065006100720049006d0061006700650100000000ffffffff0000009600fffffffb0000001400460072006f006e00740049006d0061006700650100000000ffffffff0000009b00fffffffb0000001e0054006f006f006c002000500072006f00700065007200740069006500730100000000ffffffff0000000000000000fb0000001600460072006f006e007400430061006d0065007200610100000000ffffffff000000a500fffffffb00000014005200650061007200430061006d0065007200610100000000ffffffff000000a000fffffffb00000014005200650061007200430061006d0065007200610000000000ffffffff0000000000000000fb0000001600460072006f006e007400430061006d0065007200610000000000ffffffff0000000000000000fb0000000a00560069006500770073010000063d0000010f0000010000fffffffb0000001200530065006c0065006300740069006f006e010000025a000000b200000000000000000000000200000490000000a9fc0100000001fb0000000a00560069006500770073030000004e00000080000002e10000019700000003000007800000003efc0100000002fb0000000800540069006d0065010000000000000780000003bc00fffffffb0000000800540069006d006501000000000000045000000000000000000000023e0000035a00000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
   RearCamera:
+    collapsed: false
+  RearImage:
     collapsed: false
   Selection:
     collapsed: false
@@ -1150,7 +1217,7 @@ Window Geometry:
   Tool Properties:
     collapsed: false
   Views:
-    collapsed: true
+    collapsed: false
   Width: 1920
   X: 0
   Y: 27
