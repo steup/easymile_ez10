@@ -4,9 +4,6 @@
   <arg name="enable_front" default="true" />
   <arg name="enable_rear" default="false" />
 
-  <arg name="enable_segmentation" default="true" />
-  <arg name="enable_fog_regression" default="true" />
-
   <!-- Move our nodes into the namespace created by the camera -->
   <arg name="camera" default="pylon_camera" />
   <arg name="image_topic" default="image_raw" />
@@ -18,17 +15,10 @@
 
     <group ns="front" if="$(arg enable_front)">
       <group ns="$(arg camera)">
-        <include file="$(dirname)/individual/floor_segmentation.launch.xml"
-          if="$(arg enable_segmentation)">
+        <include file="$(dirname)/individual/stack.launch.xml">
           <arg name="vehicle_id" default="$(arg vehicle_id)" />
           <arg name="image_topic" value="$(arg image_topic)" />
           <arg name="camera_info_topic" default="$(arg camera_info_topic)" />
-          <arg name="transport" value="$(arg transport)" />
-        </include>
-        <include file="$(dirname)/individual/fog_regression.launch.xml"
-          if="$(arg enable_fog_regression)">
-          <arg name="vehicle_id" default="$(arg vehicle_id)" />
-          <arg name="image_topic" value="$(arg image_topic)" />
           <arg name="transport" value="$(arg transport)" />
         </include>
       </group>
@@ -36,17 +26,10 @@
 
     <group ns="rear" if="$(arg enable_rear)">
       <group ns="$(arg camera)">
-        <include file="$(dirname)/individual/floor_segmentation.launch.xml"
-          if="$(arg enable_segmentation)">
+        <include file="$(dirname)/individual/stack.launch.xml">
           <arg name="vehicle_id" default="$(arg vehicle_id)" />
           <arg name="image_topic" value="$(arg image_topic)" />
           <arg name="camera_info_topic" default="$(arg camera_info_topic)" />
-          <arg name="transport" value="$(arg transport)" />
-        </include>
-        <include file="$(dirname)/individual/fog_regression.launch.xml"
-          if="$(arg enable_fog_regression)">
-          <arg name="vehicle_id" default="$(arg vehicle_id)" />
-          <arg name="image_topic" value="$(arg image_topic)" />
           <arg name="transport" value="$(arg transport)" />
         </include>
       </group>

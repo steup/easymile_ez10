@@ -34,6 +34,17 @@
     <remap from="segm" to="$(arg segm_topic)" />
   </node>
 
+  <arg name="fog_overlay_topic" default="fog/overlay" />
+  <arg name="fog_score_topic" default="fog/score" />
+
+  <node machine="viz" pkg="fog_regression" type="fog_regression" name="fog_regression_node" output="screen">
+    <param name="image_transport" value="$(arg transport)" />
+
+    <remap from="image" to="$(arg image_topic)" />
+    <remap from="debug" to="$(arg fog_overlay_topic)" />
+    <remap from="fog" to="$(arg fog_score_topic)" />
+  </node>
+
   <node machine="viz"
     pkg="ellipse_segmentation_generator"
     type="ellipse_segmentation_generator"
@@ -41,6 +52,7 @@
     output="screen">
     <param name="tf_prefix" value="$(arg vehicle_id)" />
     <remap from="camera_info" to="$(arg camera_info_topic)" />
+    <remap from="fog" to="$(arg fog_score_topic)" />
     <remap from="segm" to="$(arg ellipse_topic)" />
   </node>
 
