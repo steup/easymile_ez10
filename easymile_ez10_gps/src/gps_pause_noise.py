@@ -16,11 +16,11 @@ class GpsPause:
         self.noise_alt_std = rospy.get_param("~noise_alt_std", 0.0)
 
         # Publishers / Subscribers
-        self.pub_front = rospy.Publisher("/vehicle_1/gps_front/fix", NavSatFix, queue_size=10)
-        self.sub_front = rospy.Subscriber("/vehicle_1/gps_front/fix_source", NavSatFix, self.gps_front_callback)
+        self.pub_front = rospy.Publisher("gps_front/fix", NavSatFix, queue_size=10)
+        self.sub_front = rospy.Subscriber("gps_front/fix_source", NavSatFix, self.gps_front_callback)
         
-        self.pub_rear = rospy.Publisher("/vehicle_1/gps_rear/fix", NavSatFix, queue_size=10)
-        self.sub_rear = rospy.Subscriber("/vehicle_1/gps_rear/fix_source", NavSatFix, self.gps_rear_callback)
+        self.pub_rear = rospy.Publisher("gps_rear/fix", NavSatFix, queue_size=10)
+        self.sub_rear = rospy.Subscriber("gps_rear/fix_source", NavSatFix, self.gps_rear_callback)
 
         # GPS pause toggle
         self.srv_pause = rospy.Service("~pause", SetBool, self.toggle_pause)
@@ -60,10 +60,12 @@ class GpsPause:
 
     def gps_front_callback(self, msg):
         if not self.pause_enabled:
+            msg.header.frame_id = msg.header.frame_id[1:]
             self.pub_front.publish(self.apply_noise(msg))
 
     def gps_rear_callback(self, msg):
         if not self.pause_enabled:
+            msg.header.frame_id = msg.header.frame_id[1:]
             self.pub_rear.publish(self.apply_noise(msg))
 
 

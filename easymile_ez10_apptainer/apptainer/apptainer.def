@@ -13,9 +13,25 @@ cmake-3.31.10-linux-x86_64.sh /cmake-3.31.10-linux-x86_64.sh
 %post
     apt-get update && apt-get upgrade -y
 
-    apt install -y python3-pip git
-       
+    apt install -y python3-pip git git-lfs software-properties-common python-is-python3
+
     bash /cmake-3.31.10-linux-x86_64.sh --skip-license --prefix=/usr/local/
+
+    echo "=== Updating system and installing dependencies ==="
+    apt-get install -y --no-install-recommends \
+        python3-catkin-tools python3-rosdep python3-catkin-pkg python3-rosinstall \
+        python3-geographiclib \
+        xauth x11-apps vim wget udev tmux \
+        mesa-utils libgl1-mesa-dri libgl1-mesa-glx \
+        build-essential git-lfs git curl libpcap0.8-dev \
+        ros-noetic-global-planner ros-noetic-ackermann-msgs \
+        ros-noetic-ddynamic-reconfigure-python
+
+    pip install utm
+
+    echo "=== Adding Pylon Camera rosdep source ==="
+    echo "yaml https://raw.githubusercontent.com/basler/pylon-ros-camera/master/pylon_camera/rosdep/pylon_sdk.yaml" \
+        > /etc/ros/rosdep/sources.list.d/30-pylon_camera.list
 
     git clone -b v0.19.0 https://github.com/isl-org/Open3D
     cd Open3D
@@ -27,22 +43,6 @@ cmake-3.31.10-linux-x86_64.sh /cmake-3.31.10-linux-x86_64.sh
     make install
     cd ../..
     rm -rf Open3D
-
-
-    echo "=== Updating system and installing dependencies ==="
-    apt-get install -y --no-install-recommends \
-        python3-catkin-tools python3-rosdep python3-catkin-pkg python3-rosinstall \
-        xauth x11-apps vim wget udev tmux \
-        mesa-utils libgl1-mesa-dri libgl1-mesa-glx \
-        build-essential git-lfs git curl libpcap0.8-dev \
-        ros-noetic-global-planner ros-noetic-ackermann-msgs \
-        ros-noetic-ddynamic-reconfigure-python
-
-
-    echo "=== Adding Pylon Camera rosdep source ==="
-    echo "yaml https://raw.githubusercontent.com/basler/pylon-ros-camera/master/pylon_camera/rosdep/pylon_sdk.yaml" \
-        > /etc/ros/rosdep/sources.list.d/30-pylon_camera.list
-
 
     cd /catkin_ws
     bash -c "source /opt/ros/noetic/setup.bash"
@@ -56,3 +56,4 @@ cmake-3.31.10-linux-x86_64.sh /cmake-3.31.10-linux-x86_64.sh
     echo "=== Cleaning catkin workspace ==="
     catkin clean -y
     rm -rf /catkin_ws /*.deb
+    
