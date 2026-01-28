@@ -5,7 +5,7 @@
     <arg name="publish_odom_tf" default="true"/>
     <arg name="wheel_base" default="2.8"/>
     <arg name="linear_var" default="0.002"/>
-    <arg name="angular_var" default="0.0007"/>
+    <arg name="angular_var" default="0.007"/>
     <arg name="num_hypothesis" default="500"/>
 
     <node pkg="easymile_ez10_odometry" type="odometry_node" name="easymile_ez10_odometry">
